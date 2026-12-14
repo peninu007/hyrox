@@ -158,7 +158,7 @@ h3.sub { font-family: var(--display); font-weight: 700; font-size: 17px; letter-
 ul.plain { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; max-width: var(--measure); }
 ul.plain li { position: relative; padding-left: 20px; line-height: 1.45; }
 ul.plain li::before { content: ''; position: absolute; left: 0; top: .62em; width: 10px; height: 3px; background: var(--yellow); transform: skewX(-20deg); }
-.who { font-family: var(--display); font-weight: 700; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; color: var(--fog); white-space: nowrap; }
+.who { font-family: var(--display); font-weight: 700; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; color: var(--fog); }
 .scroll { overflow-x: auto; }
 .ledger { width: 100%; border-collapse: collapse; font-size: 16px; }
 .ledger th { text-align: left; font-family: var(--display); font-weight: 700; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; color: var(--fog); padding: 8px 10px; border-bottom: 2px solid var(--white); }
@@ -231,6 +231,19 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
   .big { font-size: 46px; }
 }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
+
+/* your own race clips and notes inside a station card */
+.mine { border: 1px solid var(--line); border-left: 4px solid var(--yellow); padding: 12px; }
+.mine h4 { font-family: var(--display); font-weight: 700; font-size: 15px; letter-spacing: .14em; text-transform: uppercase; color: var(--yellow); margin: 0 0 10px; }
+.mine-row { display: flex; gap: 14px; align-items: flex-start; }
+.mine-notes { flex: 1; min-width: 0; }
+.minevid { flex: none; width: 190px; max-width: 40%; aspect-ratio: 9 / 16; background: var(--black); border: 1px solid var(--line); display: block; }
+.fix { font-size: 15px; line-height: 1.45; margin: 12px 0 0; }
+.fix b { display: block; font-family: var(--display); font-weight: 800; font-size: 15px; letter-spacing: .12em; text-transform: uppercase; color: var(--white); margin-bottom: 2px; }
+.mine-src { font-size: 13px; color: var(--fog); margin: 10px 0 0; }
+@media (max-width: 560px) { .mine-row { flex-direction: column; } .minevid { width: 100%; max-width: 240px; } }
+.stills { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; margin-top: 12px; }
+.stills img { display: block; width: 100%; height: auto; }
 
 </style>
 </head>
@@ -473,6 +486,59 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
   <p class="note" style="margin-top:16px">The names are world champions and their coaches. <a href="#pros" data-go="pros">See who they are</a>. If the plan feels slow, look at the hard days. Tuesday, Thursday and Saturday should leave you empty. The easy runs are there so you can hit those three at full power and run four times a week without getting hurt. The running in this plan grows from about 2 hours a week to 3 hours 45 by week 12.</p>
 </section>
 
+<section data-tab="run" class="panel">
+  <div class="panel-head"><h2>Run mechanics: feet, knees, calves</h2><span class="chip">What changes between 6:21 and 4:00</span></div>
+  <ol class="steps">
+    <li><b>Steps per minute.</b> Count your steps for one minute on an easy run. Add 5 to 10 percent to that number and run to it. In Bryan Heiderscheit's lab test of 45 runners, 5 percent more steps cut the load on the knee by about 20 percent, and 10 percent more cut it by about 34 percent. The foot also landed closer to the body. <span class="who">Bryan Heiderscheit, University of Wisconsin</span></li>
+    <li><b>Where the foot lands.</b> Under your knee, with the shin close to upright. Touch down on the middle or front of the foot, then let the heel settle. A foot that lands far out in front works like a brake. <span class="who">Steve Magness</span></li>
+    <li><b>Knees.</b> Leave them alone. Speed comes from the hip pushing the leg back hard. When that push is strong, the knee swings up in front and the heel folds up behind with no help from you. <span class="who">Steve Magness</span></li>
+    <li><b>Calves.</b> Your calf and Achilles tendon work like a spring. Land with the ankle relaxed and level and let the heel touch. The spring loads and hands the energy back. Staying up on your toes wastes it, and so does pushing off with your toes on purpose. <span class="who">Steve Magness</span></li>
+    <li><b>Arms and body.</b> Stand tall with a small lean from the ankles, never from the waist. Arms swing front to back with loose hands. <span class="who">Steve Magness</span></li>
+  </ol>
+  <p class="note" style="margin-top:16px">In your race clip the body and arms already look right. The stride is short and the knee stays low, which is normal at 6:21 pace. A stronger push and a springier calf change that, and the work below builds both.</p>
+  <div class="scroll" style="margin-top:16px">
+    <table class="ledger habits">
+      <thead><tr><th>Work</th><th>How</th><th>When in your week</th></tr></thead>
+      <tbody>
+        <tr><td>Fast hops</td><td>Hop on two feet for 10 seconds, rest, and repeat for 5 minutes. In a 2023 trial, 34 amateur runners did this daily for 6 weeks. Running cost them less energy at 5:00 and 4:17 per km, and nothing changed at 6:00. <span class="who">Engeroff trial, Scientific Reports. Only the summary was read.</span></td><td>Every day, at home.</td></tr>
+        <tr><td>Hill sprints</td><td>Sprint all out for 10 to 12 seconds up a steep hill, walk back down, rest 2 minutes. Start with 2 or 3 and add one a week. <span class="who">Brad Hudson's method, written up by Jeff Gaudette</span></td><td>Wednesday after the easy run, swapped in for the flat bursts every second week.</td></tr>
+        <tr><td>Form drills</td><td>Pick 3 or 4: high knees, A-skips, B-skips, butt kicks, straight-leg bounds. 30 to 50 m each, 2 or 3 times through. <span class="who">Jason Fitzgerald. Steve Magness disagrees and prefers one cue during the fast bursts.</span></td><td>Tuesday and Saturday, in the warm-up.</td></tr>
+        <tr><td>Calf raises, stage 1</td><td>One leg at a time, knee straight, slow up and slow down. Build until you can do 20 to 30 on each side. <span class="who">Tom Goom, running physio</span></td><td>Monday and Thursday, the days you do not run.</td></tr>
+        <tr><td>Calf raises, stage 2</td><td>On a step, holding a weight you can lift 10 times. 3 sets of 10 with 2 to 3 minutes rest. Then the same with the knee bent about 30 degrees, which works the deeper calf muscle. <span class="who">Tom Goom</span></td><td>Monday and Thursday.</td></tr>
+        <tr><td>Calf raises, stage 3</td><td>Add 3 sets of 6 fast reps. Over 6 to 8 weeks, build to raises with half your body weight in a backpack. <span class="who">Tom Goom, Dr Seth O'Neill</span></td><td>Monday and Thursday.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note" style="margin-top:16px">The drills in plain words. A-skip: skip forward and lift one knee to hip height on every skip. B-skip: the same, then kick that foot out and sweep it back down under you. Straight-leg bounds: bounce forward with your knees locked, legs working like scissors.</p>
+  <p class="note" style="margin-top:10px"><b>Go up slowly.</b> Compare this week's running with your average of the last 4 weeks and add a little, like 12 km to 13 or 14, never to 18. Keep two rest days a week. Calf work on top of more running can overload the Achilles tendon, and so can a quick switch to flat shoes. Add one hill sprint at a time. <span class="who">Dr Seth O'Neill, Jeff Gaudette</span> If the back of your heel is sore the morning after, hold the load where it is until it settles.</p>
+</section>
+
+<section data-tab="run" class="panel hex">
+  <div class="panel-head"><h2>How to breathe when you run</h2><span class="chip cold">Counted in steps</span></div>
+  <div class="scroll">
+    <table class="ledger habits">
+      <thead><tr><th>When</th><th>Pattern</th><th>What it means</th></tr></thead>
+      <tbody>
+        <tr><td>Easy runs</td><td>3-3. About 30 breaths a minute. <span class="who">Jack Daniels</span></td><td>Breathe in for 3 steps, out for 3 steps.</td></tr>
+        <tr><td>Hard run, most of a race</td><td>2-2. About 45 breaths a minute. More than 80% of the elite runners Daniels counted use it for most hard running. <span class="who">Jack Daniels</span></td><td>In for 2 steps, out for 2 steps.</td></tr>
+        <tr><td>Last third of a race</td><td>2-1 or 1-2. About 60 breaths a minute. <span class="who">Jack Daniels</span></td><td>In for 2 steps and out for 1, or the other way round.</td></tr>
+        <tr><td>Never</td><td>1-1. The breaths get too shallow to move useful air. <span class="who">Jack Daniels</span></td><td>If you catch yourself panting like this, slow down.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol class="steps" style="margin-top:16px">
+    <li><b>Your built-in pace check.</b> If you cannot hold 2-2 during a hard run, you are going too fast. <span class="who">Jack Daniels</span></li>
+    <li><b>Nose or mouth.</b> When you run hard, breathe through nose and mouth together and keep your face relaxed. Nose-only is an option for easy runs. The proof that it helps is thin: the best known test had 10 runners who were already used to it. <span class="who">Jack Daniels, George Dallam, 2022 review by Harbour</span></li>
+    <li><b>Breathe with your belly.</b> Lie on your back with knees bent and a hand on your belly. Keep chest and shoulders still. The belly rises as you breathe in and falls as you breathe out. Then do it sitting, standing, walking, and last of all running. <span class="who">Budd Coates</span></li>
+    <li><b>The talk test.</b> Easy: you can talk but could not sing. Hard run: two or three words between breaths, the effort a trained runner holds for 30 to 60 minutes. <span class="who">American Council on Exercise</span></li>
+    <li><b>The first 200 m after a station.</b> Shuffle with short strides, take slow deep breaths, and build back to your pace over 30 to 60 seconds. This gets better with practice, which is what Saturdays are for. <span class="who">Piers Plowman of HYROX Academy, BOXROX</span></li>
+    <li><b>On the stations, one breath per rep.</b> SkiErg: in on the way up, out on the pull. Rower: out on the push. Wall balls: in on the catch, out on the throw. Burpees: out on the jump. Sled: never hold your breath. <span class="who">Jake Dearden, BOXROX</span></li>
+    <li><b>Side stitch.</b> Best guess at the cause is the lining of the belly wall getting irritated. No big meal or drink in the 2 hours before a run, 3 to 4 hours if you get stitches often, and skip sugary drinks before. If one hits, slowing down is what works most reliably. <span class="who">Morton and Callister, Sports Medicine 2015</span></li>
+    <li><b>Breathing trainer.</b> A small device you breathe in through against resistance: 30 hard breaths, twice a day. In one 6-week test, 16 trained cyclists rode time trials 3.8% and 4.6% faster than the group with a fake device. It is a small extra and it ranks far below running more. <span class="who">Romer, McConnell and Jones, 2002</span></li>
+  </ol>
+  <p class="note" style="margin-top:16px">Where the experts split: Budd Coates teaches odd counts, in for 3 steps and out for 2 when easy, in for 2 and out for 1 when racing, so the same foot does not land at the start of every breath out. A 2022 review calls that untested, and physiologist Jerry Dempsey says natural breathing is best. Start with 2-2 on your hard run and see if it settles you. No written breathing advice turned up from Hunter McIntyre, Lauren Weeks or Meg Jacoby.</p>
+</section>
+
 <section data-tab="run">
   <div class="panel-head"><h2>The five kinds of running</h2><span class="chip">Real footage, loads paused</span></div>
   <p class="note" id="run-note" style="margin:0 2px 18px"></p>
@@ -559,6 +625,24 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
   <div class="panel-head" style="margin:6px 2px 14px"><h2>How the podium moves, station by station</h2><span class="chip">Real footage, starts muted</span></div>
   <p class="note" id="video-note" style="margin:0 2px 18px"></p>
   <p class="note" style="margin:0 2px 18px">Who you are watching: Tim Wenisch and Linda Meier winning the 2025 world finals. Who is coaching: Meg Jacoby, 2024 world champion. Mat Fraser, five-time CrossFit Games champion. Jake Dearden, 2024 Pro doubles world champion. <a href="#pros" data-go="pros">More on who they are</a></p>
+  <article class="panel station" id="your-clips" style="margin-bottom:18px">
+    <div class="panel-head"><h3>What your race clips show</h3><span class="chip fire">Kuala Lumpur, 12 Dec</span></div>
+    <p class="note" style="margin:0">27 phone clips from race day, from the Drive folder Elaura uploaded them to. Claude went through all of them frame by frame with the sound off, then checked what it saw against the coaching cues on each card. The yellow box on each card below is Claude's reading. It comes from one short clip per station, so treat it as a first look.</p>
+    <ul class="plain">
+      <li><b>Burpee broad jumps</b> are the slowest thing on film. About 7 seconds a burpee in the clip, with long pauses on the floor.</li>
+      <li><b>Wall balls and lunges:</b> you move at a decent speed, then lose about a minute on each to stops and handovers.</li>
+      <li><b>Sled push and SkiErg:</b> body shape. Neville pushes with high hips and bends very deep on the SkiErg.</li>
+      <li><b>Farmers carry:</b> you walked it.</li>
+      <li><b>Sled pull, row and the runs:</b> the clips are too far away or too short to judge.</li>
+    </ul>
+    <div class="look"><h4>Film this next time</h4><ul class="plain">
+      <li>From the side, whole body in the frame, 20 seconds per person per station.</li>
+      <li>The sled pull from close up.</li>
+      <li>A hard run from the side, 15 seconds.</li>
+      <li>Drop them in the same Drive folder and tell Claude.</li>
+    </ul></div>
+    <p class="note" id="mine-note" style="margin:0"></p>
+  </article>
   <div class="clips jump" id="jump"></div>
   <div class="stations" id="stations"></div>
 </section>
@@ -691,6 +775,30 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
   </div>
 </section>
 
+<section data-tab="mindset" class="panel fire">
+  <div class="panel-head"><h2>Keep going when it hurts</h2><span class="chip cold">Tools you practise in training</span></div>
+  <p class="note" style="margin:0 0 16px">Why you want to stop: in a 2010 test by Samuele Marcora, 10 men cycled at 242 watts until they could not go on. Seconds later they sprinted at 731 watts. Their legs had plenty left. The feeling of effort stopped them. That feeling can be trained, and these are the tools.</p>
+  <div class="scroll">
+    <table class="ledger habits">
+      <thead><tr><th>Tool</th><th>Who, and what they found or do</th><th>Your version</th></tr></thead>
+      <tbody>
+        <tr><td>A written script</td><td>Blanchfield and Marcora, 2014: 24 people practised chosen lines for two weeks. They lasted 750 seconds on a hard ride, up from 637. The group without it went from 486 to 474. One later repeat reportedly found less, so the size of the gain is uncertain.</td><td>After each hard session, write the exact thought that made you want to stop and a reply to it. Say the replies out loud on Tuesday and Saturday.</td></tr>
+        <tr><td>Kind words, in the second person</td><td>Steve Magness: talk to yourself as "you". Stephen Cheung's cyclists in the heat went from about 8 minutes to over 11 after swapping complaints for encouraging lines.</td><td>"You planned for this. Keep pushing, you are doing well."</td></tr>
+        <tr><td>Name it, then wait</td><td>Steve Magness: name the feeling exactly. Leave a gap between the hurt and the urge to quit, and tell yourself calmly that it is meant to hurt now.</td><td>"Legs burning, breathing hard, nothing sharp." Then 10 more seconds, loosen your face and hands, and decide again. That last rule is Claude's blend and no study tests it.</td></tr>
+        <tr><td>One more rep</td><td>Elli Stenfors, Elite 15: on wall balls she tells herself she may stop after one more, again and again.</td><td>Wall balls, burpees and lunges: you only ever owe one more.</td></tr>
+        <tr><td>Only the next marker</td><td>Kilian Jornet aims for the next checkpoint, never the finish. George Anderson: think of the first burpee, never the 80 m.</td><td>The next corner, the next white line, the next swap.</td></tr>
+        <tr><td>Smile and loosen up</td><td>Noel Brick, Ulster University: 24 club runners used 2.8% less energy smiling than frowning. Eliud Kipchoge smiles on purpose late in races.</td><td>30 seconds of real smiling once a lap, hands loose.</td></tr>
+        <tr><td>Switch your focus</td><td>Noel Brick: move between a body check, the world outside and a distraction. Magness: narrow down to the next few strides, then widen again.</td><td>Check breathing 2-2, look at the runner ahead, count 20 steps, repeat.</td></tr>
+        <tr><td>Make pain mean progress</td><td>Courtney Dauwalter pictures a cave and chisels it bigger each time it hurts. Lauren Weeks commits harder when it starts to hurt, so she never finishes knowing she held back.</td><td>When Saturday hurts: "this is the part that makes you faster."</td></tr>
+        <tr><td>A list of wins</td><td>David Goggins keeps a list of hard things he has finished and calls it up when he wants to quit. His "40 percent" number has no study behind it.</td><td>Write five. Finishing Kuala Lumpur is number one.</td></tr>
+        <tr><td>An if-then plan</td><td>Bieleke and Wolff, 2017: with 62 students, a plan to simply ignore the strain did not help. Plan an action.</td><td>"If I want to walk, then I count 20 steps and relax my hands."</td></tr>
+        <tr><td>Practise hurting</td><td>Alex Hutchinson: pain tolerance can be trained, and hard intervals raise it more than steady work. George Anderson: in training, go one rep past the line.</td><td>Your three hard days are the practice. On the last set, add one rep.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note" style="margin-top:16px"><b>The one limit.</b> All of this is for the dull, spread-out ache of hard work. Stop at once and get help for chest pain or pressure, pain spreading to the neck, shoulders, back or arms, dizziness, feeling faint, severe weakness, shortness of breath that feels wrong, or a heartbeat that stays uneven. Sharp, pinpoint pain in a joint, tendon or bone means stop the session, and see a doctor if it is new or growing. <span class="who">UMass Memorial Health, Steve Magness</span></p>
+</section>
+
 <section data-tab="mindset" class="panel hex only-d">
   <div class="panel-head"><h2>How winning pairs work together</h2><span class="chip cold">Doubles only</span></div>
   <ul class="plain">
@@ -709,6 +817,44 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
   <div class="sources">
     <a href="https://www.hyresult.com/ranking/s9-2026-kuala-lumpur-hyrox-doubles-mixed">Podium times by race and age group, Asia 2026 (hyresult rankings)</a>
     <a href="https://hyrox.com/find-my-race/">2027 race dates (HYROX)</a>
+    <a href="https://news.vdoto2.com/?p=11505">Breathing rhythms 2-2, 3-3, 2-1 (Jack Daniels)</a>
+    <a href="https://www.runnersworld.co.za/health/run-faster-with-rhythmic-breathing/">Odd-count breathing and the belly drill (Budd Coates)</a>
+    <a href="https://www.frontiersin.org/articles/10.3389/fphys.2022.813243/full">Breathing while running, 2022 review (Harbour)</a>
+    <a href="https://journals.aiac.org.au/index.php/IJKSS/article/view/4400">Nose-only running, 10 runners (George Dallam)</a>
+    <a href="https://www.acefitness.org/continuing-education/certified/january-2025/8792/talkin-about-the-talk-test-intensity-matters/">The talk test (American Council on Exercise)</a>
+    <a href="https://www.redbull.com/us-en/how-to-master-compromised-running-for-hyrox">Running after a station (Piers Plowman, Red Bull)</a>
+    <a href="https://www.myprotein.com/thezone/training/jake-dearden-hyrox-tips-from-a-master-trainer/">Jake Dearden's station tips (Myprotein)</a>
+    <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4281377">Side stitch review (Morton and Callister)</a>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/12166881/">Breathing-muscle training in cyclists (Romer, McConnell, Jones)</a>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/20221773/">Why you stop: 242 watts, then 731 (Marcora and Staiano)</a>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/24121242/">Self-talk and time to exhaustion (Blanchfield and Marcora)</a>
+    <a href="https://runnersworldonline.com.au/6-keys-to-sticking-with-difficult-runs/">Sticking with hard runs (Steve Magness)</a>
+    <a href="https://www.irishtimes.com/life-and-style/health-family/fitness/could-simply-smiling-while-you-run-increase-your-performance-1.3338893">Smiling while running (Noel Brick)</a>
+    <a href="https://www.theringer.com/2022/08/30/sports/courtney-dauwalter-ultra-running-marathon">Courtney Dauwalter's pain cave (The Ringer)</a>
+    <a href="https://roxlyfe.com/elli-stenfors/">Elli Stenfors profile (Rox Lyfe)</a>
+    <a href="https://roxlyfe.com/mastering-the-mental-game/">The mental game (George Anderson, Rox Lyfe)</a>
+    <a href="https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2017.00736/full">If-then plans and endurance (Bieleke and Wolff)</a>
+    <a href="https://www.ummhealth.org/health-library/exercising-safely">When to stop exercising (UMass Memorial Health)</a>
+    <a href="https://www.concept2.com/training/skierg-technique">SkiErg technique (Concept2)</a>
+    <a href="https://www.concept2.com/blog/concept2-erg-hyrox-tips-and-tricks">Rower and SkiErg pace and stroke rate for HYROX (Concept2)</a>
+    <a href="https://roxlyfe.com/hyrox-skierg-guide">SkiErg guide (Rox Lyfe)</a>
+    <a href="https://roxlyfe.com/damper-drag-factor-stroke-rate/">Drag factor and stroke rate (Rox Lyfe)</a>
+    <a href="https://www.theprogrm.com/blog/how-to-master-the-skierg">SkiErg drag factor ranges (The Progrm)</a>
+    <a href="https://roxlyfe.com/how-to-crush-the-sled-push-at-hyrox/">Sled push guide (Rox Lyfe)</a>
+    <a href="https://roxlyfe.com/hyrox-sled-pull-guide/">Sled pull guide (Rox Lyfe)</a>
+    <a href="https://boxlifemagazine.com/hyrox-world-champion-station-secrets/">Meg Jacoby's station cues, written up from her video (Box Life)</a>
+    <a href="https://roxlyfe.com/hyrox-burpee-broad-jumps-guide">Burpee broad jump guide (Rox Lyfe)</a>
+    <a href="https://roxlyfe.com/hyrox-rowing-guide">Rowing guide (Rox Lyfe)</a>
+    <a href="https://roxlyfe.com/hyrox-farmers-carry-guide">Farmers carry guide (Rox Lyfe)</a>
+    <a href="https://www.theprogrm.com/blog/the-ultimate-guide-to-the-hyrox-sandbag-lunge">Sandbag lunge guide (John Singleton, The Progrm)</a>
+    <a href="https://roxlyfe.com/hyrox-wall-balls-guide">Wall balls guide (Rox Lyfe)</a>
+    <a href="https://www.scienceofrunning.com/2010/08/how-to-run-running-with-proper.html">How to run: foot, hip, calf, arms (Steve Magness)</a>
+    <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3022995/">Step rate and knee load, 45 runners (Heiderscheit)</a>
+    <a href="https://www.running-physio.com/calf3/">Calf strength for runners (Tom Goom)</a>
+    <a href="https://coachweb.com/running/6714/an-expert-explains-how-to-prevent-and-treat-achilles-tendonitis">Achilles load and warnings (Dr Seth O'Neill)</a>
+    <a href="https://runnersconnect.net/explosive-hill-sprints/">Hill sprints (Jeff Gaudette)</a>
+    <a href="http://strengthrunning.com/2015/09/running-drills-to-improve-speed-form-efficiency/">Running drills (Jason Fitzgerald)</a>
+    <a href="https://doi.org/10.1038/s41598-023-30798-3">Daily hopping trial, 34 runners (Engeroff, Scientific Reports 2023)</a>
     <a href="https://maintain.hyrox.com/rulebooks/HYROX_RulebookDoubles_EN.pdf">Doubles rulebook 2026/27: age groups from the average age</a>
     <a href="https://hyrox.com/race-information/hyrox-world-championship/">How World Championship places are given (HYROX)</a>
     <a href="https://www.boxrox.com/?p=236334">Roncevic's 53:15 race, average run pace 3:52 (BOXROX)</a>
@@ -832,6 +978,7 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
 
   // tabs: one group of sections on screen at a time
   var stopVideos = function () {};
+  var pauseYT = function () {};
   var TABS = ['week', 'gaps', 'run', 'stations', 'training', 'tests', 'pros', 'mindset', 'info'];
   function showTab(t, keepScroll) {
     if (TABS.indexOf(t) < 0) t = 'week';
@@ -841,7 +988,7 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
       b.setAttribute('aria-selected', String(on));
       if (on) { var l = b.parentNode; l.scrollLeft = b.offsetLeft - (l.clientWidth - b.offsetWidth) / 2; }
     });
-    stopVideos();
+    stopVideos(); pauseMine();
     try { history.replaceState(null, '', '#' + t); } catch (e) {}
     if (!keepScroll) window.scrollTo(0, 0);
   }
@@ -876,6 +1023,113 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
       ? '<div class="stagebox" id="stage-' + i + '" data-v="' + s.clips[0][1] + '" data-s="' + s.clips[0][2] + '" data-label="' + esc(s.clips[0][0]) + '"></div><div class="clips">' + s.clips.map(function (c, k) { return '<button type="button" class="btn clip" data-i="' + i + '" data-k="' + k + '">' + esc(c[0]) + '</button>'; }).join('') + '</div>'
       : '<div class="watch">' + s.clips.map(function (c) { return '<a class="btn" href="' + esc(yt(c)) + '">' + esc(c[0]) + '</a>'; }).join('') + '</div>';
   }
+  // ---- your own race, Kuala Lumpur 12 Dec 2026. Index matches the cards: 0 to 7 stations, 8 to 12 run cards.
+  // Notes are Claude's reading of the phone clips. The clip files themselves are listed in the private block above.
+  var MINE = {
+    0: { saw: ['Neville pulls about once a second.', 'On every pull his head drops to hip height. That is a much deeper bend than the finalists use.', 'The swap from Elaura to Neville takes about 2 seconds. That part is good.'],
+         fix: 'Neville: head, chest and shoulders drop first, and the pull ends with your hands beside your thighs. Your back should never get flat to the floor. Then try 40 to 45 pulls a minute and watch whether the pace on the screen holds for less effort.',
+         src: '16 second clip from the side. Elaura is on the machine for only 2 seconds of it, so there is no note on her pull.' },
+    1: { saw: ['Neville pushes with straight arms and his hips high, so his arms carry the load.', 'Elaura gets low with a long body. Her angle is closer to the finalists.', 'At the handover you both stand up straight for about 2 seconds before the sled moves again.'],
+         fix: 'Neville: drop to the low position, forearms on the poles and cheek against one pole, so your body weight leans on the sled. Both: the next pusher gets low beside the sled before the swap, and you agree the swap points (every 6.25 m or 12.5 m) before the race.',
+         src: '14 second clip from across the hall. People walk through the shot.' },
+    2: { saw: ['The camera is across the hall, so your pulling style cannot be judged from this clip.'],
+         fix: 'You lost 2:00 to first place here. Film it from close up and from the side at your next practice.',
+         src: '18 second clip from far away.' },
+    3: { saw: ['Neville gets through two and a bit burpees in 19 seconds. That is about 7 seconds each.', 'First place did the 80 m in 2:05, which works out at 2 to 3 seconds each.', 'He lies on the floor for about 3 seconds each time.', 'He gets up one leg at a time, then stands bent over for about 2 seconds before he jumps.', 'This looks like the tired end of the station. Your 4:29 means the average was faster than this.'],
+         fix: 'Take short turns: swap every 7 or 8 burpees, which is Meg Jacoby\'s number for doubles. Inside your turn, never stop: chest down, straight back up, jump, straight back down. All your rest happens while Elaura moves you both forward.',
+         src: '19 second clip from the front. Two more clips show the same station from further away.' },
+    4: { saw: ['Filmed from behind and far away, so the stroke cannot be judged.'],
+         fix: 'Film one from the side, 20 seconds each. Then the legs, body, arms order on this card can be checked.',
+         src: '21 second clip from behind.' },
+    5: { saw: ['You both walk the carry.', 'In this clip Elaura has the two 24 kg kettlebells and Neville walks beside her with empty hands.'],
+         fix: 'Jog it, even slowly. That is Mat Fraser\'s cue on this card. Neville takes the longer share if his grip lasts.',
+         src: '15 second clip.' },
+    6: { saw: ['When Neville is moving, he lunges about every 1.3 seconds. At that speed 100 m takes under 4 minutes, so the rest of your 4:58 went on stops and handing the bag over.', 'He brings his feet together and stands tall between lunges.', 'He grips the bag hard, with his elbows up by his ears.', 'His back knee touches the floor every time, so no penalty risk there.'],
+         fix: 'Your chest tips forward in the still below. John Singleton calls that the knee straightening before the hip, and his fix is split squats with the front foot on a low step. In the race, keep your arms loose on the bag and plan 3 or 4 swaps in total before you start.',
+         src: '10 second clip from the side.' },
+    7: { saw: ['About 23 throws in 54 seconds, with one swap in the middle.', 'Your sets are about 11 or 12 throws each. That matches the 10 to 15 on this card.', 'The swap takes about 3 seconds.', 'At this rate 100 throws take just under 4 minutes. Your time was 5:13, so more than a minute went on longer breaks that are not in this clip.'],
+         fix: 'Hold these same sets from throw 1 to throw 100. First place needs one throw every 1.8 seconds with the swaps included. You are at about 2.3 here.',
+         src: '54 second clip from behind, so squat depth and where the ball hits cannot be seen.' },
+    12: { saw: ['There are two run clips, 4 and 9 seconds long. Both are too short and too front-on to judge how you run.', 'Another clip shows you both walking near the farmers carry start. You spent 7:11 between the track and the stations in total.'],
+          fix: 'Jog every metre between the track and the stations. For your running form, film 15 seconds from the side on a hard run.',
+          src: '9 second clip, running together through the tunnel.' }
+  };
+  // ---- Next level: the technical layer under the basic cues. Same order as the stations.
+  var ADV = [
+    [['Pace: hold the speed you could keep for 5 km on the machine. That is 5 to 10 seconds per 500 m slower than your best 2 km.', 'Greg Williams of Rox Lyfe, Jake Dearden'],
+     ['Pulls per minute: the coaches disagree. Concept2 says 40 to 60, Rox Lyfe 35 to 45, Dearden 30 to 40. Shorter people pull more often. Test which rate gives you the best pace for the same effort.', 'Concept2, Rox Lyfe, Dearden'],
+     ['Set the machine by drag factor. That is the number the screen shows for how heavy the fan feels (More Options, Display Drag Factor). Start between 80 and 120 for men and 70 and 110 for women, then test two or three settings over the same distance.', 'The Progrm, Rox Lyfe'],
+     ['Shape: stand a foot and a half to two feet from the machine. Hands start just above eye level with elbows bent about 90 degrees. Head, chest and shoulders drop first, then the hips fold, then the knees bend a little. Hands finish beside the thighs.', 'Concept2 technique page'],
+     ['Make the first 3 or 4 pulls short and quick to get the fan spinning.', 'The Progrm'],
+     ['Going all out here saves 2 to 3 seconds and costs more than that later.', 'Jane Erbacher, Erg Army']],
+    [['The mixed doubles sled weighs 152 kg with the sled included.', 'Rox Lyfe'],
+     ['Three arm positions: high with straight arms, middle with bent arms, low with forearms on the poles. Low gives the most push when the sled feels heavy. You can switch during the 50 m.', 'Rox Lyfe'],
+     ['Turn your head and rest your cheek against the pole. It keeps your back flat. Standing tall puts the work in your calves, and you need those for the run.', 'Meg Jacoby'],
+     ['Short quick steps to start it, longer steps once it rolls, feet landing under your body.', 'Rox Lyfe'],
+     ['Plan your stops. A 5 second breather every 6.25 m is faster than pushing until the sled stalls.', 'Rox Lyfe, Meg Jacoby'],
+     ['Check your pacing with the next run. If that run is much slower than your others, you pushed too hard.', 'Rox Lyfe'],
+     ['Train it: push 20 m at more than race weight, once every 90 seconds, 6 times. Or run 500 m then push 30 m, 4 times with no rest.', 'Rox Lyfe']],
+    [['The mixed doubles sled weighs 103 kg.', 'Rox Lyfe'],
+     ['Three phases: hinge at the hips and pull to get it moving, walk backwards while it rolls, then short arm pulls near the back line.', 'Rox Lyfe'],
+     ['Treat every pull like a deadlift. Legs and hips move the sled and the arms only add speed. Take the slack out of the rope first, because the rope stretches.', 'Louis Osselaer, Elite 15'],
+     ['Walk back with straight arms to save your biceps.', 'Jake Dearden'],
+     ['Start with your feet an inch behind the front line and count your steps, so you use the whole box without touching a line.', 'Meg Jacoby'],
+     ['Pulling hand over hand with arms only is very hard for most people at this weight.', 'Rox Lyfe']],
+    [['In doubles, swap every 7 or 8 burpees, or every 5 for the weaker one. Turns that short mean you can jump both feet up fast. Always finish a rep you started.', 'Meg Jacoby'],
+     ['The next person puts their hands where the partner\'s feet landed. No gap and no walking.', 'Meg Jacoby'],
+     ['Hands go down no more than 30 cm in front of your feet, and your feet must not pass your hand spot when you stand. Judges watch both.', 'Rox Lyfe'],
+     ['Swing your arms hard into the jump, land soft and low, and go straight down from the landing. Do not stand tall between reps.', 'Rox Lyfe'],
+     ['Breathe out on the jump, quick breath in on the way down.', 'Rox Lyfe'],
+     ['Train it: 10 burpees at the start of every minute, for 20 minutes.', 'Alexander Roncevic']],
+    [['Pace: 5 to 15 seconds per 500 m slower than your best 2 km. About what you could hold for 5 km.', 'Rox Lyfe, Concept2'],
+     ['24 to 32 strokes a minute. The slide forward takes twice as long as the push. Meg Jacoby stays under 30.', 'Concept2, Meg Jacoby'],
+     ['Breathe out on the push, in on the slide forward.', 'Rox Lyfe'],
+     ['The handle finishes at the lower ribs. The body swings from 2 o\'clock to 10 o\'clock and no further. The strap sits over the ball of the foot.', 'Meg Jacoby, Concept2'],
+     ['Ease off a touch for the last 100 to 200 m so your legs are ready to run. It costs a few seconds at most.', 'Paul Gillingham, Rox Lyfe coach'],
+     ['Doubles: swap at 500 m. The rower counts down out loud, steps off to the left and parks the handle. Whoever has bigger feet rows first.', 'Paul Richardson, mixed doubles age-group world champion']],
+    [['Hold the handle at its front curve and squeeze with your little fingers. They give up first.', 'Meg Jacoby'],
+     ['Posture fails before the hands do. Keep your chest up and the grip lasts longer.', 'Dr Adam Storey, HYROX sports science council'],
+     ['Short steps, slower into the corners and faster out. Stop the bells from bouncing.', 'Rox Lyfe, Jake Dearden'],
+     ['If you need breaks, plan them: 50 m, bells down for 5 seconds, go again. Put them down before your grip fails.', 'Paul Gillingham, Meg Jacoby'],
+     ['Doubles: pass the bells sideways or backwards, never forwards. The partner walks right behind.', 'Rox Lyfe'],
+     ['Leave the bells standing upright at the end. Lying down is a 30 second penalty.', 'Rox Lyfe']],
+    [['Pick-up: swing the bag between your legs and let your hips turn it onto your shoulders. Hold the centre handles.', 'John Singleton, The Progrm'],
+     ['Step straight through while you are fresh. When you tire, add a quick touch of the feet together between steps.', 'John Singleton'],
+     ['Common fault: the knee straightens before the hip, so the chest tips forward. Fix it in the gym with split squats, front foot on a low step.', 'John Singleton'],
+     ['Arms loose and wide on the bag. Drag the back foot along the floor for a tiny rest on each step.', 'Meg Jacoby'],
+     ['If you must rest, do 10 steps and then a short pause standing with the bag still on. Bag on the floor is a 15 second penalty.', 'The Progrm, Rox Lyfe'],
+     ['Doubles: 3 or 4 swaps at most. The partner stands behind and ducks under the bag to take it.', 'Sophia Kaiser, Meg Jacoby']],
+    [['Mixed doubles use a 6 kg ball. The women\'s target is at 2.7 m and the men\'s at 3.0 m.', 'Rox Lyfe'],
+     ['Start the squat as the ball arrives, so the catch and the squat are one movement. Breathe in going down, out on the throw.', 'Rox Lyfe'],
+     ['Two hands and your chin on the ball at the bottom. Stand an arm\'s length from the wall.', 'Meg Jacoby'],
+     ['Doubles: sets of 10 to 15, and agree who starts during the last run.', 'Rox Lyfe'],
+     ['Solo: a set plan that adds up to 100 is 16, 15, 14, 13, 12, 11, 10, 9. Finish the first set with 5 to 10 throws still in you.', 'Rox Lyfe'],
+     ['Resting: Cole Learn rests holding the ball, because putting it down costs more. Meg Jacoby puts it down to reset after a missed rep.', 'Cole Learn, Meg Jacoby'],
+     ['Train it: as many throws as you can in 90 seconds, rest 25 seconds, 5 rounds.', 'Paul Gillingham']]
+  ];
+  var MYCLIPS = window.MYCLIPS || {}, MYSTILLS = window.MYSTILLS || {};
+  function mineFor(i) {
+    var m = MINE[i]; if (!m) return '';
+    var src = MYCLIPS[i];
+    return '<div class="mine">' +
+      '<h4>Your race, Kuala Lumpur</h4>' +
+      '<div class="mine-row">' +
+      (src ? '<video class="minevid" muted playsinline controls preload="metadata" src="' + esc(src) + '#t=0.1"></video>' : '') +
+      '<div class="mine-notes"><ul class="plain">' + m.saw.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ul>' +
+      '<p class="fix"><b>Fix first</b> ' + esc(m.fix) + '</p></div></div>' +
+      (MYSTILLS[i] ? '<div class="stills">' + MYSTILLS[i].map(function (f, k) { return '<figure><img loading="lazy" width="420" height="420" src="' + esc(f[0]) + '" alt="Still ' + (k + 1) + ' from your race clip"><figcaption><b>' + (k + 1) + '</b> ' + esc(f[1]) + '</figcaption></figure>'; }).join('') + '</div>' : '') +
+      '<p class="mine-src">' + esc(m.src) + '</p></div>';
+  }
+  function pauseMine(keep) { document.querySelectorAll('video.minevid').forEach(function (v) { if (v !== keep) v.pause(); }); }
+  // your own clips never start by themselves. Pressing play on one pauses every other clip on the page.
+  document.addEventListener('play', function (e) {
+    var v = e.target;
+    if (v && v.classList && v.classList.contains('minevid')) { pauseMine(v); pauseYT(); }
+  }, true);
+  document.getElementById('mine-note').textContent = Object.keys(MYCLIPS).length
+    ? 'Your clips sit inside each card below, with the sound removed. They only play on this laptop copy of the page.'
+    : 'This copy shows the notes only. Your clips play on the laptop copy of the page.';
+
   document.getElementById('stations').innerHTML = S.map(function (s, i) {
     var media = mediaFor(s, i);
     return '<article class="panel station" id="station-' + (i + 1) + '">' +
@@ -884,8 +1138,10 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
       '<div class="times only-s"><span class="chip fire">You, shared ' + s.you + '</span><span class="chip cold">Solo winner ' + SOLO[i] + '<b class="d">' + gap(s.you, SOLO[i]) + ' or more</b></span><span class="chip">Pro record ' + WR[i] + '<b class="d">' + gap(s.you, WR[i]) + ' or more</b></span></div>' +
       media +
       '<div class="look"><h4>Watch for</h4><ul class="plain">' + s.look.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ul></div>' +
+      mineFor(i) +
       '<p class="swap only-d"><b>Doubles swap</b> ' + esc(s.swap) + ' <span class="who">Rox Lyfe</span></p>' +
       '<ul class="plain">' + s.cues.map(function (c) { return '<li>' + esc(c[0]) + ' <span class="who">' + esc(c[1]) + '</span></li>'; }).join('') + '</ul>' +
+      '<div class="look"><h4>Next level</h4><ul class="plain">' + ADV[i].map(function (c) { return '<li>' + esc(c[0]) + ' <span class="who">' + esc(c[1]) + '</span></li>'; }).join('') + '</ul></div>' +
       '</article>';
   }).join('');
 
@@ -923,6 +1179,7 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
       '<div class="times"><span class="chip fire">' + esc(r.now) + '</span><span class="chip cold">' + esc(r.goal) + '</span></div>' +
       mediaFor(r, i) +
       '<div class="look"><h4>How to do it</h4><ul class="plain">' + r.how.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ul></div>' +
+      mineFor(i) +
       (r.cues.length ? '<ul class="plain">' + r.cues.map(function (c) { return '<li>' + esc(c[0]) + ' <span class="who">' + esc(c[1]) + '</span></li>'; }).join('') + '</ul>' : '') +
       '</article>';
   }).join('');
@@ -947,6 +1204,7 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
   function drop(entry) { clearInterval(entry.timer); try { entry.player.destroy(); } catch (e) {} }
   function entryFor(box) { for (var n = 0; n < live.length; n++) if (live[n].box === box) return live[n]; return null; }
   function pauseOthers(keep) { live.forEach(function (o) { if (o !== keep) { try { o.player.pauseVideo(); } catch (e) {} } }); }
+  pauseYT = function () { pauseOthers(null); };
   function load(box, play) {
     if (!apiReady) return;
     var old = entryFor(box);
@@ -961,7 +1219,7 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
       events: { onStateChange: function (ev) {
         if (ev.data === 1) {
           if (!entry.primed) { entry.primed = true; if (!entry.chosen) { entry.player.pauseVideo(); return; } }
-          entry.playing = true; pauseOthers(entry);
+          entry.playing = true; pauseOthers(entry); pauseMine();
         } else if (ev.data === 2 || ev.data === 0) { entry.playing = false; }
         markBox(box);
       } }
