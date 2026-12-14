@@ -71,6 +71,14 @@ html { scroll-padding-top: 120px; }
 .jump { margin: 0 2px 18px; }
 .station { scroll-margin-top: 120px; }
 
+body:not(.can-embed) .embed-only, body.can-embed .no-embed-only { display: none !important; }
+.banner { display: block; background: var(--yellow); color: #000; font-family: var(--display); font-weight: 800; font-size: 19px; letter-spacing: .04em; text-transform: uppercase; line-height: 1.2; padding: 14px 16px; text-decoration: none; }
+.banner:hover { background: var(--white); }
+.ledger.block { min-width: 640px; }
+.ledger.block th { white-space: nowrap; }
+.ledger.block td:nth-child(2) { white-space: nowrap; color: var(--fog); }
+.ledger.block td:last-child { min-width: 0; white-space: nowrap; color: var(--white); font-family: var(--display); font-weight: 700; font-size: 19px; }
+
 /* ---------- this week ---------- */
 .week .lead { margin-bottom: 20px; }
 ul.checks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; max-width: var(--measure); }
@@ -236,6 +244,8 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
 </nav>
 <div class="wrap">
 
+<a class="banner no-embed-only" href="https://peninu007.github.io/hyrox/">Video cannot play inside Claude. Tap here for the full page with the podium clips.</a>
+
 <header class="top" data-tab="week">
   <span class="eyebrow">HYROX plan, Neville and Elaura, updated 14 December 2026</span>
   <h1 class="title">Road to <em>first place</em></h1>
@@ -244,17 +254,19 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
 
 <section data-tab="week" class="panel fire week">
   <div class="panel-head"><h2>This week</h2><span class="chip cold">Mon 14 to Sun 20 December</span></div>
-  <p class="lead">Recover from Saturday's race and start the easy-run habit.</p>
+  <p class="lead">Two rest days after the race, then your first real run week: three runs, one of them hard.</p>
   <div class="two">
     <div>
       <h3 class="sub">Your sessions, tick them off</h3>
       <ul class="checks">
         <li><label><input type="checkbox" data-k="rest"><span><b>Mon and Tue: rest or walk.</b>Let the legs come back.</span></label></li>
-        <li><label><input type="checkbox" data-k="easy1"><span><b>Wed: easy run 1.</b> 25 minutes with your heart under 140. Jog, and walk each time it climbs past 140.</span></label></li>
-        <li><label><input type="checkbox" data-k="skill"><span><b>Thu or Fri: station skill.</b> Burpee broad jumps, 5 x 10 m, walk back between each. Slow and tidy, no clock.</span></label></li>
-        <li><label><input type="checkbox" data-k="easy2"><span><b>Sat or Sun: easy run 2.</b> 30 minutes with your heart under 140.</span></label></li>
-        </ul>
-      <p class="note" style="margin-top:16px">No hard run this week. The race was your hard session. The two easy runs take the place of two HIIT classes. Your strength sessions can stay. <span class="only-d">Elaura does the same week at her own easy heart rate.</span></p>
+        <li><label><input type="checkbox" data-k="easy1"><span><b>Wed: easy run plus strides.</b> 30 minutes easy, heart under 145, slow enough to talk in full sentences. Then 6 strides: 20 seconds fast and relaxed, walk back between each.</span></label></li>
+        <li><label><input type="checkbox" data-k="hard1"><span><b>Fri: your first threshold run.</b> 10 minutes easy. Then run hard for 6 minutes, jog slowly for 75 seconds, and do that 3 times. Hard means you can only say three words at a time. 10 minutes easy to finish. If your legs are still sore from the race, swap this with Sunday.</span></label></li>
+        <li><label><input type="checkbox" data-k="skill"><span><b>Sat: station skill.</b> Do 10 m of burpee broad jumps, walk back, and repeat 5 times. Tidy first, then faster each set.</span></label></li>
+        <li><label><input type="checkbox" data-k="long1"><span><b>Sun: long easy run.</b> 45 minutes with your heart under 145.</span></label></li>
+        <li><label><input type="checkbox" data-k="str"><span><b>Strength twice,</b> on any two days. Keep these. The runs replace your HIIT classes.</span></label></li>
+      </ul>
+      <p class="note" style="margin-top:16px">Friday is the session that makes you faster. The easy runs are slow on purpose so you can hit Friday at full power. From next week it becomes four runs a week. The full 12 weeks are under Training. <span class="only-d">Elaura does the same week at her own paces.</span></p>
     </div>
     <div>
       <h3 class="sub">Station of the week: burpee broad jumps</h3>
@@ -265,7 +277,8 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
         <li><b>Hands land close to your toes.</b> Then step or hop your feet up to your hands.</li>
         <li><b>Small, low jumps with feet level.</b> Fifteen small ones cost less than ten huge ones. <span class="who">Mat Fraser</span></li>
       </ul>
-      <div class="watch" style="margin-top:16px"><a class="btn" href="#station-4">Watch the podium do it</a></div>
+      <div class="stagebox embed-only" style="margin-top:14px" data-v="5s_DDfNRo0c" data-s="1010" data-label="Men's world final, burpee broad jumps"></div>
+      <div class="watch" style="margin-top:14px"><a class="btn" href="#station-4">All burpee clips and cues</a></div>
     </div>
   </div>
   <p class="note" style="margin-top:18px">On Sunday, say "check my Garmin week" to Claude. It reads your watch, marks what got done, and writes next week's card here.</p>
@@ -364,32 +377,32 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
 </section>
 
 <section data-tab="pros" class="panel hex">
-  <div class="panel-head"><h2>What the pros say about run pace</h2><span class="chip cold">Named advice, links at the bottom</span></div>
+  <div class="panel-head"><h2>What the pros say about run pace</h2><span class="chip cold">In plain words, links under Info</span></div>
   <div class="two">
     <div>
-      <h3 class="sub">Building the engine</h3>
+      <h3 class="sub">How they get faster</h3>
       <ul class="plain">
-        <li><b>Most running is easy.</b> World champion Dylan Scott did 81% of his training in the two easiest heart rate zones in the 12 weeks before Worlds. Lauren Weeks says only about 5% of her week is very hard. <span class="who">Scott, Weeks</span></li>
-        <li><b>Two easy runs for every hard one.</b> About half of all training time should be running. <span class="who">Matt Fitzgerald</span></li>
-        <li><b>One threshold run a week.</b> Threshold is the fastest pace you could hold for about an hour. Start with 3 x 6 minutes with a 75 second jog between. Build toward 7 x 5 minutes with 60 seconds rest. <span class="who">Rich Ryan, Lauren Weeks</span></li>
-        <li><b>One long easy run a week.</b> If you cannot run for an hour without stopping, you are not ready to race hard. <span class="who">Hunter McIntyre</span></li>
-        <li><b>Add a little each week.</b> 3 to 8 more minutes per session, no big jumps. "A slow straight line will get you there faster than fast zig zags." <span class="who">Rich Ryan</span></li>
-        <li><b>Save your legs.</b> Put some of the hard work on the bike, rower or SkiErg so running injuries do not stop you. <span class="who">Tiago Lousa, Meg Jacoby</span></li>
+        <li><b>Most of their running feels easy.</b> World champion Dylan Scott did 81% of his training at an easy, chatting effort in the 12 weeks before Worlds. Lauren Weeks says only about 5% of her week is all-out. <span class="who">Scott, Weeks</span></li>
+        <li><b>Two easy runs for every hard one.</b> And about half of all training time is running. <span class="who">Matt Fitzgerald</span></li>
+        <li><b>One hard run a week.</b> Hard means the fastest speed you could keep up for about an hour. Coaches call it threshold. Start small: run hard for 6 minutes, jog for 75 seconds, 3 times. Over months, build to 5 minutes hard with a 60 second jog, 7 times. <span class="who">Rich Ryan, Lauren Weeks</span></li>
+        <li><b>One long slow run a week.</b> If you cannot run for an hour without stopping, you are not ready to race hard. <span class="who">Hunter McIntyre</span></li>
+        <li><b>Add a little each week.</b> 3 to 8 more minutes per run, never a big jump. "A slow straight line will get you there faster than fast zig zags." <span class="who">Rich Ryan</span></li>
+        <li><b>Protect your legs.</b> Do some of the hard work on the bike, rower or SkiErg, so a sore knee or shin does not stop your training. <span class="who">Tiago Lousa, Meg Jacoby</span></li>
       </ul>
     </div>
     <div>
-      <h3 class="sub">Holding pace on tired legs</h3>
+      <h3 class="sub">How they keep the pace when tired</h3>
       <ul class="plain">
-        <li><b>One tired-legs run a week, no more.</b> The pros call it compromised running. If every session is like this you lose the benefit of clean, fast running. <span class="who">Jake Dearden, Brakken Kraker</span></li>
-        <li><b>Simple version:</b> 8 deadlifts, then run 4 minutes, repeat. Watch your heart rate after the lift and your pace at that heart rate. <span class="who">Brakken Kraker</span></li>
-        <li><b>Fast running first, stations after.</b> 3 x 6 minutes at threshold, then a 20 to 40 minute station circuit. <span class="who">Rich Ryan</span></li>
-        <li><b>Skip the weekly full race rehearsal.</b> Use chunks of the race. Jake Dearden runs the full course only every two to three weeks. <span class="who">Piers Plowman, Dearden</span></li>
-        <li><b>Race it like a half marathon.</b> No sprint on run 1, no all-out SkiErg. <span class="who">Jake Dearden</span></li>
-        <li><b>Run the Roxzone.</b> If a station leaves you walking the transition, ease the station a touch. A good target is Roxzone time at 75 to 90% of your average km split. Yours was 113%. <span class="who">Meg Jacoby, Rox Lyfe</span></li>
+        <li><b>Once a week, run straight after a station exercise.</b> Only once. If every run is on tired legs, you never practise running fast. <span class="who">Jake Dearden, Brakken Kraker</span></li>
+        <li><b>The simple version:</b> do 8 deadlifts, run for 4 minutes, and repeat. Watch how fast you can run at the same heart rate from week to week. <span class="who">Brakken Kraker</span></li>
+        <li><b>Run fast first, do stations after.</b> Do the hard run, then 20 to 40 minutes of station exercises. <span class="who">Rich Ryan</span></li>
+        <li><b>No full practice race every week.</b> Train pieces of the race. Jake Dearden does the whole thing only every two to three weeks. <span class="who">Piers Plowman, Dearden</span></li>
+        <li><b>Pace it like a half marathon.</b> No sprint on run 1 and no all-out SkiErg. <span class="who">Jake Dearden</span></li>
+        <li><b>Jog between the track and the stations.</b> If a station leaves you walking to the next run, you went too hard on it. You spent 7:11 in those walk zones. First place spent about 4. <span class="who">Meg Jacoby, Rox Lyfe</span></li>
       </ul>
     </div>
   </div>
-  <p class="note" style="margin-top:18px">The pros do not all agree. Joanna Wietrzyk and Hidde Weersma run 70 to 120 km a week. Pelayo Menendez says many athletes should run less and make the hard sessions better. For where you two are now, more easy running is the safe bet, and every coach above says to build it slowly.</p>
+  <p class="note" style="margin-top:18px">The pros do not all agree. Joanna Wietrzyk and Hidde Weersma run 70 to 120 km a week. Pelayo Menendez says many athletes should run less and make the hard sessions better. For where you two are now, more running is the safe bet, and every coach above says to build it slowly.</p>
 </section>
 
 <section data-tab="pros" class="panel only-d">
@@ -424,6 +437,61 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
   <div class="stations" id="stations"></div>
 </section>
 
+<section data-tab="training" class="panel fire">
+  <div class="panel-head"><h2>From 6:21 to 4:00 per km</h2><span class="chip cold">What moves your run pace, biggest first</span></div>
+  <ol class="steps">
+    <li><b>Run four times a week, every week.</b> Since August you have averaged about one and a half runs a week. Going to four is the biggest single change you can make.</li>
+    <li><b>One hard run.</b> Hard means the fastest speed you could keep up for about an hour. Coaches call it threshold. This is the session that makes 6:21 per km feel slow. <span class="who">Rich Ryan, Lauren Weeks</span></li>
+    <li><b>One long easy run, building to 90 minutes.</b> <span class="who">Hunter McIntyre</span></li>
+    <li><b>Strides after one easy run.</b> Six bursts of 20 seconds, fast but relaxed, with a walk back. They teach your legs speed without tiring you. This one is from general run coaching. I did not get it from a HYROX pro.</li>
+    <li><b>One run-plus-stations session.</b> So running fast on tired legs stops being a shock. <span class="who">Jake Dearden, Brakken Kraker</span></li>
+    <li><b>Easy days stay easy.</b> Most of your sessions so far landed in the middle: too hard to recover from, too easy to force a change. Easy runs under 145 beats let the hard days be hard.</li>
+  </ol>
+  <p class="note" style="margin-top:16px">If the plan feels slow, look at the hard days. Tuesday's reps and Saturday's session should leave you empty. The easy runs are there so you can hit those two at full power and run four times a week without getting hurt. Your running goes from about 2 hours a week to 3 hours 45 by week 12.</p>
+</section>
+
+<section data-tab="training" class="panel">
+  <div class="panel-head"><h2>The pace ladder</h2><span class="chip">One rung at a time</span></div>
+  <div class="scroll">
+    <table class="ledger block">
+      <thead><tr><th>Rung</th><th>Race run pace</th><th>Tuesday hard-run pace to reach first</th><th>Where that puts you</th></tr></thead>
+      <tbody>
+        <tr><td>Now</td><td>6:21 per km</td><td>Find it this Friday</td><td>Your race on 12 December</td></tr>
+        <tr><td>1</td><td>5:45 per km</td><td>5:30 per km</td><td>36 seconds per km faster than now</td></tr>
+        <tr><td>2</td><td>5:15 per km</td><td>5:00 per km</td><td>Over a minute per km faster than now</td></tr>
+        <tr><td>3</td><td>4:45 per km</td><td>4:30 per km</td><td>Halfway to first place pace</td></tr>
+        <tr><td>4</td><td>4:20 per km</td><td>4:05 per km</td><td>Close to the sub-60 doubles teams</td></tr>
+        <tr><td>5</td><td>4:00 per km</td><td>3:45 per km</td><td><span class="only-d">First place pace in mixed doubles was 4:09</span><span class="only-s">First place pace solo was 3:59</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note" style="margin-top:16px">How to use it: after each Tuesday hard run, look at the pace your watch shows for the hard parts. When you can finish every hard part at a rung's Tuesday pace, still able to say three words, you are ready to race at that rung. Then aim Tuesday at the next rung. The 15 second gap between Tuesday pace and race pace is my estimate, because in a race you run between stations on tired legs. <span class="only-d">For doubles, the rung you are on is whichever of you two is lower.</span></p>
+</section>
+
+<section data-tab="training" class="panel">
+  <div class="panel-head"><h2>Your 12-week run block</h2><span class="chip">Starts Monday 21 December</span></div>
+  <div class="scroll">
+    <table class="ledger block">
+      <thead><tr><th>Week</th><th>Starts</th><th>Tuesday hard run</th><th>Sunday long run</th><th>Running that week</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>21 Dec</td><td>Test day, 22 or 23 Dec</td><td>45 min</td><td>2 h</td></tr>
+        <tr><td>2</td><td>28 Dec</td><td>Japan week: three easy runs of 35 min, no hard run</td><td>one of the three</td><td>1 h 45</td></tr>
+        <tr><td>3</td><td>4 Jan</td><td>6 min hard, 4 times</td><td>50 min</td><td>2 h 15</td></tr>
+        <tr><td>4</td><td>11 Jan</td><td>5 min hard, 5 times</td><td>55 min</td><td>2 h 30</td></tr>
+        <tr><td>5</td><td>18 Jan</td><td>Test day, lighter week</td><td>45 min</td><td>2 h</td></tr>
+        <tr><td>6</td><td>25 Jan</td><td>6 min hard, 5 times</td><td>60 min</td><td>2 h 45</td></tr>
+        <tr><td>7</td><td>1 Feb</td><td>5 min hard, 6 times</td><td>65 min</td><td>3 h</td></tr>
+        <tr><td>8</td><td>8 Feb</td><td>8 min hard, 4 times</td><td>70 min</td><td>3 h 15</td></tr>
+        <tr><td>9</td><td>15 Feb</td><td>Test day, lighter week</td><td>50 min</td><td>2 h 15</td></tr>
+        <tr><td>10</td><td>22 Feb</td><td>5 min hard, 7 times</td><td>80 min</td><td>3 h 30</td></tr>
+        <tr><td>11</td><td>1 Mar</td><td>10 min hard, 3 times</td><td>85 min</td><td>3 h 40</td></tr>
+        <tr><td>12</td><td>8 Mar</td><td>8 min hard, 4 times</td><td>90 min</td><td>3 h 45</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note" style="margin-top:16px">How to read it: "6 min hard, 4 times" means run hard for 6 minutes, jog slowly for 60 to 75 seconds, and do that 4 times. It is counted in minutes, not km. Hard means the fastest speed you could keep up for about an hour, where you can only say three words at a time. Coaches call that threshold. Every hard run starts and ends with 10 easy minutes. Weeks 5 and 9 are lighter on purpose so your body can soak up the work. If a week goes badly or you get sick, repeat it and do not skip ahead. The steps follow Rich Ryan's rule of adding 3 to 8 minutes per session each week and build to Lauren Weeks's session of 5 minutes hard, 7 times. <span class="only-d">Each of you runs the same block at your own paces.</span></p>
+</section>
+
 <section data-tab="training" class="panel">
   <div class="panel-head"><h2>Your training week</h2><span class="chip">Built from Dearden, Rich Ryan and Fitzgerald</span></div>
   <div class="scroll">
@@ -431,10 +499,10 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
       <thead><tr><th>Day</th><th>Session</th><th>How it should feel</th></tr></thead>
       <tbody>
         <tr><td>Mon</td><td>Strength: legs and pulling (squats, deadlifts, rows), then 10 easy minutes on the SkiErg</td><td>Heavy but tidy</td></tr>
-        <tr><td>Tue</td><td>Threshold run: 3 x 6 min with 75 sec jog, building over months to 7 x 5 min</td><td>Hard, you can say three words</td></tr>
-        <tr><td>Wed</td><td>Easy run, 30 to 45 min</td><td>You can chat the whole way</td></tr>
+        <tr><td>Tue</td><td>Hard run: 6 minutes hard then a 75 second jog, 3 times. Over the months this grows to 5 minutes hard, 7 times</td><td>Hard, you can say three words</td></tr>
+        <tr><td>Wed</td><td>Easy run, 30 to 45 min, then 6 strides of 20 seconds</td><td>You can chat the whole way, strides fast but relaxed</td></tr>
         <tr><td>Thu</td><td>Strength plus station skill: wall balls, burpee broad jumps, lunges, sled if the gym has one</td><td>Practise form, stop before it gets ugly</td></tr>
-        <tr><td>Fri</td><td>Rest, or an easy bike spin</td><td>Easy</td></tr>
+        <tr><td>Fri</td><td>Easy run, 30 min. Rest instead if your legs feel heavy</td><td>Easy</td></tr>
         <tr><td>Sat</td><td><span class="only-d">Together: 1 km run side by side, then one shared station with real handovers, repeat 4 to 6 times</span><span class="only-s">1 km run, then one full station on your own, repeat 4 to 6 times</span></td><td>Race effort, same pace on every km</td></tr>
         <tr><td>Sun</td><td>Long easy run, 60 min building to 90</td><td>Slow on purpose</td></tr>
       </tbody>
@@ -460,24 +528,6 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
   <p class="note" style="margin-top:16px">First test day: Tuesday 22 or Wednesday 23 December, before your Japan trip, so you have a clean starting number. The station targets are the winner's splits from your Kuala Lumpur race. <span class="only-d">In doubles those were shared by two people, so on your own they are a far goal. </span>Your first job each time is to beat your own last test. The 1 km target is my estimate of the fresh speed needed to hold first place pace for eight runs. Run it flat, outdoors or on a track, since the watch misreads treadmill distance.</p>
 </section>
 
-<section data-tab="training" class="panel fire">
-  <div class="panel-head"><h2>The honest timeline</h2><span class="chip warn">My estimate, checked on every test day</span></div>
-  <p class="only-d">First place means beating all 2,002 mixed teams. Coach Rich Ryan says many athletes need around three years to build what the sport asks for. One writer, Harry Bullmore, went from 1:28:46 to 1:15:24 in about six months by adding three runs a week and one HYROX session. Expect a big first jump, then slower gains the closer you get. I cannot promise a win. The winning splits are known numbers, and the test days show how fast you are closing on them.</p>
-  <p class="only-s">First place in Kuala Lumpur Men's Open was 1:00:10, ahead of 1,689 men. Coach Rich Ryan says many athletes need around three years to build what the sport asks for. One writer, Harry Bullmore, went from 1:28:46 to 1:15:24 in about six months by adding three runs a week and one HYROX session. Expect a big first jump, then slower gains the closer you get. I cannot promise a win. The winning splits are known numbers, and the test days show how fast you are closing on them.</p>
-  <div class="stages only-d" style="margin-top:16px">
-    <div class="stage"><span class="eyebrow">Stage 1, next 6 months</span><span class="big">1:15 to 1:20</span><p>Team runs near 5:20 per km. Three runs a week are normal for both of you. Run 1 held back, Roxzone jogged, handovers planned.</p></div>
-    <div class="stage"><span class="eyebrow">Stage 2, about 12 months</span><span class="big">1:10</span><p>Team runs near 4:50 per km. An hour of easy running feels easy. Wall balls in planned sets with no failed reps.</p></div>
-    <div class="stage"><span class="eyebrow">Stage 3, 18 to 24 months</span><span class="big">1:05</span><p>Team runs near 4:25 per km. Every lap after run 1 within 15 seconds per km of the others.</p></div>
-    <div class="stage"><span class="eyebrow">Stage 4, about 3 years</span><span class="big">Sub-60</span><p>Team runs near 4:06 per km, stations near 23 minutes, Roxzone near 4. That puts you in the top 20 teams of a race like Kuala Lumpur.</p></div>
-    <div class="stage"><span class="eyebrow">Stage 5, 3 to 4 years</span><span class="big" style="color:var(--yellow)">First place</span><p>56:48 or faster. Runs at 4:09 per km and stations near 20:30. On fresh legs each of you probably needs a 10 km near 39 minutes. That 10 km figure is my inference, so treat it as a guide.</p></div>
-  </div>
-  <div class="stages only-s" style="margin-top:16px">
-    <div class="stage"><span class="eyebrow">Stage 1, next 6 months</span><span class="big">1:25 to 1:30</span><p>Your first solo race. Runs near 5:30 per km. All eight stations done alone at a steady effort, Roxzone jogged.</p></div>
-    <div class="stage"><span class="eyebrow">Stage 2, about 12 months</span><span class="big">1:15</span><p>Runs near 4:55 per km. An hour of easy running feels easy. Wall balls in planned sets with no failed reps.</p></div>
-    <div class="stage"><span class="eyebrow">Stage 3, about 2 years</span><span class="big">1:07</span><p>Runs near 4:25 per km. Stations near 28 minutes. Every lap after run 1 within 15 seconds per km of the others.</p></div>
-    <div class="stage"><span class="eyebrow">Stage 4, 3 to 4 years</span><span class="big" style="color:var(--yellow)">First place</span><p>1:00:10 or faster. Runs at 3:59 per km, stations near 25 minutes, Roxzone near 4. On fresh legs you probably need a 10 km near 36 minutes. That 10 km figure is my inference, so treat it as a guide.</p></div>
-  </div>
-</section>
 
 <section data-tab="info" class="panel">
   <div class="panel-head"><h2>Where the numbers come from</h2></div>
@@ -520,6 +570,7 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
   var M = "Men's world final", W = "Women's world final", J = 'Meg Jacoby coaching', F = 'Mat Fraser coaching', D = 'Jake Dearden coaching';
   // The laptop copy and the GitHub Pages copy may embed the YouTube player. The claude.ai copy shows links.
   var EMBED = /^https?:$/.test(location.protocol) && /^(localhost|127\.0\.0\.1|peninu007\.github\.io)$/.test(location.hostname);
+  if (EMBED) document.body.classList.add('can-embed');
   function yt(c) { return 'https://www.youtube.com/watch?v=' + c[1] + '&t=' + c[2] + 's'; }
 
   var S = [
@@ -591,7 +642,7 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
       b.setAttribute('aria-selected', String(on));
       if (on) { var l = b.parentNode; l.scrollLeft = b.offsetLeft - (l.clientWidth - b.offsetWidth) / 2; }
     });
-    if (t !== 'stations') stopVideos();
+    stopVideos();
     try { history.replaceState(null, '', '#' + t); } catch (e) {}
     if (!keepScroll) window.scrollTo(0, 0);
   }
@@ -615,12 +666,12 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
 
   var esc = function (t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); };
   document.getElementById('video-note').textContent = EMBED
-    ? 'Each station opens on the 2025 World Championship men\'s final, won by Tim Wenisch, frozen on the moment to study. Press play, or pick another clip: the women\'s final won by Linda Meier, or a coaching clip. Everything starts muted.'
-    : 'This claude.ai copy is not allowed to play outside video. Each button opens that exact moment on YouTube. The copy on your laptop plays the clips right here in the page. Clips: the 2025 World Championship finals won by Tim Wenisch and Linda Meier, plus coaching from ex world champion Meg Jacoby, Mat Fraser and Jake Dearden.';
+    ? 'Each clip plays a short loop of the 2025 World Championship men\'s final, won by Tim Wenisch, with the sound off. Turn the sound on and it plays on. Under each video you can switch to the women\'s final, won by Linda Meier, or to a coaching clip.'
+    : 'This claude.ai copy is not allowed to play outside video. Each button opens that exact moment on YouTube. The full page at peninu007.github.io/hyrox plays the clips right here in the page. Clips: the 2025 World Championship finals won by Tim Wenisch and Linda Meier, plus coaching from ex world champion Meg Jacoby, Mat Fraser and Jake Dearden.';
 
   document.getElementById('stations').innerHTML = S.map(function (s, i) {
     var media = EMBED
-      ? '<div class="stagebox" id="stage-' + i + '"></div><div class="clips">' + s.clips.map(function (c, k) { return '<button type="button" class="btn clip" data-i="' + i + '" data-k="' + k + '">' + esc(c[0]) + '</button>'; }).join('') + '</div>'
+      ? '<div class="stagebox" id="stage-' + i + '" data-v="' + s.clips[0][1] + '" data-s="' + s.clips[0][2] + '" data-label="' + esc(s.clips[0][0]) + '"></div><div class="clips">' + s.clips.map(function (c, k) { return '<button type="button" class="btn clip" data-i="' + i + '" data-k="' + k + '">' + esc(c[0]) + '</button>'; }).join('') + '</div>'
       : '<div class="watch">' + s.clips.map(function (c) { return '<a class="btn" href="' + esc(yt(c)) + '">' + esc(c[0]) + '</a>'; }).join('') + '</div>';
     return '<article class="panel station" id="station-' + (i + 1) + '">' +
       '<div class="panel-head"><h3>' + (i + 1) + '. ' + esc(s.name) + '</h3><span class="chip">' + esc(s.dist) + '</span></div>' +
@@ -640,55 +691,63 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
 
   if (!EMBED) return;
 
-  // ---- laptop copy: real YouTube players, muted, frozen on the frame until you press play ----
-  var live = [];          // players currently loaded, oldest first; capped so the laptop stays light
-  var MAX_LIVE = 3;
+  // ---- laptop and web copies: real YouTube players. Each plays a short muted loop of the moment to study.
+  // Turn the sound on and the loop stops, so the clip plays on. Only clips on screen play; at most 3 are loaded.
+  var live = [];
+  var MAX_LIVE = 3, LOOP = 12, apiReady = false;
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var current = S.map(function () { return 0; });
-  var apiReady = false;
 
-  function poster(i) {
-    var c = S[i].clips[current[i]];
-    document.getElementById('stage-' + i).innerHTML = '<button type="button" class="poster" data-i="' + i + '"><span>Load clip</span>' + esc(c[0]) + '</button>';
+  function poster(box) { box.innerHTML = '<button type="button" class="poster"><span>Play clip</span>' + esc(box.dataset.label) + '</button>'; }
+  function drop(entry) { clearInterval(entry.timer); try { entry.player.destroy(); } catch (e) {} }
+  function entryFor(box) { for (var n = 0; n < live.length; n++) if (live[n].box === box) return live[n]; return null; }
+  function load(box) {
+    if (!apiReady) return;
+    var old = entryFor(box);
+    if (old) { drop(old); live.splice(live.indexOf(old), 1); }
+    while (live.length >= MAX_LIVE) { var gone = live.shift(); drop(gone); poster(gone.box); }
+    var start = Number(box.dataset.s);
+    box.innerHTML = '<div></div>';
+    var entry = { box: box };
+    entry.player = new YT.Player(box.firstChild, {
+      videoId: box.dataset.v, width: '100%', height: '100%',
+      playerVars: { start: start, autoplay: 1, mute: 1, playsinline: 1, rel: 0, origin: location.origin }
+    });
+    entry.timer = setInterval(function () {
+      var p = entry.player;
+      try { if (p.isMuted() && p.getPlayerState() === 1 && p.getCurrentTime() > start + LOOP) p.seekTo(start, true); } catch (e) {}
+    }, 500);
+    live.push(entry);
   }
+  stopVideos = function () { live.forEach(function (entry) { drop(entry); poster(entry.box); }); live = []; };
   function mark(i) {
     document.querySelectorAll('.clip[data-i="' + i + '"]').forEach(function (b) { b.classList.toggle('on', Number(b.dataset.k) === current[i]); });
   }
-  function show(i, k, freeze) {
-    if (!apiReady) return;
-    current[i] = k; mark(i);
-    live = live.filter(function (p) { if (p.i !== i) return true; try { p.player.destroy(); } catch (e) {} return false; });
-    while (live.length >= MAX_LIVE) { var old = live.shift(); try { old.player.destroy(); } catch (e) {} poster(old.i); }
-    var c = S[i].clips[k];
-    document.getElementById('stage-' + i).innerHTML = '<div id="yt-' + i + '"></div>';
-    var held = !freeze;
-    var player = new YT.Player('yt-' + i, {
-      videoId: c[1], width: '100%', height: '100%',
-      playerVars: { start: c[2], autoplay: 1, mute: 1, playsinline: 1, rel: 0, origin: location.origin },
-      events: { onStateChange: function (e) { if (!held && e.data === 1) { held = true; e.target.pauseVideo(); } } }
-    });
-    live.push({ i: i, player: player });
-  }
 
-  stopVideos = function () { live.forEach(function (p) { try { p.player.destroy(); } catch (e) {} poster(p.i); }); live = []; };
-  S.forEach(function (s, i) { poster(i); mark(i); });
-  document.getElementById('stations').addEventListener('click', function (e) {
+  document.querySelectorAll('.stagebox').forEach(poster);
+  S.forEach(function (s, i) { mark(i); });
+  document.addEventListener('click', function (e) {
     var b = e.target.closest('.clip, .poster');
     if (!b) return;
-    var i = Number(b.dataset.i);
-    if (b.classList.contains('poster')) show(i, current[i], true);
-    else show(i, Number(b.dataset.k), false);
+    if (b.classList.contains('poster')) { load(b.parentNode); return; }
+    var i = Number(b.dataset.i), k = Number(b.dataset.k), c = S[i].clips[k], box = document.getElementById('stage-' + i);
+    current[i] = k; mark(i);
+    box.dataset.v = c[1]; box.dataset.s = c[2]; box.dataset.label = c[0];
+    load(box);
   });
 
   window.onYouTubeIframeAPIReady = function () {
     apiReady = true;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+    if (!('IntersectionObserver' in window)) return;
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        var i = Number(en.target.id.replace('stage-', ''));
-        if (en.target.querySelector('.poster')) show(i, current[i], true);
+        var box = en.target, entry = entryFor(box);
+        if (en.isIntersecting) {
+          if (!entry) { if (!calm) load(box); }
+          else { try { if (entry.player.isMuted()) entry.player.playVideo(); } catch (e) {} }
+        } else if (entry) { try { entry.player.pauseVideo(); } catch (e) {} }
       });
-    }, { threshold: 0.6 });
+    }, { threshold: 0.5 });
     document.querySelectorAll('.stagebox').forEach(function (el) { io.observe(el); });
   };
   var tag = document.createElement('script');
