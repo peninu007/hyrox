@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Road to first place</title>
+<meta name="claude:search" content="A HYROX mixed doubles training page that compares one team's split times from a 1:30 race with the teams that finished just under 60 minutes in the same race. It shows where the minutes are lost, clips of world championship finalists at each of the eight stations, what pro athletes and coaches say about run pace, how to share stations as a pair, a weekly training plan and staged goals. Black page with yellow accents and bold condensed sports type.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Barlow:wght@400;500;600&display=swap');
+
+/* Race-floor look: black hall, white type, one loud yellow. Yellow marks the target and the thing to press.
+   layout idea: one column of flat black slabs with hard edges, summary first, stations as a card grid */
+:root {
+  color-scheme: dark;
+  --black: #000;
+  --coal: #0b0b0b;
+  --steel: #181818;
+  --line: #2c2c2c;
+  --white: #fff;
+  --fog: #a6a6a6;
+  --dim: #707070;
+  --yellow: #ffe600;
+  --you: var(--white);
+  --target: var(--yellow);
+  --display: 'Barlow Condensed', 'Arial Narrow', Impact, sans-serif;
+  --body: 'Barlow', 'Segoe UI', system-ui, sans-serif;
+  --measure: 66ch;
+  --hex-1: var(--yellow);
+}
+* { box-sizing: border-box; }
+html { background: var(--black); }
+body { margin: 0; background: var(--black); color: var(--white); font-family: var(--body); font-size: 17px; }
+::selection { background: var(--yellow); color: #000; }
+a { color: var(--yellow); text-underline-offset: 3px; }
+a:focus-visible, .btn:focus-visible { outline: 2px solid var(--yellow); outline-offset: 3px; }
+p { line-height: 1.55; margin: 0; max-width: var(--measure); }
+.panel p + p { margin-top: 10px; }
+.muted { color: var(--fog); font-size: 15px; }
+
+.stripe { height: 14px; background: repeating-linear-gradient(-45deg, var(--yellow) 0 16px, #000 16px 32px); }
+.wrap { max-width: 1160px; margin: 0 auto; padding: 34px 16px 72px; display: flex; flex-direction: column; gap: 26px; }
+
+/* ---------- header ---------- */
+header.top { display: flex; flex-direction: column; gap: 14px; padding-bottom: 6px; }
+.eyebrow { font-family: var(--display); font-weight: 700; font-size: 15px; letter-spacing: .2em; text-transform: uppercase; color: var(--yellow); }
+.title { font-family: var(--display); font-style: italic; font-weight: 800; text-transform: uppercase; font-size: clamp(56px, 13vw, 136px); line-height: .84; letter-spacing: -.01em; margin: 0; text-wrap: balance; }
+.title em { font-style: inherit; color: var(--yellow); }
+.lead { font-size: 19px; line-height: 1.5; max-width: var(--measure); color: var(--white); }
+
+/* ---------- doubles or solo switch ---------- */
+body[data-mode="doubles"] .only-s, body[data-mode="solo"] .only-d { display: none !important; }
+.mode { display: inline-flex; align-self: flex-start; border: 2px solid var(--yellow); margin-top: 6px; }
+.mode button { font-family: var(--display); font-weight: 800; font-size: 18px; letter-spacing: .08em; text-transform: uppercase; padding: 10px 18px; background: transparent; color: var(--yellow); border: 0; cursor: pointer; }
+.mode button[aria-pressed="true"] { background: var(--yellow); color: #000; }
+.mode button:focus-visible { outline: 2px solid var(--white); outline-offset: 2px; }
+
+/* ---------- this week ---------- */
+.week .lead { margin-bottom: 20px; }
+ul.checks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; max-width: var(--measure); }
+ul.checks label { display: grid; grid-template-columns: 24px 1fr; gap: 12px; align-items: start; line-height: 1.45; cursor: pointer; }
+ul.checks input { appearance: none; -webkit-appearance: none; width: 24px; height: 24px; margin: 1px 0 0; border: 2px solid var(--yellow); background: transparent; cursor: pointer; }
+ul.checks input:checked { background: var(--yellow); box-shadow: inset 0 0 0 4px #000; }
+ul.checks input:focus-visible { outline: 2px solid var(--white); outline-offset: 2px; }
+ul.checks input:checked + span { color: var(--dim); }
+.bar.mid > i, .legend .m { background: repeating-linear-gradient(-45deg, var(--yellow) 0 4px, #5c5300 4px 8px); }
+.ledger.tests td:first-child { white-space: nowrap; }
+.ledger.tests { min-width: 660px; }
+.ledger.tests th { white-space: nowrap; }
+.ledger.tests td:nth-child(3) { min-width: 200px; color: var(--fog); }
+.ledger.tests td:last-child { min-width: 0; }
+
+/* ---------- slabs ---------- */
+.panel { position: relative; background: var(--coal); border: 1px solid var(--line); padding: 24px; min-width: 0; }
+.panel.fire { border-top: 6px solid var(--yellow); }
+.panel.hex { border-top: 6px solid var(--white); }
+.panel-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px 14px; flex-wrap: wrap; margin: 0 0 20px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.panel-head h2, .panel-head h3 { font-family: var(--display); font-style: italic; font-weight: 800; text-transform: uppercase; line-height: .95; margin: 0; text-wrap: balance; }
+.panel-head h2 { font-size: clamp(30px, 5vw, 44px); }
+.panel-head h3 { font-size: 32px; }
+.panel-head h2::before { content: '//'; color: var(--yellow); margin-right: 10px; }
+h3.sub { font-family: var(--display); font-weight: 700; font-size: 17px; letter-spacing: .14em; text-transform: uppercase; color: var(--yellow); margin: 0 0 12px; }
+
+.chip { display: inline-flex; align-items: center; font-family: var(--display); font-weight: 700; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; padding: 3px 10px; border: 1px solid var(--line); color: var(--fog); font-variant-numeric: tabular-nums; }
+.chip.fire { background: var(--white); border-color: var(--white); color: #000; }
+.chip.cold { background: var(--yellow); border-color: var(--yellow); color: #000; }
+.chip.warn { border-color: var(--yellow); color: var(--yellow); }
+
+/* ---------- big numbers ---------- */
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0; border: 1px solid var(--line); }
+.tile { padding: 16px 18px; display: flex; flex-direction: column; gap: 4px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 0 -1px -1px 0; }
+.tile .eyebrow { color: var(--fog); font-size: 13px; letter-spacing: .16em; }
+.big { font-family: var(--display); font-style: italic; font-weight: 800; font-size: 58px; line-height: .95; color: var(--white); font-variant-numeric: tabular-nums; }
+.big small { display: block; margin-top: 4px; font-style: normal; font-weight: 600; font-size: 15px; letter-spacing: .1em; text-transform: uppercase; color: var(--fog); }
+
+/* ---------- you vs sub-60 bars ---------- */
+.cmp { display: flex; flex-direction: column; gap: 20px; }
+.cmp-row { display: grid; grid-template-columns: 130px 1fr; gap: 14px; align-items: center; }
+.cmp-row .name { font-family: var(--display); font-style: italic; font-weight: 800; font-size: 26px; line-height: 1; text-transform: uppercase; }
+.cmp-row .gap { display: block; font-style: normal; font-weight: 700; font-size: 14px; letter-spacing: .1em; color: var(--yellow); margin-top: 5px; }
+.cmp-bars { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.cmp-bars .line { display: grid; grid-template-columns: 1fr 104px; gap: 10px; align-items: center; }
+.cmp-bars .val { font-family: var(--display); font-weight: 700; font-size: 19px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cmp-bars .val em { font-style: normal; font-weight: 600; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--fog); }
+.bar { position: relative; height: 18px; background: var(--steel); overflow: hidden; }
+.bar > i { position: absolute; inset: 0 auto 0 0; display: block; background: var(--you); }
+.bar.cold > i { background: var(--target); }
+.legend { display: flex; gap: 6px 18px; flex-wrap: wrap; font-size: 14px; color: var(--fog); }
+.legend i { display: inline-block; width: 14px; height: 10px; margin-right: 7px; }
+.legend .y { background: var(--you); } .legend .t { background: var(--target); }
+.note { font-size: 15px; color: var(--fog); border-left: 4px solid var(--yellow); padding: 2px 0 2px 14px; max-width: var(--measure); }
+
+/* ---------- run chart ---------- */
+.runchart { position: relative; display: grid; grid-template-columns: repeat(8, 1fr); gap: 10px; height: 250px; align-items: end; padding: 26px 0 0; border-bottom: 2px solid var(--white); }
+.runchart .col { position: relative; height: 100%; display: flex; align-items: flex-end; justify-content: center; }
+.runchart .col b { display: block; width: 100%; max-width: 76px; background: var(--you); position: relative; }
+.runchart .col b span { position: absolute; top: -24px; left: 50%; transform: translateX(-50%); font-family: var(--display); font-weight: 700; font-size: 18px; color: var(--white); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.runchart .goal { position: absolute; left: 0; right: 0; bottom: 59.3%; border-top: 3px dashed var(--target); pointer-events: none; z-index: 2; }
+.runchart .goal span { position: absolute; right: 0; top: -27px; font-family: var(--display); font-weight: 800; font-size: 15px; letter-spacing: .08em; text-transform: uppercase; color: #000; background: var(--yellow); padding: 2px 8px; }
+.runchart .goal.solo { bottom: 56.9%; }
+.runaxis { display: grid; grid-template-columns: repeat(8, 1fr); gap: 10px; margin-top: 8px; font-size: 13px; color: var(--fog); text-align: center; line-height: 1.3; }
+.runaxis b { display: block; color: var(--white); font-family: var(--display); font-weight: 700; font-size: 16px; letter-spacing: .06em; text-transform: uppercase; }
+
+/* ---------- text blocks ---------- */
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 24px 32px; }
+ul.plain { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; max-width: var(--measure); }
+ul.plain li { position: relative; padding-left: 20px; line-height: 1.45; }
+ul.plain li::before { content: ''; position: absolute; left: 0; top: .62em; width: 10px; height: 3px; background: var(--yellow); transform: skewX(-20deg); }
+.who { font-family: var(--display); font-weight: 700; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; color: var(--fog); white-space: nowrap; }
+.scroll { overflow-x: auto; }
+.ledger { width: 100%; border-collapse: collapse; font-size: 16px; }
+.ledger th { text-align: left; font-family: var(--display); font-weight: 700; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; color: var(--fog); padding: 8px 10px; border-bottom: 2px solid var(--white); }
+.ledger td { padding: 11px 10px; border-bottom: 1px solid var(--line); line-height: 1.4; }
+.ledger td:last-child { min-width: 150px; color: var(--fog); }
+.ledger td:first-child { font-family: var(--display); font-style: italic; font-weight: 800; font-size: 22px; text-transform: uppercase; color: var(--yellow); }
+.ledger td.wrapok { white-space: normal; min-width: 230px; }
+.up { font-family: var(--display); font-weight: 800; font-size: 18px; color: var(--yellow); font-variant-numeric: tabular-nums; }
+
+/* ---------- stations ---------- */
+.stations { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+.station { display: flex; flex-direction: column; gap: 14px; }
+.station .panel-head { margin-bottom: 0; }
+.station figure { margin: 0; border: 1px solid var(--line); background: var(--black); }
+.station svg { display: block; width: 100%; height: auto; }
+.station figcaption { font-size: 14px; color: var(--fog); padding: 9px 12px 11px; border-top: 1px solid var(--line); line-height: 1.4; }
+.station figcaption b { display: inline-block; min-width: 18px; text-align: center; background: var(--yellow); color: #000; font-family: var(--display); font-weight: 800; margin-right: 2px; }
+.stagebox { position: relative; aspect-ratio: 16 / 9; background: var(--black); border: 1px solid var(--line); overflow: hidden; }
+.stagebox iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+.poster { position: absolute; inset: 0; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; background: repeating-linear-gradient(-45deg, #0d0d0d 0 18px, #141414 18px 36px); color: var(--fog); border: 0; cursor: pointer; font-family: var(--display); font-weight: 700; font-size: 16px; letter-spacing: .1em; text-transform: uppercase; }
+.poster span { background: var(--yellow); color: #000; font-weight: 800; font-size: 18px; padding: 6px 16px; }
+.poster:hover span { background: var(--white); }
+.poster:focus-visible { outline: 2px solid var(--yellow); outline-offset: -4px; }
+.clips { display: flex; flex-wrap: wrap; gap: 6px; }
+.clips .btn.on { background: var(--yellow); border-color: var(--yellow); color: #000; }
+.look h4 { font-family: var(--display); font-weight: 700; font-size: 15px; letter-spacing: .14em; text-transform: uppercase; color: var(--yellow); margin: 0 0 8px; }
+.swap { font-size: 15px; line-height: 1.45; background: var(--steel); border-left: 4px solid var(--white); padding: 10px 12px; }
+.swap b { display: block; font-family: var(--display); font-weight: 800; font-size: 15px; letter-spacing: .12em; text-transform: uppercase; color: var(--white); margin-bottom: 2px; }
+.times { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.times .chip { font-size: 16px; letter-spacing: .04em; }
+.watch { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+.btn { display: inline-flex; align-items: center; font-family: var(--display); font-weight: 700; font-size: 15px; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; color: var(--white); padding: 7px 12px; border: 1px solid #4a4a4a; background: transparent; cursor: pointer; }
+.btn:hover { border-color: var(--yellow); color: var(--yellow); }
+.watch .btn:first-child { background: var(--yellow); border-color: var(--yellow); color: #000; }
+.watch .btn:first-child:hover { background: var(--white); border-color: var(--white); color: #000; }
+.fig-man { stroke: var(--white); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+.fig-far { stroke: var(--white); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; fill: none; opacity: .32; }
+.fig-head { fill: var(--black); stroke: var(--white); stroke-width: 3.2; }
+.fig-kit { stroke: #6a6a6a; stroke-width: 2.5; stroke-linecap: round; fill: none; }
+.fig-kitfill { fill: #222; stroke: #6a6a6a; stroke-width: 2; }
+.fig-ground { stroke: #3a3a3a; stroke-width: 2; }
+.fig-hot { stroke: var(--yellow); stroke-width: 2.2; fill: none; stroke-dasharray: 5 4; stroke-linecap: round; }
+.fig-dot { fill: var(--yellow); }
+.fig-num { fill: #000; font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-size: 12px; font-weight: 800; text-anchor: middle; }
+
+/* ---------- timeline, steps, sources ---------- */
+.stages { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.stage { background: var(--steel); border-top: 4px solid #4a4a4a; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+.stage:last-child { border-top-color: var(--yellow); }
+.stage .eyebrow { color: var(--fog); font-size: 13px; letter-spacing: .14em; }
+.stage .big { font-size: 44px; }
+.stage p { font-size: 15px; color: var(--fog); }
+ol.steps { margin: 0; padding-left: 24px; display: flex; flex-direction: column; gap: 10px; max-width: var(--measure); line-height: 1.5; }
+ol.steps li::marker { font-family: var(--display); font-weight: 800; color: var(--yellow); }
+ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px; background: var(--steel); border: 1px solid var(--line); padding: 1px 6px; overflow-wrap: anywhere; }
+.sources { columns: 2 320px; column-gap: 32px; font-size: 14px; }
+.sources a { display: block; margin-bottom: 7px; color: var(--fog); overflow-wrap: anywhere; break-inside: avoid; }
+.sources a:hover { color: var(--yellow); }
+
+@media (max-width: 560px) {
+  .panel { padding: 18px 16px; }
+  .cmp-row { grid-template-columns: 1fr; gap: 8px; }
+  .cmp-bars .line { grid-template-columns: 1fr 96px; }
+  .runchart { gap: 4px; height: 210px; } .runaxis { gap: 4px; font-size: 11px; }
+  .runchart .col b span { font-size: 14px; }
+  .runaxis b { font-size: 13px; }
+  .big { font-size: 46px; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
+
+</style>
+</head>
+<body data-mode="doubles">
+<div class="stripe" aria-hidden="true"></div>
+<div class="wrap">
+
+<header class="top">
+  <span class="eyebrow">HYROX plan, Neville and Elaura, updated 14 December 2026</span>
+  <h1 class="title">Road to <em>first place</em></h1>
+  <p class="lead">You two finished Kuala Lumpur mixed doubles in 1:30:32 on 12 December 2026. The mixed doubles winners did 56:48. The solo men's winner did 1:00:10. This page compares you with them split by split, shows how world championship finalists move at each station, and tells you what to do this week.</p>
+  <div class="mode" role="group" aria-label="Which race to plan for">
+    <button type="button" data-mode="doubles" aria-pressed="true">Doubles with Elaura</button>
+    <button type="button" data-mode="solo" aria-pressed="false">Solo men</button>
+  </div>
+</header>
+
+<section class="panel fire week">
+  <div class="panel-head"><h2>This week</h2><span class="chip cold">Mon 14 to Sun 20 December</span></div>
+  <p class="lead">Recover from Saturday's race and start the easy-run habit.</p>
+  <div class="two">
+    <div>
+      <h3 class="sub">Your sessions, tick them off</h3>
+      <ul class="checks">
+        <li><label><input type="checkbox" data-k="rest"><span><b>Mon and Tue: rest or walk.</b>Let the legs come back.</span></label></li>
+        <li><label><input type="checkbox" data-k="easy1"><span><b>Wed: easy run 1.</b> 25 minutes with your heart under 140. Jog, and walk each time it climbs past 140.</span></label></li>
+        <li><label><input type="checkbox" data-k="skill"><span><b>Thu or Fri: station skill.</b> Burpee broad jumps, 5 x 10 m, walk back between each. Slow and tidy, no clock.</span></label></li>
+        <li><label><input type="checkbox" data-k="easy2"><span><b>Sat or Sun: easy run 2.</b> 30 minutes with your heart under 140.</span></label></li>
+        </ul>
+      <p class="note" style="margin-top:16px">No hard run this week. The race was your hard session. The two easy runs take the place of two HIIT classes. Your strength sessions can stay. <span class="only-d">Elaura does the same week at her own easy heart rate.</span></p>
+    </div>
+    <div>
+      <h3 class="sub">Station of the week: burpee broad jumps</h3>
+      <p class="only-d">You two took 4:29. First place took 2:05. It is one of your two biggest station gaps, next to the lunges.</p>
+      <p class="only-s">You two took 4:29 between you. The solo winner took 2:54 on his own.</p>
+      <ul class="plain" style="margin-top:12px">
+        <li><b>Fall to the floor.</b> No slow push-up on the way down. <span class="who">Mat Fraser</span></li>
+        <li><b>Hands land close to your toes.</b> Then step or hop your feet up to your hands.</li>
+        <li><b>Small, low jumps with feet level.</b> Fifteen small ones cost less than ten huge ones. <span class="who">Mat Fraser</span></li>
+      </ul>
+      <div class="watch" style="margin-top:16px"><a class="btn" href="#station-4">Watch the podium do it</a></div>
+    </div>
+  </div>
+  <p class="note" style="margin-top:18px">On Sunday, say "check my Garmin week" to Claude. It reads your watch, marks what got done, and writes next week's card here.</p>
+</section>
+
+<section class="panel fire">
+  <div class="panel-head"><h2>Where your <span class="only-d">34</span><span class="only-s">30</span> minutes are</h2><span class="chip fire only-d">You vs first place in your race</span><span class="chip fire only-s">Your doubles race vs the solo winner</span></div>
+  <div class="tiles" style="margin-bottom:22px">
+    <div class="tile"><span class="eyebrow">Your finish</span><span class="big">1:30:32</span><span class="muted">582nd of 2,002 mixed teams</span></div>
+    <div class="tile"><span class="eyebrow">Your run pace</span><span class="big">6:21<small>per km</small></span><span class="muted">49:11 of running over 7.75 km</span></div>
+    <div class="tile only-d"><span class="eyebrow">First place run pace</span><span class="big" style="color:var(--yellow)">4:09<small>per km</small></span><span class="muted">32:12 of running, same course</span></div>
+    <div class="tile only-d"><span class="eyebrow">First place, mixed doubles</span><span class="big" style="color:var(--yellow)">56:48</span><span class="muted">Jelen&#269;&iacute;kov&aacute; and Brezina, 1st of 2,002 teams</span></div>
+    <div class="tile only-s"><span class="eyebrow">First place run pace</span><span class="big" style="color:var(--yellow)">3:59<small>per km</small></span><span class="muted">30:55 of running, same course</span></div>
+    <div class="tile only-s"><span class="eyebrow">First place, solo men</span><span class="big" style="color:var(--yellow)">1:00:10</span><span class="muted">Nam Kitae, 1st of 1,689 men</span></div>
+  </div>
+  <div class="cmp">
+    <div class="cmp-row">
+      <div class="name">Running<span class="gap only-d">17 min to find</span><span class="gap only-s">18 min to find</span></div>
+      <div class="cmp-bars">
+        <div class="line"><div class="bar"><i style="width:98.4%"></i></div><span class="val">49:11 <em>you</em></span></div>
+        <div class="line only-d"><div class="bar mid"><i style="width:63.6%"></i></div><span class="val">31:47 <em>sub-60</em></span></div>
+        <div class="line only-d"><div class="bar cold"><i style="width:64.4%"></i></div><span class="val">32:12 <em>1st</em></span></div>
+        <div class="line only-s"><div class="bar cold"><i style="width:61.8%"></i></div><span class="val">30:55 <em>1st</em></span></div>
+      </div>
+    </div>
+    <div class="cmp-row">
+      <div class="name">Stations<span class="gap only-d">14 min to find</span><span class="gap only-s">9 min or more</span></div>
+      <div class="cmp-bars">
+        <div class="line"><div class="bar"><i style="width:68.5%"></i></div><span class="val">34:14 <em>you</em></span></div>
+        <div class="line only-d"><div class="bar mid"><i style="width:46.6%"></i></div><span class="val">23:19 <em>sub-60</em></span></div>
+        <div class="line only-d"><div class="bar cold"><i style="width:41.2%"></i></div><span class="val">20:36 <em>1st</em></span></div>
+        <div class="line only-s"><div class="bar cold"><i style="width:50.6%"></i></div><span class="val">25:19 <em>1st</em></span></div>
+      </div>
+    </div>
+    <div class="cmp-row">
+      <div class="name">Roxzone<span class="gap">3 min to find</span></div>
+      <div class="cmp-bars">
+        <div class="line"><div class="bar"><i style="width:14.4%"></i></div><span class="val">7:11 <em>you</em></span></div>
+        <div class="line only-d"><div class="bar mid"><i style="width:8.3%"></i></div><span class="val">4:09 <em>sub-60</em></span></div>
+        <div class="line only-d"><div class="bar cold"><i style="width:8.2%"></i></div><span class="val">4:05 <em>1st</em></span></div>
+        <div class="line only-s"><div class="bar cold"><i style="width:8.0%"></i></div><span class="val">3:59 <em>1st</em></span></div>
+      </div>
+    </div>
+    <div class="legend only-d"><span><i class="y"></i>You two, Kuala Lumpur</span><span><i class="m"></i>Average of the 7 mixed teams ranked 12th to 18th, 58:38 to 59:47</span><span><i class="t"></i>The winners, 56:48</span><span>Bars share one scale, 0 to 50 minutes</span></div>
+    <div class="legend only-s"><span><i class="y"></i>You two, Kuala Lumpur mixed doubles</span><span><i class="t"></i>Nam Kitae, Men's Open winner in the same race, 1:00:10</span><span>Bars share one scale, 0 to 50 minutes</span></div>
+  </div>
+  <p class="note only-d" style="margin-top:18px">The Roxzone is the walk or jog between the running track and each station. The winners ran a touch slower than the sub-60 pack, 4:09 against 4:06 per km, and won on the stations: 20:36 against 23:19. So first place takes strong running from both of you plus very fast, well shared stations. Only 18 of the 2,002 mixed teams broke 60 minutes. Mixed doubles uses the men's weights for both of you: 152 kg sled push, 103 kg sled pull, 2 x 24 kg carry, 20 kg sandbag, 6 kg wall ball.</p>
+  <p class="note only-s" style="margin-top:18px">Nobody in Men's Open broke 60 minutes in Kuala Lumpur, so a sub-60 solo would have won it. Bigger races are faster, and the Pro class world record is 51:59 by Alexander Roncevic on heavier weights. Your station times here were shared with Elaura, so alone they would be slower today. That is why the station gap says "or more". Men's Open uses the same weights you raced with.</p>
+</section>
+
+<section class="panel">
+  <div class="panel-head"><h2>Your eight runs</h2><span class="chip">Pace per km, slower is taller</span></div>
+  <div class="runchart" role="img" aria-label="Bar chart of your pace on each of the eight runs, from 5:27 per km on run 1 to 6:46 per km on run 7, against the first place pace of 4:09 per km in doubles and 3:59 per km solo">
+    <div class="goal only-d"><span>first place 4:09</span></div>
+    <div class="goal solo only-s"><span>first place 3:59</span></div>
+    <div class="col"><b style="height:77.9%"><span>5:27</span></b></div>
+    <div class="col"><b style="height:89.8%"><span>6:17</span></b></div>
+    <div class="col"><b style="height:91.7%"><span>6:25</span></b></div>
+    <div class="col"><b style="height:91.7%"><span>6:25</span></b></div>
+    <div class="col"><b style="height:90.2%"><span>6:19</span></b></div>
+    <div class="col"><b style="height:92.9%"><span>6:30</span></b></div>
+    <div class="col"><b style="height:96.7%"><span>6:46</span></b></div>
+    <div class="col"><b style="height:89.3%"><span>6:15</span></b></div>
+  </div>
+  <div class="runaxis">
+    <div><b>Run 1</b>620 m</div><div><b>Run 2</b>after ski</div><div><b>Run 3</b>after push</div><div><b>Run 4</b>after pull</div>
+    <div><b>Run 5</b>after burpees</div><div><b>Run 6</b>after row</div><div><b>Run 7</b>after carry</div><div><b>Run 8</b>after lunges</div>
+  </div>
+  <div class="two" style="margin-top:22px">
+    <div>
+      <h3 class="sub">What the chart says</h3>
+      <ul class="plain">
+        <li>Run 1 was 50 seconds per km faster than run 2. Coach Rich Ryan's rule is that run 1 should feel controlled.</li>
+        <li>Your first four runs averaged 6:14 per km and your last four 6:29, a 15 second fade. <span class="only-d">The sub-60 teams faded 8 seconds, from 4:02 to 4:10.</span></li>
+        <li class="only-d">After run 1, the sub-60 teams ran every lap between 4:03 and 4:15 per km. Their pace barely moved all race.</li>
+        <li class="only-s">After run 1, the solo winner ran every lap between about 3:50 and 4:11 per km. His pace barely moved all race.</li>
+      </ul>
+    </div>
+    <div class="only-d">
+      <h3 class="sub">What it means for a pair</h3>
+      <ul class="plain">
+        <li>You run every km side by side, so the team pace is the pace of whoever is slower that day. Both of you need to hold about 4:09 per km.</li>
+        <li>Better pacing at today's fitness saves maybe 2 to 3 minutes. The other 14 minutes of running come from a bigger engine for both of you: months of easy running plus one hard run a week.</li>
+        <li>The KL course measured 7.75 km of running. Runs 1 and 8 were shorter than the rest.</li>
+      </ul>
+    </div>
+    <div class="only-s">
+      <h3 class="sub">What it means solo</h3>
+      <ul class="plain">
+        <li>Solo you do every rep yourself, so each run starts on more tired legs than it did in doubles.</li>
+        <li>First place pace was 3:59 per km. That is 2:22 per km faster than you ran on Saturday.</li>
+        <li>Better pacing at today's fitness saves maybe 2 to 3 minutes. The other 15 minutes of running come from a bigger engine: months of easy running plus one hard run a week.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="panel hex">
+  <div class="panel-head"><h2>What the pros say about run pace</h2><span class="chip cold">Named advice, links at the bottom</span></div>
+  <div class="two">
+    <div>
+      <h3 class="sub">Building the engine</h3>
+      <ul class="plain">
+        <li><b>Most running is easy.</b> World champion Dylan Scott did 81% of his training in the two easiest heart rate zones in the 12 weeks before Worlds. Lauren Weeks says only about 5% of her week is very hard. <span class="who">Scott, Weeks</span></li>
+        <li><b>Two easy runs for every hard one.</b> About half of all training time should be running. <span class="who">Matt Fitzgerald</span></li>
+        <li><b>One threshold run a week.</b> Threshold is the fastest pace you could hold for about an hour. Start with 3 x 6 minutes with a 75 second jog between. Build toward 7 x 5 minutes with 60 seconds rest. <span class="who">Rich Ryan, Lauren Weeks</span></li>
+        <li><b>One long easy run a week.</b> If you cannot run for an hour without stopping, you are not ready to race hard. <span class="who">Hunter McIntyre</span></li>
+        <li><b>Add a little each week.</b> 3 to 8 more minutes per session, no big jumps. "A slow straight line will get you there faster than fast zig zags." <span class="who">Rich Ryan</span></li>
+        <li><b>Save your legs.</b> Put some of the hard work on the bike, rower or SkiErg so running injuries do not stop you. <span class="who">Tiago Lousa, Meg Jacoby</span></li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="sub">Holding pace on tired legs</h3>
+      <ul class="plain">
+        <li><b>One tired-legs run a week, no more.</b> The pros call it compromised running. If every session is like this you lose the benefit of clean, fast running. <span class="who">Jake Dearden, Brakken Kraker</span></li>
+        <li><b>Simple version:</b> 8 deadlifts, then run 4 minutes, repeat. Watch your heart rate after the lift and your pace at that heart rate. <span class="who">Brakken Kraker</span></li>
+        <li><b>Fast running first, stations after.</b> 3 x 6 minutes at threshold, then a 20 to 40 minute station circuit. <span class="who">Rich Ryan</span></li>
+        <li><b>Skip the weekly full race rehearsal.</b> Use chunks of the race. Jake Dearden runs the full course only every two to three weeks. <span class="who">Piers Plowman, Dearden</span></li>
+        <li><b>Race it like a half marathon.</b> No sprint on run 1, no all-out SkiErg. <span class="who">Jake Dearden</span></li>
+        <li><b>Run the Roxzone.</b> If a station leaves you walking the transition, ease the station a touch. A good target is Roxzone time at 75 to 90% of your average km split. Yours was 113%. <span class="who">Meg Jacoby, Rox Lyfe</span></li>
+      </ul>
+    </div>
+  </div>
+  <p class="note" style="margin-top:18px">The pros do not all agree. Joanna Wietrzyk and Hidde Weersma run 70 to 120 km a week. Pelayo Menendez says many athletes should run less and make the hard sessions better. For where you two are now, more easy running is the safe bet, and every coach above says to build it slowly.</p>
+</section>
+
+<section class="panel only-d">
+  <div class="panel-head"><h2>Racing as a pair</h2><span class="chip">Doubles rules and tactics</span></div>
+  <div class="two">
+    <div>
+      <h3 class="sub">How doubles works</h3>
+      <ul class="plain">
+        <li>Both of you run every km together and enter each station together. You have to stay side by side on the track. <span class="who">Red Bull</span></li>
+        <li>At a station only one of you works at a time, and you can share the work any way you like. One of you may even do a whole station. <span class="who">Rox Lyfe</span></li>
+        <li>The weights are not shared. Whoever is working moves the full load. <span class="who">Red Bull</span></li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="sub">How fast pairs use that</h3>
+      <ul class="plain">
+        <li><b>Share by strength, not half and half.</b> Whoever is better at a station takes more of it. <span class="who">Rox Lyfe</span></li>
+        <li><b>The stronger runner takes more station work.</b> The run is easier for them, so they have more left for the stations, and the other partner gets more rest before the next km. <span class="who">Greg Williams, Rox Lyfe</span></li>
+        <li><b>Swap before the working partner slows.</b> Give a warning word a few reps early so the other is ready. <span class="who">Rox Lyfe</span></li>
+        <li><b>Drill the handovers.</b> Changeovers are one of the biggest places to win or lose time. Practise the sandbag pass and the kettlebell pass. <span class="who">Rox Lyfe</span></li>
+        <li><b>Train your team pace.</b> Run together once a week at a pace you can both hold after a station. <span class="who">Rox Lyfe</span></li>
+        <li><b>Elaura's running decides the team pace.</b> First place ran 4:09 per km, and she has to hold it too. That is a very high level for a woman, so her run plan matters as much as yours.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="panel-head" style="margin:6px 2px 14px"><h2>How the podium moves, station by station</h2><span class="chip">Real footage, starts muted</span></div>
+  <p class="note" id="video-note" style="margin:0 2px 18px"></p>
+  <div class="stations" id="stations"></div>
+</section>
+
+<section class="panel">
+  <div class="panel-head"><h2>Your training week</h2><span class="chip">Built from Dearden, Rich Ryan and Fitzgerald</span></div>
+  <div class="scroll">
+    <table class="ledger">
+      <thead><tr><th>Day</th><th>Session</th><th>How it should feel</th></tr></thead>
+      <tbody>
+        <tr><td>Mon</td><td>Strength: legs and pulling (squats, deadlifts, rows), then 10 easy minutes on the SkiErg</td><td>Heavy but tidy</td></tr>
+        <tr><td>Tue</td><td>Threshold run: 3 x 6 min with 75 sec jog, building over months to 7 x 5 min</td><td>Hard, you can say three words</td></tr>
+        <tr><td>Wed</td><td>Easy run, 30 to 45 min</td><td>You can chat the whole way</td></tr>
+        <tr><td>Thu</td><td>Strength plus station skill: wall balls, burpee broad jumps, lunges, sled if the gym has one</td><td>Practise form, stop before it gets ugly</td></tr>
+        <tr><td>Fri</td><td>Rest, or an easy bike spin</td><td>Easy</td></tr>
+        <tr><td>Sat</td><td><span class="only-d">Together: 1 km run side by side, then one shared station with real handovers, repeat 4 to 6 times</span><span class="only-s">1 km run, then one full station on your own, repeat 4 to 6 times</span></td><td>Race effort, same pace on every km</td></tr>
+        <tr><td>Sun</td><td>Long easy run, 60 min building to 90</td><td>Slow on purpose</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note" style="margin-top:16px">This is the normal week once you have recovered from the race. <span class="only-d">Each of you follows it at your own paces, and Saturday is the one you do together.</span> Never more than three hard days a week (Rich Ryan). Every four weeks, run Tiago Lousa's check: 20 minutes easy, then 30 minutes near threshold at the same pace as last time, and note your average heart rate. When that number drops, raise the pace.</p>
+</section>
+
+<section class="panel">
+  <div class="panel-head"><h2>Test day, every 4 weeks</h2><span class="chip">Same tests, same order, same rests</span></div>
+  <p>Warm up for 10 minutes. Then do the four tests in this order, with 5 minutes of rest between each. Tell Claude your times and they go into this table, so you can see the numbers move.</p>
+  <div class="scroll" style="margin-top:16px">
+    <table class="ledger tests">
+      <thead><tr><th>Test</th><th>First place target</th><th>Where you are now</th><th>22 or 23 Dec</th><th>Late Jan</th></tr></thead>
+      <tbody>
+        <tr><td>1 km run</td><td><span class="only-d">3:40 each</span><span class="only-s">3:30</span></td><td>5:28, best km in a normal run, 7 Sep</td><td>to do</td><td>to do</td></tr>
+        <tr><td>1000 m SkiErg</td><td><span class="only-d">3:58</span><span class="only-s">4:07</span></td><td>4:38 in the race, shared</td><td>to do</td><td>to do</td></tr>
+        <tr><td>1000 m row</td><td><span class="only-d">4:03</span><span class="only-s">4:21</span></td><td>5:12 in the race, shared</td><td>to do</td><td>to do</td></tr>
+        <tr><td>100 wall balls</td><td><span class="only-d">3:02</span><span class="only-s">3:31</span></td><td>5:13 in the race, shared</td><td>to do</td><td>to do</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note" style="margin-top:16px">First test day: Tuesday 22 or Wednesday 23 December, before your Japan trip, so you have a clean starting number. The station targets are the winner's splits from your Kuala Lumpur race. <span class="only-d">In doubles those were shared by two people, so on your own they are a far goal. </span>Your first job each time is to beat your own last test. The 1 km target is my estimate of the fresh speed needed to hold first place pace for eight runs. Run it flat, outdoors or on a track, since the watch misreads treadmill distance.</p>
+</section>
+
+<section class="panel fire">
+  <div class="panel-head"><h2>The honest timeline</h2><span class="chip warn">My estimate, checked on every test day</span></div>
+  <p class="only-d">First place means beating all 2,002 mixed teams. Coach Rich Ryan says many athletes need around three years to build what the sport asks for. One writer, Harry Bullmore, went from 1:28:46 to 1:15:24 in about six months by adding three runs a week and one HYROX session. Expect a big first jump, then slower gains the closer you get. I cannot promise a win. The winning splits are known numbers, and the test days show how fast you are closing on them.</p>
+  <p class="only-s">First place in Kuala Lumpur Men's Open was 1:00:10, ahead of 1,689 men. Coach Rich Ryan says many athletes need around three years to build what the sport asks for. One writer, Harry Bullmore, went from 1:28:46 to 1:15:24 in about six months by adding three runs a week and one HYROX session. Expect a big first jump, then slower gains the closer you get. I cannot promise a win. The winning splits are known numbers, and the test days show how fast you are closing on them.</p>
+  <div class="stages only-d" style="margin-top:16px">
+    <div class="stage"><span class="eyebrow">Stage 1, next 6 months</span><span class="big">1:15 to 1:20</span><p>Team runs near 5:20 per km. Three runs a week are normal for both of you. Run 1 held back, Roxzone jogged, handovers planned.</p></div>
+    <div class="stage"><span class="eyebrow">Stage 2, about 12 months</span><span class="big">1:10</span><p>Team runs near 4:50 per km. An hour of easy running feels easy. Wall balls in planned sets with no failed reps.</p></div>
+    <div class="stage"><span class="eyebrow">Stage 3, 18 to 24 months</span><span class="big">1:05</span><p>Team runs near 4:25 per km. Every lap after run 1 within 15 seconds per km of the others.</p></div>
+    <div class="stage"><span class="eyebrow">Stage 4, about 3 years</span><span class="big">Sub-60</span><p>Team runs near 4:06 per km, stations near 23 minutes, Roxzone near 4. That puts you in the top 20 teams of a race like Kuala Lumpur.</p></div>
+    <div class="stage"><span class="eyebrow">Stage 5, 3 to 4 years</span><span class="big" style="color:var(--yellow)">First place</span><p>56:48 or faster. Runs at 4:09 per km and stations near 20:30. On fresh legs each of you probably needs a 10 km near 39 minutes. That 10 km figure is my inference, so treat it as a guide.</p></div>
+  </div>
+  <div class="stages only-s" style="margin-top:16px">
+    <div class="stage"><span class="eyebrow">Stage 1, next 6 months</span><span class="big">1:25 to 1:30</span><p>Your first solo race. Runs near 5:30 per km. All eight stations done alone at a steady effort, Roxzone jogged.</p></div>
+    <div class="stage"><span class="eyebrow">Stage 2, about 12 months</span><span class="big">1:15</span><p>Runs near 4:55 per km. An hour of easy running feels easy. Wall balls in planned sets with no failed reps.</p></div>
+    <div class="stage"><span class="eyebrow">Stage 3, about 2 years</span><span class="big">1:07</span><p>Runs near 4:25 per km. Stations near 28 minutes. Every lap after run 1 within 15 seconds per km of the others.</p></div>
+    <div class="stage"><span class="eyebrow">Stage 4, 3 to 4 years</span><span class="big" style="color:var(--yellow)">First place</span><p>1:00:10 or faster. Runs at 3:59 per km, stations near 25 minutes, Roxzone near 4. On fresh legs you probably need a 10 km near 36 minutes. That 10 km figure is my inference, so treat it as a guide.</p></div>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="panel-head"><h2>Where the numbers come from</h2></div>
+  <div class="sources">
+    <a href="https://www.hyresult.com/result/LR3MS4JI5FA140">Your race: hyresult analysis, Kuala Lumpur 2026</a>
+    <a href="https://results.hyrox.com/">Your race, the sub-60 teams and both winners: HYROX results, 2026 Kuala Lumpur, Doubles Mixed and Men's Open (the men's list was still marked unofficial on 14 December)</a>
+    <a href="https://hyranking.com/learn/insights/inside-alexander-roncevic-51-59-a-new-hyrox-world-record">Alexander Roncevic's 51:59 world record splits (HYRanking)</a>
+    <a href="https://roxlyfe.com/hyrox-doubles-tactics-and-changeovers/">Doubles rules, weights and swap points (Greg Williams, Rox Lyfe)</a>
+    <a href="https://www.redbull.com/gb-en/hyrox-singles-vs-hyrox-doubles-which-is-harder">Singles vs doubles (Red Bull)</a>
+    <a href="https://www.youtube.com/watch?v=5s_DDfNRo0c">Video: 2025 World Championship men's final highlights (official HYROX channel)</a>
+    <a href="https://www.youtube.com/watch?v=GlENBVDgb2k">Video: 2025 World Championship women's final highlights (official HYROX channel)</a>
+    <a href="https://www.youtube.com/watch?v=CGL3fTS8zxg">Video: 2026 World Championship Elite 15 doubles, full broadcast</a>
+    <a href="https://www.youtube.com/watch?v=Fy8YQVKqNLI">Video: all 8 stations explained, Meg Jacoby</a>
+    <a href="https://www.redbull.com/gb-en/hyrox-pros-running-lifting-training-tips">Pros on running and lifting (Red Bull)</a>
+    <a href="https://www.redbull.com/gb-en/hyrox-durability-tips-coach-tiago-lousa">Tiago Lousa on fatigue resistance</a>
+    <a href="https://www.redbull.com/gb-en/vo2-max-vs-threshold-training-for-hyrox">Tiago Lousa on threshold training</a>
+    <a href="https://thefeed.com/insider/how-to-train-for-hyrox-a-guide-from-an-elite-15-athlete">Rich Ryan sample week</a>
+    <a href="https://www.rmr.training/blog/the-5-best-running-workouts-for-hyrox-training">Rich Ryan running workouts</a>
+    <a href="https://www.rmr.training/blog/hyrox-training-compromised-running-and-coaching-lessons-with-bracken-crocker">Kraker on compromised running, Ryan on the three-year build</a>
+    <a href="https://www.trainingpeaks.com/blog/why-a-hyrox-race-is-an-endurance-competition/">Matt Fitzgerald on the 80/20 split</a>
+    <a href="https://coros.com/stories/more-than-splits/c/dylan-scott-world-champion">Dylan Scott training data</a>
+    <a href="https://roxlyfe.com/lauren-weeks-profile/">Lauren Weeks profile (Rox Lyfe)</a>
+    <a href="https://roxlyfe.com/how-to-pace-your-running-at-hyrox/">Run pacing and Roxzone targets (Rox Lyfe)</a>
+    <a href="https://www.redbull.com/gb-en/hyrox-training-too-much-intensity">Piers Plowman on too much intensity</a>
+    <a href="https://www.aol.com/articles/shaved-13-minutes-off-hyrox-175059021.html">Harry Bullmore, 13 minutes in six months</a>
+    <a href="https://www.dcrainmaker.com/2026/10/garmin-connect-api-revamps-connect-developer.html">Garmin Personal API launch (DC Rainmaker)</a>
+    <a href="https://github.com/garmin/connect-personal-api-python">Garmin's official Personal API tool</a>
+  </div>
+</section>
+
+</div>
+<script>
+(function () {
+  var MEN = '5s_DDfNRo0c';   // 2025 World Championship men's final highlights, won by Tim Wenisch (official HYROX channel)
+  var WOM = 'GlENBVDgb2k';   // 2025 World Championship women's final highlights, won by Linda Meier (official HYROX channel)
+  var MEG = 'Fy8YQVKqNLI';   // Meg Jacoby, all 8 stations explained
+  var FR1 = 'eziTXjH9yw8';   // Mat Fraser, New To HYROX
+  var FR2 = 'SP1RT8RZZig';   // Mat Fraser, More Pro Tips
+  var ROW = 'gb2Z3ARYxOc';   // Mat Fraser, RowErg tips
+  var M = "Men's world final", W = "Women's world final", J = 'Meg Jacoby coaching', F = 'Mat Fraser coaching', D = 'Jake Dearden coaching';
+  // The laptop copy and the GitHub Pages copy may embed the YouTube player. The claude.ai copy shows links.
+  var EMBED = /^https?:$/.test(location.protocol) && /^(localhost|127\.0\.0\.1|peninu007\.github\.io)$/.test(location.hostname);
+  function yt(c) { return 'https://www.youtube.com/watch?v=' + c[1] + '&t=' + c[2] + 's'; }
+
+  var S = [
+    { name: 'SkiErg', dist: '1000 m', you: '4:38', sub: '3:55', win: '3:58', gap: '+0:43',
+      swap: 'Turns of 125 to 250 m. Changeovers are quick here, so short turns keep the pace high.',
+      look: ['Hands start just above the head.', 'They fold at the hips and the hands stop at the hips.', 'Small knee bend, never a deep squat.'],
+      cues: [['Set the damper low, around 4, never 10.', 'Jacoby, Dearden'], ['Hands close together, elbows tucked, straight line down.', 'Dearden'], ['Go easier than feels right. It is station 1 of 8.', 'Jacoby']],
+      clips: [[M, MEN, 255], [W, WOM, 115], [J, MEG, 29], [D, 'Ly0FSRdTKI4', 45], [F, FR2, 621]] },
+    { name: 'Sled push', dist: '50 m', you: '2:57', sub: '2:06', win: '1:34', gap: '+0:51',
+      swap: 'Swap every 6.25 m or 12.5 m, before either of you slows badly. The stronger pusher takes the longer drives.',
+      look: ['Bodies almost flat, hips low.', 'Elbows hooked on the poles, head beside the pole.', 'Short choppy steps.'],
+      cues: [['Rest your elbows in the poles so your body weight sits on the sled.', 'Jacoby'], ['Eight short pushes can beat four long slow ones. What counts is who is back running first.', 'Fraser'], ['Hold back on the first lanes.', 'Fraser']],
+      clips: [[M, MEN, 395], [W, WOM, 325], [J, MEG, 161], [F, FR1, 22], [D, 'uBDhveqryzg', 30]] },
+    { name: 'Sled pull', dist: '50 m', you: '4:42', sub: '2:57', win: '2:42', gap: '+1:45',
+      swap: 'Short, powerful efforts. The resting partner stands ready to grab the rope the moment the other lets go.',
+      look: ['Standing tall, leaning back, arms long.', 'Body weight does the pulling.', 'Rope piles on one side, feet stay on the other.'],
+      cues: [['Grab the rope close to your feet, stand tall, then lean back and pop your hips.', 'Dearden'], ['Hinge like a deadlift and walk it back. Do not squat low.', 'Jacoby'], ['Count your steps so you never touch a line. That is a penalty.', 'Jacoby']],
+      clips: [[M, MEN, 600], [W, WOM, 455], [D, '_H0Mjv4QDKA', 30], [J, MEG, 420], [F, FR1, 280]] },
+    { name: 'Burpee broad jumps', dist: '80 m', you: '4:29', sub: '2:20', win: '2:05', gap: '+2:09',
+      swap: 'Short, flexible sets. Say when you have two left so your partner is ready to go.',
+      look: ['They drop to the floor fast and relaxed.', 'Hands land close to the toes.', 'Jumps are low with feet level.'],
+      cues: [['Small jumps. Fifteen small ones cost less than ten huge ones, because huge jumps spike your heart rate.', 'Fraser'], ['Fall to the floor. No slow push-up on the way down.', 'Fraser'], ['Keep your feet level on take-off and landing. Staggered feet drew a red card in London this month.', 'London 2026 broadcast']],
+      clips: [[M, MEN, 1010], [W, WOM, 770], [F, FR1, 574], [J, MEG, 693], [D, 'Khs77FT0eyU', 94]] },
+    { name: 'Row', dist: '1000 m', you: '5:12', sub: '4:12', win: '4:03', gap: '+1:00',
+      swap: 'One swap at about 500 m. Extra swaps cost more time than they save, because of the foot straps.',
+      look: ['Legs push first, then the body leans back a little.', 'Arms pull last, handle to the lower chest.', 'Calm, steady rhythm.'],
+      cues: [['Damper at 5 or 6, lighter than you think.', 'Fraser, Jacoby'], ['25 to 30 strokes a minute. Slide back twice as slowly as you drive.', 'Fraser'], ['Practise getting out of the straps fast: both buckles at once.', 'Fraser']],
+      clips: [[M, MEN, 1300], [W, WOM, 1215], [F, ROW, 137], [J, MEG, 929]] },
+    { name: 'Farmers carry', dist: '200 m', you: '2:05', sub: '1:28', win: '1:16', gap: '+0:37',
+      swap: 'As few swaps as you can. Hand over before grip fails, with your partner ready to take the kettlebells.',
+      look: ['Tall body, shoulders still.', 'Weights hang at the sides without swinging.', 'Short quick steps, feet narrow.'],
+      cues: [['Do not squeeze hard. Let the handle hang in your fingers and use lots of chalk.', 'Fraser'], ['Squeeze your little fingers. They let go first when grip fades.', 'Jacoby'], ['It is a carry, so jog it if you can.', 'Fraser']],
+      clips: [[M, MEN, 1570], [W, WOM, 1390], [J, MEG, 1229], [F, FR1, 456]] },
+    { name: 'Sandbag lunges', dist: '100 m', you: '4:58', sub: '2:42', win: '1:56', gap: '+2:16',
+      swap: 'Longer turns, and practise passing the bag. Too many swaps cost more than they save.',
+      look: ['Bag rests on the shoulders with loose arms.', 'Back knee touches every step.', 'Front foot lands flat with no wobble.'],
+      cues: [['Let the bag sit on your shoulders. Tight arms get pumped.', 'Jacoby'], ['About 1 metre per step, and step straight through.', 'Jacoby'], ['Even effort from the first step. Dropping the bag is a 15 second penalty this season.', 'Jacoby, rulebook']],
+      clips: [[M, MEN, 1860], [W, WOM, 1860], [J, MEG, 1388], ['George Edwards coaching', 'YlFsbfK5Doc', 33]] },
+    { name: 'Wall balls', dist: '100 reps', you: '5:13', sub: '3:39', win: '3:02', gap: '+1:34',
+      swap: 'Sets of 10 to 15 each. Make the sets smaller before your throws start missing.',
+      look: ['Ball starts at the chin with hands slightly under it.', 'The legs throw, the hands guide.', 'They stand about an arm\'s length from the wall.'],
+      cues: [['Forearms upright like pillars, ball against the chin.', 'Fraser'], ['Decide your sets before you start and say the numbers out loud to each other.', 'Jacoby'], ['Break before you have to. A planned pause costs a second or two.', 'Fraser']],
+      clips: [[M, MEN, 2110], [W, WOM, 1965], [F, FR2, 286], [J, MEG, 1584], [D, 'DUUnGzC781g', 30]] }
+  ];
+
+  var SOLO = ['4:07', '2:31', '3:20', '2:54', '4:21', '1:32', '3:03', '3:31'];   // Nam Kitae, 1st Men's Open, Kuala Lumpur 2026
+  var WR = ['3:42', '2:04', '2:49', '2:25', '3:54', '1:18', '2:28', '3:29'];     // Alexander Roncevic, 51:59, Pro class
+  function sec(t) { var p = t.split(':'); return Number(p[0]) * 60 + Number(p[1]); }
+  function gap(a, b) { var d = sec(a) - sec(b); return '+' + Math.floor(d / 60) + ':' + ('0' + (d % 60)).slice(-2); }
+
+  // doubles or solo: one switch, remembered on this device when the browser allows it
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+  function setMode(m) {
+    document.body.dataset.mode = m;
+    document.querySelectorAll('.mode button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.mode === m)); });
+    store('hyrox-mode', m);
+  }
+  document.querySelector('.mode').addEventListener('click', function (e) { var b = e.target.closest('button[data-mode]'); if (b) setMode(b.dataset.mode); });
+  setMode(store('hyrox-mode') === 'solo' ? 'solo' : 'doubles');
+
+  // this week's ticks
+  var WEEK = '2026-12-14';
+  document.querySelectorAll('.checks input').forEach(function (c) {
+    var k = 'hyrox-week-' + WEEK + '-' + c.dataset.k;
+    c.checked = store(k) === '1';
+    c.addEventListener('change', function () { store(k, c.checked ? '1' : '0'); });
+  });
+
+  var esc = function (t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); };
+  document.getElementById('video-note').textContent = EMBED
+    ? 'Each station opens on the 2025 World Championship men\'s final, won by Tim Wenisch, frozen on the moment to study. Press play, or pick another clip: the women\'s final won by Linda Meier, or a coaching clip. Everything starts muted.'
+    : 'This claude.ai copy is not allowed to play outside video. Each button opens that exact moment on YouTube. The copy on your laptop plays the clips right here in the page. Clips: the 2025 World Championship finals won by Tim Wenisch and Linda Meier, plus coaching from ex world champion Meg Jacoby, Mat Fraser and Jake Dearden.';
+
+  document.getElementById('stations').innerHTML = S.map(function (s, i) {
+    var media = EMBED
+      ? '<div class="stagebox" id="stage-' + i + '"></div><div class="clips">' + s.clips.map(function (c, k) { return '<button type="button" class="btn clip" data-i="' + i + '" data-k="' + k + '">' + esc(c[0]) + '</button>'; }).join('') + '</div>'
+      : '<div class="watch">' + s.clips.map(function (c) { return '<a class="btn" href="' + esc(yt(c)) + '">' + esc(c[0]) + '</a>'; }).join('') + '</div>';
+    return '<article class="panel station" id="station-' + (i + 1) + '">' +
+      '<div class="panel-head"><h3>' + (i + 1) + '. ' + esc(s.name) + '</h3><span class="chip">' + esc(s.dist) + '</span></div>' +
+      '<div class="times only-d"><span class="chip fire">You two ' + s.you + '</span><span class="chip">Sub-60 teams ' + s.sub + '</span><span class="chip cold">First place ' + s.win + '</span><span class="up">' + gap(s.you, s.win) + '</span></div>' +
+      '<div class="times only-s"><span class="chip fire">You, shared ' + s.you + '</span><span class="chip cold">Solo winner ' + SOLO[i] + '</span><span class="chip">Pro record ' + WR[i] + '</span><span class="up">' + gap(s.you, SOLO[i]) + ' or more</span></div>' +
+      media +
+      '<div class="look"><h4>Watch for</h4><ul class="plain">' + s.look.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ul></div>' +
+      '<p class="swap only-d"><b>Doubles swap</b> ' + esc(s.swap) + ' <span class="who">Rox Lyfe</span></p>' +
+      '<ul class="plain">' + s.cues.map(function (c) { return '<li>' + esc(c[0]) + ' <span class="who">' + esc(c[1]) + '</span></li>'; }).join('') + '</ul>' +
+      '</article>';
+  }).join('');
+
+  if (!EMBED) return;
+
+  // ---- laptop copy: real YouTube players, muted, frozen on the frame until you press play ----
+  var live = [];          // players currently loaded, oldest first; capped so the laptop stays light
+  var MAX_LIVE = 3;
+  var current = S.map(function () { return 0; });
+  var apiReady = false;
+
+  function poster(i) {
+    var c = S[i].clips[current[i]];
+    document.getElementById('stage-' + i).innerHTML = '<button type="button" class="poster" data-i="' + i + '"><span>Load clip</span>' + esc(c[0]) + '</button>';
+  }
+  function mark(i) {
+    document.querySelectorAll('.clip[data-i="' + i + '"]').forEach(function (b) { b.classList.toggle('on', Number(b.dataset.k) === current[i]); });
+  }
+  function show(i, k, freeze) {
+    if (!apiReady) return;
+    current[i] = k; mark(i);
+    live = live.filter(function (p) { if (p.i !== i) return true; try { p.player.destroy(); } catch (e) {} return false; });
+    while (live.length >= MAX_LIVE) { var old = live.shift(); try { old.player.destroy(); } catch (e) {} poster(old.i); }
+    var c = S[i].clips[k];
+    document.getElementById('stage-' + i).innerHTML = '<div id="yt-' + i + '"></div>';
+    var held = !freeze;
+    var player = new YT.Player('yt-' + i, {
+      videoId: c[1], width: '100%', height: '100%',
+      playerVars: { start: c[2], autoplay: 1, mute: 1, playsinline: 1, rel: 0, origin: location.origin },
+      events: { onStateChange: function (e) { if (!held && e.data === 1) { held = true; e.target.pauseVideo(); } } }
+    });
+    live.push({ i: i, player: player });
+  }
+
+  S.forEach(function (s, i) { poster(i); mark(i); });
+  document.getElementById('stations').addEventListener('click', function (e) {
+    var b = e.target.closest('.clip, .poster');
+    if (!b) return;
+    var i = Number(b.dataset.i);
+    if (b.classList.contains('poster')) show(i, current[i], true);
+    else show(i, Number(b.dataset.k), false);
+  });
+
+  window.onYouTubeIframeAPIReady = function () {
+    apiReady = true;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var i = Number(en.target.id.replace('stage-', ''));
+        if (en.target.querySelector('.poster')) show(i, current[i], true);
+      });
+    }, { threshold: 0.6 });
+    document.querySelectorAll('.stagebox').forEach(function (el) { io.observe(el); });
+  };
+  var tag = document.createElement('script');
+  tag.src = 'https://www.youtube.com/iframe_api';
+  document.head.appendChild(tag);
+})();
+</script>
+</body>
+</html>
