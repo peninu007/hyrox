@@ -39,12 +39,12 @@ p { line-height: 1.55; margin: 0; max-width: var(--measure); }
 .muted { color: var(--fog); font-size: 15px; }
 
 .stripe { height: 14px; background: repeating-linear-gradient(-45deg, var(--yellow) 0 16px, #000 16px 32px); }
-.wrap { max-width: 1160px; margin: 0 auto; padding: 34px 16px 72px; display: flex; flex-direction: column; gap: 26px; }
+.wrap { max-width: 1160px; margin: 0 auto; padding: 22px 16px 72px; display: flex; flex-direction: column; gap: 26px; }
 
 /* ---------- header ---------- */
 header.top { display: flex; flex-direction: column; gap: 14px; padding-bottom: 6px; }
 .eyebrow { font-family: var(--display); font-weight: 700; font-size: 15px; letter-spacing: .2em; text-transform: uppercase; color: var(--yellow); }
-.title { font-family: var(--display); font-style: italic; font-weight: 800; text-transform: uppercase; font-size: clamp(56px, 13vw, 136px); line-height: .84; letter-spacing: -.01em; margin: 0; text-wrap: balance; }
+.title { font-family: var(--display); font-style: italic; font-weight: 800; text-transform: uppercase; font-size: clamp(44px, 9vw, 92px); line-height: .86; letter-spacing: -.01em; margin: 0; text-wrap: balance; }
 .title em { font-style: inherit; color: var(--yellow); }
 .lead { font-size: 19px; line-height: 1.5; max-width: var(--measure); color: var(--white); }
 
@@ -54,6 +54,22 @@ body[data-mode="doubles"] .only-s, body[data-mode="solo"] .only-d { display: non
 .mode button { font-family: var(--display); font-weight: 800; font-size: 18px; letter-spacing: .08em; text-transform: uppercase; padding: 10px 18px; background: transparent; color: var(--yellow); border: 0; cursor: pointer; }
 .mode button[aria-pressed="true"] { background: var(--yellow); color: #000; }
 .mode button:focus-visible { outline: 2px solid var(--white); outline-offset: 2px; }
+
+/* ---------- menu that stays at the top ---------- */
+html { scroll-padding-top: 120px; }
+[hidden] { display: none !important; }
+.tabs { position: sticky; top: 0; z-index: 20; background: var(--black); border-bottom: 1px solid var(--line); }
+.tabs-in { max-width: 1160px; margin: 0 auto; padding: 8px 16px; display: flex; gap: 8px 16px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.tablist { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; min-width: 0; max-width: 100%; }
+.tablist::-webkit-scrollbar { display: none; }
+.tablist button { flex: none; font-family: var(--display); font-weight: 800; font-size: 17px; letter-spacing: .06em; text-transform: uppercase; padding: 9px 12px; background: transparent; color: var(--fog); border: 0; border-bottom: 3px solid transparent; cursor: pointer; }
+.tablist button:hover { color: var(--white); }
+.tablist button[aria-selected="true"] { color: var(--white); border-bottom-color: var(--yellow); }
+.tablist button:focus-visible { outline: 2px solid var(--yellow); outline-offset: -2px; }
+.tabs .mode { margin-top: 0; }
+.tabs .mode button { font-size: 15px; padding: 6px 12px; }
+.jump { margin: 0 2px 18px; }
+.station { scroll-margin-top: 120px; }
 
 /* ---------- this week ---------- */
 .week .lead { margin-bottom: 20px; }
@@ -201,19 +217,32 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
 </head>
 <body data-mode="doubles">
 <div class="stripe" aria-hidden="true"></div>
+<nav class="tabs" aria-label="Sections of this page">
+  <div class="tabs-in">
+    <div class="tablist" role="tablist">
+      <button type="button" role="tab" data-go="week" aria-selected="true">This week</button>
+      <button type="button" role="tab" data-go="gaps" aria-selected="false">Your gaps</button>
+      <button type="button" role="tab" data-go="stations" aria-selected="false">Stations</button>
+      <button type="button" role="tab" data-go="training" aria-selected="false">Training</button>
+      <button type="button" role="tab" data-go="tests" aria-selected="false">Tests</button>
+      <button type="button" role="tab" data-go="pros" aria-selected="false">Pro tips</button>
+      <button type="button" role="tab" data-go="info" aria-selected="false">Info</button>
+    </div>
+    <div class="mode" role="group" aria-label="Which race to plan for">
+      <button type="button" data-mode="doubles" aria-pressed="true">Doubles</button>
+      <button type="button" data-mode="solo" aria-pressed="false">Solo</button>
+    </div>
+  </div>
+</nav>
 <div class="wrap">
 
-<header class="top">
+<header class="top" data-tab="week">
   <span class="eyebrow">HYROX plan, Neville and Elaura, updated 14 December 2026</span>
   <h1 class="title">Road to <em>first place</em></h1>
-  <p class="lead">You two finished Kuala Lumpur mixed doubles in 1:30:32 on 12 December 2026. The mixed doubles winners did 56:48. The solo men's winner did 1:00:10. This page compares you with them split by split, shows how world championship finalists move at each station, and tells you what to do this week.</p>
-  <div class="mode" role="group" aria-label="Which race to plan for">
-    <button type="button" data-mode="doubles" aria-pressed="true">Doubles with Elaura</button>
-    <button type="button" data-mode="solo" aria-pressed="false">Solo men</button>
-  </div>
+  <p class="lead">You two did 1:30:32 in Kuala Lumpur mixed doubles on 12 December 2026. First place did 56:48 in doubles and 1:00:10 solo. Use the menu at the top to move around, and the Doubles or Solo switch to pick your race.</p>
 </header>
 
-<section class="panel fire week">
+<section data-tab="week" class="panel fire week">
   <div class="panel-head"><h2>This week</h2><span class="chip cold">Mon 14 to Sun 20 December</span></div>
   <p class="lead">Recover from Saturday's race and start the easy-run habit.</p>
   <div class="two">
@@ -242,7 +271,7 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
   <p class="note" style="margin-top:18px">On Sunday, say "check my Garmin week" to Claude. It reads your watch, marks what got done, and writes next week's card here.</p>
 </section>
 
-<section class="panel fire">
+<section data-tab="gaps" class="panel fire">
   <div class="panel-head"><h2>Where your <span class="only-d">34</span><span class="only-s">30</span> minutes are</h2><span class="chip fire only-d">You vs first place in your race</span><span class="chip fire only-s">Your doubles race vs the solo winner</span></div>
   <div class="tiles" style="margin-bottom:22px">
     <div class="tile"><span class="eyebrow">Your finish</span><span class="big">1:30:32</span><span class="muted">582nd of 2,002 mixed teams</span></div>
@@ -287,7 +316,7 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
   <p class="note only-s" style="margin-top:18px">Nobody in Men's Open broke 60 minutes in Kuala Lumpur, so a sub-60 solo would have won it. Bigger races are faster, and the Pro class world record is 51:59 by Alexander Roncevic on heavier weights. Your station times here were shared with Elaura, so alone they would be slower today. That is why the station gap says "or more". Men's Open uses the same weights you raced with.</p>
 </section>
 
-<section class="panel">
+<section data-tab="gaps" class="panel">
   <div class="panel-head"><h2>Your eight runs</h2><span class="chip">Pace per km, slower is taller</span></div>
   <div class="runchart" role="img" aria-label="Bar chart of your pace on each of the eight runs, from 5:27 per km on run 1 to 6:46 per km on run 7, against the first place pace of 4:09 per km in doubles and 3:59 per km solo">
     <div class="goal only-d"><span>first place 4:09</span></div>
@@ -334,7 +363,7 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
   </div>
 </section>
 
-<section class="panel hex">
+<section data-tab="pros" class="panel hex">
   <div class="panel-head"><h2>What the pros say about run pace</h2><span class="chip cold">Named advice, links at the bottom</span></div>
   <div class="two">
     <div>
@@ -363,7 +392,7 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
   <p class="note" style="margin-top:18px">The pros do not all agree. Joanna Wietrzyk and Hidde Weersma run 70 to 120 km a week. Pelayo Menendez says many athletes should run less and make the hard sessions better. For where you two are now, more easy running is the safe bet, and every coach above says to build it slowly.</p>
 </section>
 
-<section class="panel only-d">
+<section data-tab="pros" class="panel only-d">
   <div class="panel-head"><h2>Racing as a pair</h2><span class="chip">Doubles rules and tactics</span></div>
   <div class="two">
     <div>
@@ -388,13 +417,14 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
   </div>
 </section>
 
-<section>
+<section data-tab="stations">
   <div class="panel-head" style="margin:6px 2px 14px"><h2>How the podium moves, station by station</h2><span class="chip">Real footage, starts muted</span></div>
   <p class="note" id="video-note" style="margin:0 2px 18px"></p>
+  <div class="clips jump" id="jump"></div>
   <div class="stations" id="stations"></div>
 </section>
 
-<section class="panel">
+<section data-tab="training" class="panel">
   <div class="panel-head"><h2>Your training week</h2><span class="chip">Built from Dearden, Rich Ryan and Fitzgerald</span></div>
   <div class="scroll">
     <table class="ledger">
@@ -413,7 +443,7 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
   <p class="note" style="margin-top:16px">This is the normal week once you have recovered from the race. <span class="only-d">Each of you follows it at your own paces, and Saturday is the one you do together.</span> Never more than three hard days a week (Rich Ryan). Every four weeks, run Tiago Lousa's check: 20 minutes easy, then 30 minutes near threshold at the same pace as last time, and note your average heart rate. When that number drops, raise the pace.</p>
 </section>
 
-<section class="panel">
+<section data-tab="tests" class="panel">
   <div class="panel-head"><h2>Test day, every 4 weeks</h2><span class="chip">Same tests, same order, same rests</span></div>
   <p>Warm up for 10 minutes. Then do the four tests in this order, with 5 minutes of rest between each. Tell Claude your times and they go into this table, so you can see the numbers move.</p>
   <div class="scroll" style="margin-top:16px">
@@ -430,7 +460,7 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
   <p class="note" style="margin-top:16px">First test day: Tuesday 22 or Wednesday 23 December, before your Japan trip, so you have a clean starting number. The station targets are the winner's splits from your Kuala Lumpur race. <span class="only-d">In doubles those were shared by two people, so on your own they are a far goal. </span>Your first job each time is to beat your own last test. The 1 km target is my estimate of the fresh speed needed to hold first place pace for eight runs. Run it flat, outdoors or on a track, since the watch misreads treadmill distance.</p>
 </section>
 
-<section class="panel fire">
+<section data-tab="training" class="panel fire">
   <div class="panel-head"><h2>The honest timeline</h2><span class="chip warn">My estimate, checked on every test day</span></div>
   <p class="only-d">First place means beating all 2,002 mixed teams. Coach Rich Ryan says many athletes need around three years to build what the sport asks for. One writer, Harry Bullmore, went from 1:28:46 to 1:15:24 in about six months by adding three runs a week and one HYROX session. Expect a big first jump, then slower gains the closer you get. I cannot promise a win. The winning splits are known numbers, and the test days show how fast you are closing on them.</p>
   <p class="only-s">First place in Kuala Lumpur Men's Open was 1:00:10, ahead of 1,689 men. Coach Rich Ryan says many athletes need around three years to build what the sport asks for. One writer, Harry Bullmore, went from 1:28:46 to 1:15:24 in about six months by adding three runs a week and one HYROX session. Expect a big first jump, then slower gains the closer you get. I cannot promise a win. The winning splits are known numbers, and the test days show how fast you are closing on them.</p>
@@ -449,7 +479,7 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
   </div>
 </section>
 
-<section class="panel">
+<section data-tab="info" class="panel">
   <div class="panel-head"><h2>Where the numbers come from</h2></div>
   <div class="sources">
     <a href="https://www.hyresult.com/result/LR3MS4JI5FA140">Your race: hyresult analysis, Kuala Lumpur 2026</a>
@@ -550,6 +580,31 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
   document.querySelector('.mode').addEventListener('click', function (e) { var b = e.target.closest('button[data-mode]'); if (b) setMode(b.dataset.mode); });
   setMode(store('hyrox-mode') === 'solo' ? 'solo' : 'doubles');
 
+  // tabs: one group of sections on screen at a time
+  var stopVideos = function () {};
+  var TABS = ['week', 'gaps', 'stations', 'training', 'tests', 'pros', 'info'];
+  function showTab(t, keepScroll) {
+    if (TABS.indexOf(t) < 0) t = 'week';
+    document.querySelectorAll('[data-tab]').forEach(function (el) { el.hidden = el.dataset.tab !== t; });
+    document.querySelectorAll('.tablist button').forEach(function (b) {
+      var on = b.dataset.go === t;
+      b.setAttribute('aria-selected', String(on));
+      if (on) { var l = b.parentNode; l.scrollLeft = b.offsetLeft - (l.clientWidth - b.offsetWidth) / 2; }
+    });
+    if (t !== 'stations') stopVideos();
+    try { history.replaceState(null, '', '#' + t); } catch (e) {}
+    if (!keepScroll) window.scrollTo(0, 0);
+  }
+  document.querySelector('.tablist').addEventListener('click', function (e) { var b = e.target.closest('button[data-go]'); if (b) showTab(b.dataset.go); });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href^="#station-"]');
+    if (!a) return;
+    e.preventDefault();
+    showTab('stations', true);
+    var el = document.getElementById(a.getAttribute('href').slice(1));
+    if (el) el.scrollIntoView();
+  });
+
   // this week's ticks
   var WEEK = '2026-12-14';
   document.querySelectorAll('.checks input').forEach(function (c) {
@@ -577,6 +632,11 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
       '<ul class="plain">' + s.cues.map(function (c) { return '<li>' + esc(c[0]) + ' <span class="who">' + esc(c[1]) + '</span></li>'; }).join('') + '</ul>' +
       '</article>';
   }).join('');
+
+  document.getElementById('jump').innerHTML = S.map(function (s, i) { return '<a class="btn" href="#station-' + (i + 1) + '">' + (i + 1) + '. ' + esc(s.name) + '</a>'; }).join('');
+  var hash = ''; try { hash = location.hash.slice(1); } catch (e) {}
+  if (/^station-\d$/.test(hash)) { showTab('stations', true); var target = document.getElementById(hash); if (target) target.scrollIntoView(); }
+  else showTab(hash, true);
 
   if (!EMBED) return;
 
@@ -609,6 +669,7 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
     live.push({ i: i, player: player });
   }
 
+  stopVideos = function () { live.forEach(function (p) { try { p.player.destroy(); } catch (e) {} poster(p.i); }); live = []; };
   S.forEach(function (s, i) { poster(i); mark(i); });
   document.getElementById('stations').addEventListener('click', function (e) {
     var b = e.target.closest('.clip, .poster');
