@@ -235,13 +235,13 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
 /* your own race clips and notes inside a station card */
 .mine { border: 1px solid var(--line); border-left: 4px solid var(--yellow); padding: 12px; }
 .mine h4 { font-family: var(--display); font-weight: 700; font-size: 15px; letter-spacing: .14em; text-transform: uppercase; color: var(--yellow); margin: 0 0 10px; }
-.mine-row { display: flex; gap: 14px; align-items: flex-start; }
-.mine-notes { flex: 1; min-width: 0; }
-.minevid { flex: none; width: 190px; max-width: 40%; aspect-ratio: 9 / 16; background: var(--black); border: 1px solid var(--line); display: block; }
+.mine-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; }
+.mine-notes { flex: 1 1 230px; min-width: 0; }
+.minevid { flex: none; width: 190px; max-width: 100%; aspect-ratio: 9 / 16; background: var(--black); border: 1px solid var(--line); display: block; }
 .fix { font-size: 15px; line-height: 1.45; margin: 12px 0 0; }
 .fix b { display: block; font-family: var(--display); font-weight: 800; font-size: 15px; letter-spacing: .12em; text-transform: uppercase; color: var(--white); margin-bottom: 2px; }
 .mine-src { font-size: 13px; color: var(--fog); margin: 10px 0 0; }
-@media (max-width: 560px) { .mine-row { flex-direction: column; } .minevid { width: 100%; max-width: 240px; } }
+@media (max-width: 560px) { .minevid { width: 240px; } }
 .stills { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; margin-top: 12px; }
 .stills img { display: block; width: 100%; height: auto; }
 
@@ -270,7 +270,7 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
 </nav>
 <div class="wrap">
 
-<a class="banner no-embed-only" href="https://peninu007.github.io/hyrox/">Video cannot play inside Claude. Tap here for the full page with the podium clips.</a>
+<a class="banner no-embed-only" href="https://peninu007.github.io/hyrox/">Your own race clips play here. The podium clips cannot play inside Claude. Tap here for the page that plays them.</a>
 
 <header class="top" data-tab="week">
   <span class="eyebrow">HYROX plan, Elaura Khu and Neville, mixed doubles, updated 14 December 2026</span>
@@ -1127,8 +1127,8 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
     if (v && v.classList && v.classList.contains('minevid')) { pauseMine(v); pauseYT(); }
   }, true);
   document.getElementById('mine-note').textContent = Object.keys(MYCLIPS).length
-    ? 'Your clips sit inside each card below, with the sound removed. They only play on this laptop copy of the page.'
-    : 'This copy shows the notes only. Your clips play on the laptop copy of the page.';
+    ? 'Your clips sit inside each card below, with the sound removed. Nothing plays until you press play.'
+    : 'This copy shows the notes only. Your clips play on the laptop copy and on the Claude artifact.';
 
   document.getElementById('stations').innerHTML = S.map(function (s, i) {
     var media = mediaFor(s, i);
