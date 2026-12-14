@@ -79,6 +79,14 @@ body:not(.can-embed) .embed-only, body.can-embed .no-embed-only { display: none 
 .ledger.block td:nth-child(2) { white-space: nowrap; color: var(--fog); }
 .ledger.block td:last-child { min-width: 0; white-space: nowrap; color: var(--white); font-family: var(--display); font-weight: 700; font-size: 19px; }
 
+.ledger.who-table td:first-child, .ledger.before-table td:first-child, .ledger.habits td:first-child { font-size: 19px; min-width: 150px; }
+.ledger.who-table td:last-child, .ledger.before-table td:last-child { color: var(--white); min-width: 240px; }
+.ledger.before-table, .ledger.habits { min-width: 720px; }
+.ledger.before-table td:nth-child(2) { color: var(--fog); min-width: 130px; }
+.ledger.before-table td:last-child { color: var(--fog); min-width: 170px; }
+.ledger.habits td:last-child { color: var(--yellow); min-width: 210px; }
+.note a { color: var(--yellow); }
+
 /* ---------- this week ---------- */
 .week .lead { margin-bottom: 20px; }
 ul.checks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; max-width: var(--measure); }
@@ -234,6 +242,7 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
       <button type="button" role="tab" data-go="training" aria-selected="false">Training</button>
       <button type="button" role="tab" data-go="tests" aria-selected="false">Tests</button>
       <button type="button" role="tab" data-go="pros" aria-selected="false">Pro tips</button>
+      <button type="button" role="tab" data-go="mindset" aria-selected="false">Mindset</button>
       <button type="button" role="tab" data-go="info" aria-selected="false">Info</button>
     </div>
     <div class="mode" role="group" aria-label="Which race to plan for">
@@ -376,6 +385,34 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
   </div>
 </section>
 
+<section data-tab="pros" class="panel fire">
+  <div class="panel-head"><h2>Who is giving this advice</h2><span class="chip cold">Why they are worth listening to</span></div>
+  <div class="scroll">
+    <table class="ledger who-table">
+      <thead><tr><th>Name</th><th>Why listen</th></tr></thead>
+      <tbody>
+        <tr><td>Dylan Scott</td><td>2026 HYROX world champion, 3rd in 2025. He won the title at his sixth World Championship.</td></tr>
+        <tr><td>Lauren Weeks</td><td>World champion in 2020, 2021 and 2023, and 2026 doubles world champion.</td></tr>
+        <tr><td>Alexander Roncevic</td><td>Holds the world record, 51:59. World champion in 2024.</td></tr>
+        <tr><td>Tim Wenisch</td><td>2025 world champion. He is the winner in the men's final clips on the Stations tab.</td></tr>
+        <tr><td>Linda Meier</td><td>2025 women's world champion. She is the winner in the women's final clips.</td></tr>
+        <tr><td>Meg Jacoby</td><td>2024 women's world champion. Before that a top college runner in the US.</td></tr>
+        <tr><td>Hunter McIntyre</td><td>A past HYROX world champion and 2nd in 2025. Six world titles in obstacle racing before HYROX.</td></tr>
+        <tr><td>Jake Dearden</td><td>2024 Pro doubles world champion with about 50 HYROX races behind him.</td></tr>
+        <tr><td>Joanna Wietrzyk</td><td>Won all four Majors in the 2025/26 season and was 2nd at the 2026 Worlds.</td></tr>
+        <tr><td>Pelayo Menendez</td><td>2nd at the 2024 European Championships. 12 years of triathlon before HYROX.</td></tr>
+        <tr><td>Mat Fraser</td><td>Five-time CrossFit Games champion. His station tips come from his own HYROX videos.</td></tr>
+        <tr><td>Rich Ryan</td><td>Has raced in the Elite 15, the top 15 in the world, and coaches HYROX athletes at RMR Training.</td></tr>
+        <tr><td>Matt Fitzgerald</td><td>Endurance coach and author of the book 80/20 Running.</td></tr>
+        <tr><td>Brakken Kraker, Tiago Lousa, Piers Plowman</td><td>HYROX coaches. Their advice here comes from interviews with RMR Training and Red Bull.</td></tr>
+        <tr><td>Sophia Kaiser</td><td>Former women's doubles record holder.</td></tr>
+        <tr><td>Rox Lyfe</td><td>A HYROX site run by Greg Williams that interviews the top athletes. The doubles swap tips come from there.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note" style="margin-top:16px">Titles come from athlete profiles, interviews and race reports read on 14 December 2026. The links are on the Info tab. Where an athlete and a coach disagree, the page says so.</p>
+</section>
+
 <section data-tab="pros" class="panel hex">
   <div class="panel-head"><h2>What the pros say about run pace</h2><span class="chip cold">In plain words, links under Info</span></div>
   <div class="two">
@@ -433,6 +470,7 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
 <section data-tab="stations">
   <div class="panel-head" style="margin:6px 2px 14px"><h2>How the podium moves, station by station</h2><span class="chip">Real footage, starts muted</span></div>
   <p class="note" id="video-note" style="margin:0 2px 18px"></p>
+  <p class="note" style="margin:0 2px 18px">Who you are watching: Tim Wenisch and Linda Meier winning the 2025 world finals. Who is coaching: Meg Jacoby, 2024 world champion. Mat Fraser, five-time CrossFit Games champion. Jake Dearden, 2024 Pro doubles world champion. <a href="#pros" data-go="pros">More on who they are</a></p>
   <div class="clips jump" id="jump"></div>
   <div class="stations" id="stations"></div>
 </section>
@@ -440,14 +478,14 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
 <section data-tab="training" class="panel fire">
   <div class="panel-head"><h2>From 6:21 to 4:00 per km</h2><span class="chip cold">What moves your run pace, biggest first</span></div>
   <ol class="steps">
-    <li><b>Run four times a week, every week.</b> Since August you have averaged about one and a half runs a week. Going to four is the biggest single change you can make.</li>
+    <li><b>Run four times a week, every week.</b>Going to four is the biggest single change you can make.</li>
     <li><b>One hard run.</b> Hard means the fastest speed you could keep up for about an hour. Coaches call it threshold. This is the session that makes 6:21 per km feel slow. <span class="who">Rich Ryan, Lauren Weeks</span></li>
     <li><b>One long easy run, building to 90 minutes.</b> <span class="who">Hunter McIntyre</span></li>
     <li><b>Strides after one easy run.</b> Six bursts of 20 seconds, fast but relaxed, with a walk back. They teach your legs speed without tiring you. This one is from general run coaching. I did not get it from a HYROX pro.</li>
     <li><b>One run-plus-stations session.</b> So running fast on tired legs stops being a shock. <span class="who">Jake Dearden, Brakken Kraker</span></li>
-    <li><b>Easy days stay easy.</b> Most of your sessions so far landed in the middle: too hard to recover from, too easy to force a change. Easy runs under 145 beats let the hard days be hard.</li>
+    <li><b>Easy days stay easy.</b>Easy runs under 145 beats let the hard days be hard.</li>
   </ol>
-  <p class="note" style="margin-top:16px">If the plan feels slow, look at the hard days. Tuesday's reps and Saturday's session should leave you empty. The easy runs are there so you can hit those two at full power and run four times a week without getting hurt. Your running goes from about 2 hours a week to 3 hours 45 by week 12.</p>
+  <p class="note" style="margin-top:16px">The names are world champions and their coaches. <a href="#pros" data-go="pros">See who they are</a>. If the plan feels slow, look at the hard days. Tuesday's reps and Saturday's session should leave you empty. The easy runs are there so you can hit those two at full power and run four times a week without getting hurt. The running in this plan grows from about 2 hours a week to 3 hours 45 by week 12.</p>
 </section>
 
 <section data-tab="training" class="panel">
@@ -529,6 +567,82 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
 </section>
 
 
+<section data-tab="mindset" class="panel fire">
+  <div class="panel-head"><h2>What they did before HYROX</h2><span class="chip cold">15 podium athletes checked</span></div>
+  <div class="scroll">
+    <table class="ledger before-table">
+      <thead><tr><th>Athlete</th><th>Best result</th><th>Before HYROX</th><th>Job while climbing</th></tr></thead>
+      <tbody>
+        <tr><td>Tim Wenisch</td><td>2025 world champion</td><td>Runner and all-round athlete since childhood. His first HYROX, in 2018, took 1:19:40</td><td>Not found</td></tr>
+        <tr><td>Linda Meier</td><td>2025 world champion</td><td>In the gym from a young age, never stuck to one sport</td><td>Full-time IT project manager, 8 to 9 hours of training a week</td></tr>
+        <tr><td>Dylan Scott</td><td>2026 world champion</td><td>Teenage distance runner, then 4 to 5 years getting over a bad injury</td><td>Corporate job</td></tr>
+        <tr><td>Alexander Roncevic</td><td>World record, 51:59</td><td>Swimmer, then a runner from about age 22</td><td>Primary school teacher</td></tr>
+        <tr><td>Lauren Weeks</td><td>3 world titles</td><td>Soccer, swimming, 16 years of easy running, CrossFit, obstacle racing</td><td>Nurse</td></tr>
+        <tr><td>Meg Jacoby</td><td>2024 world champion</td><td>Top college runner in the US</td><td>Company job until 2023</td></tr>
+        <tr><td>Alyssa McElheny</td><td>2026 world champion</td><td>Runner since about age 12, with a 2:34 marathon</td><td>Not found</td></tr>
+        <tr><td>Vivian Tafuto</td><td>3rd at the 2024 Worlds</td><td>College swimmer, swam at the 2016 US Olympic Trials</td><td>Full-time actuary, a maths job in insurance</td></tr>
+        <tr><td>Joanna Wietrzyk</td><td>Won all four 2025/26 Majors</td><td>National-level tennis from age 5 or 6</td><td>Fitness coach</td></tr>
+        <tr><td>Hunter McIntyre</td><td>2nd at the 2025 Worlds</td><td>Cross-country and wrestling as a teen, then six obstacle racing world titles</td><td>Logger, then trainer</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="two" style="margin-top:22px">
+    <div>
+      <h3 class="sub">What the 15 have in common</h3>
+      <ul class="plain">
+        <li><b>All 15 had trained in a sport since childhood or their teens.</b> 12 of them came from running, swimming or triathlon. Their engine was built years before their first HYROX.</li>
+        <li><b>The fast climbers arrived with a big engine.</b> Of the 11 I could date, 7 reached a major podium within about 2 years of their first race. The other 4 took 3 to 7 years.</li>
+        <li><b>At least 7 of the 15 held a normal job on the way up.</b> Linda Meier and Vivian Tafuto still do.</li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="sub">What that means for you</h3>
+      <ul class="plain">
+        <li><b>Build the engine first.</b> They all had years of running or swimming in the bank. You are building yours now, which is why four runs a week sits at the centre of your plan.</li>
+        <li><b>A slow first race does not rule you out.</b> Tim Wenisch's first HYROX took 1:19:40. Seven years later he was world champion.</li>
+        <li><b>You have enough hours.</b> Linda Meier won the 2025 world title on 8 to 9 hours a week around a full-time job.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section data-tab="mindset" class="panel">
+  <div class="panel-head"><h2>How they think</h2><span class="chip">13 habits you can copy</span></div>
+  <div class="scroll">
+    <table class="ledger habits">
+      <thead><tr><th>Habit</th><th>Who, and what they do</th><th>Your version</th></tr></thead>
+      <tbody>
+        <tr><td>Show up every week</td><td>Vivian Tafuto: a decent plan you follow every week beats a perfect plan you skip.</td><td>Tick every box on the This week tab.</td></tr>
+        <tr><td>Think in years</td><td>Dylan Scott: small gains added up over six trips to the World Championship before he won it.</td><td>Compare yourself with your own last test day, nobody else.</td></tr>
+        <tr><td>Keep most days easy</td><td>Lauren Weeks: only about 5% of her training is very hard, which lets her do more in total.</td><td>Easy runs under 145 beats, even when it feels too slow.</td></tr>
+        <tr><td>Save the deep suffering</td><td>Dylan Scott: he limits how often he goes all the way to the limit in training, because too often burns the body out.</td><td>Go to empty on Tuesday and Saturday only.</td></tr>
+        <tr><td>Hard does not mean flat out</td><td>Meg Jacoby: most people run their hard runs too fast, too often, and then pace badly on race day.</td><td>Hard runs at three-word effort. If you cannot say three words, slow down.</td></tr>
+        <tr><td>Race your own race</td><td>Linda Meier: she races herself and ignores the field, and stayed calm when she found herself leading the world final.</td><td>Run 1 at your planned pace, whatever the people around you do.</td></tr>
+        <tr><td>Expect the end to hurt</td><td>Linda Meier: she expects the last minutes to be all-out suffering and treats that as a normal part of the sport.</td><td>When the wall balls hurt, that is the plan working.</td></tr>
+        <tr><td>One bad race is one race</td><td>Alexander Roncevic: finished 6th as favourite at the 2026 Worlds, then won doubles gold the next night.</td><td>A bad session gets one line in the log. Then the next session.</td></tr>
+        <tr><td>Stop a little early, sleep a lot</td><td>Tim Wenisch trains at fixed times and sleeps 7 to 8 hours. Vivian Tafuto: finishing a session feeling you could do a bit more usually means the load is right.</td><td>Fixed training slots in your week, and 7 to 8 hours of sleep.</td></tr>
+        <tr><td>Numbers help, feel decides</td><td>Pelayo Menendez loves data, but ignored a low recovery score from his watch on race morning and raced well.</td><td>Use the watch to plan the week. On race day, go by how you feel.</td></tr>
+        <tr><td>Nerves are normal</td><td>Jake Dearden still gets nervous after about 50 races. Dylan Scott aims to stay calm and only run his own plan.</td><td>Feeling sick at the start line means you care. Stick to the plan.</td></tr>
+        <tr><td>Small chunks</td><td>Alyssa McElheny: wall balls in sets of ten, thinking only about the next set.</td><td>Never count to 100. Count to 10, ten times.</td></tr>
+        <tr><td>Train with people</td><td>Roncevic and Wenisch are rivals who train together often. Hunter McIntyre trains in a group of 3 to 6.</td><td><span class="only-d">You have Elaura. Do Saturday together every week.</span><span class="only-s">Find one training partner for Saturdays.</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section data-tab="mindset" class="panel hex only-d">
+  <div class="panel-head"><h2>How winning pairs work together</h2><span class="chip cold">Doubles only</span></div>
+  <ul class="plain">
+    <li><b>The faster runner does more of the station work.</b> That way you both reach the next run equally tired. In mixed pairs that is often the man. <span class="who">Sophia Kaiser</span></li>
+    <li><b>Agree a switch word and say it early.</b> Her pair calls "two more" before every change, and they practise the switch itself. <span class="who">Sophia Kaiser</span></li>
+    <li><b>Train your own weak spots apart, and the handovers together.</b> Jake Dearden and James Kelly keep separate training plans and use their joint sessions for switches and talking. <span class="who">Dearden, Kelly</span></li>
+    <li><b>Start calmer than feels right.</b> Jake Williamson and Luke Greer, 3rd at the 2026 Hamburg Major, said their opening pace was too fast and the fix was even splits. <span class="who">Williamson, Greer</span></li>
+    <li><b>Small tricks add up.</b> Paul Richardson and Leah Smith, 2022 mixed doubles world champions in the 40 to 49 group, have him row first because his feet are bigger, so she slides into the straps without adjusting them. <span class="who">Richardson, Smith</span></li>
+    <li><b>One big session together each week.</b> An amateur couple, Madeline and CJ Tully, did theirs every Sunday. She was the faster runner and matched his pace, and he took more of the sled work. <span class="who">The Tullys</span></li>
+  </ul>
+  <p class="note" style="margin-top:16px">I could not find an interview with a Pro mixed doubles world champion pair about how they split the work, so these come from other doubles winners and record holders.</p>
+</section>
+
 <section data-tab="info" class="panel">
   <div class="panel-head"><h2>Where the numbers come from</h2></div>
   <div class="sources">
@@ -541,6 +655,24 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
     <a href="https://www.youtube.com/watch?v=GlENBVDgb2k">Video: 2025 World Championship women's final highlights (official HYROX channel)</a>
     <a href="https://www.youtube.com/watch?v=CGL3fTS8zxg">Video: 2026 World Championship Elite 15 doubles, full broadcast</a>
     <a href="https://www.youtube.com/watch?v=Fy8YQVKqNLI">Video: all 8 stations explained, Meg Jacoby</a>
+    <a href="https://roxlyfe.com/lauren-weeks-profile/">Lauren Weeks: background and training (Rox Lyfe)</a>
+    <a href="https://roxlyfe.com/linda-meier/">Linda Meier: background, job and mindset (Rox Lyfe)</a>
+    <a href="https://www.concept2.com/blog/learning-from-the-best-hyrox-world-champion-linda-meier">Linda Meier on training around a full-time job (Concept2)</a>
+    <a href="https://johngetstrong.substack.com/p/i-wasnt-even-at-max-effort-how-tim">Tim Wenisch: first race and world title (John Gets Strong)</a>
+    <a href="https://about.nike.com/en/magazine/how-dylan-scott-is-becoming-a-hyrox-champion">Dylan Scott: background and mindset (Nike)</a>
+    <a href="https://morningchalkup.com/2026/07/08/calm-collected-champion-dylan-scotts-first-hyrox-world-title/">Dylan Scott's first world title (Morning Chalk Up)</a>
+    <a href="https://morningchalkup.com/2024/06/18/megan-jacoby-alexander-roncevic-hyrox-interview/">Meg Jacoby and Alexander Roncevic, 2024 champions (Morning Chalk Up)</a>
+    <a href="https://morningchalkup.com/2026/07/01/alexander-roncevic-caps-a-historic-season-with-elite-doubles-gold-in-stockholm/">Roncevic after the 2026 Worlds (Morning Chalk Up)</a>
+    <a href="https://www.t3.com/us/active/5-truths-everyone-should-know-about-hyrox-according-to-a-champion">Meg Jacoby on running hard runs too fast (T3)</a>
+    <a href="https://roxlyfe.com/vivian-tafuto/">Vivian Tafuto profile (Rox Lyfe)</a>
+    <a href="https://roxlyfe.com/alyssa-mcelheny/">Alyssa McElheny profile (Rox Lyfe)</a>
+    <a href="https://roxlyfe.com/joanna-wietrzyk/">Joanna Wietrzyk profile (Rox Lyfe)</a>
+    <a href="https://roxlyfe.com/pelayo-menendez-fernandez/">Pelayo Menendez profile (Rox Lyfe)</a>
+    <a href="https://roxlyfe.com/hunter-mcintyre-profile/">Hunter McIntyre profile (Rox Lyfe)</a>
+    <a href="https://www.hellomagazine.com/healthandbeauty/health-and-fitness/891489/jake-dearden-hyrox-red-bull-interview/">Jake Dearden interview (Hello)</a>
+    <a href="https://www.boxrox.com/jake-dearden-explains-why-hyrox-doubles-requires-a-different-approach/">Dearden and Kelly on doubles (BOXROX)</a>
+    <a href="https://roxlyfe.com/nailing-the-hyrox-doubles/">Doubles winners on switches and roles (Rox Lyfe)</a>
+    <a href="https://www.concept2.com/blog/your-next-race-should-be-a-hyrox-doubles">The Tullys, an amateur doubles couple (Concept2)</a>
     <a href="https://www.redbull.com/gb-en/hyrox-pros-running-lifting-training-tips">Pros on running and lifting (Red Bull)</a>
     <a href="https://www.redbull.com/gb-en/hyrox-durability-tips-coach-tiago-lousa">Tiago Lousa on fatigue resistance</a>
     <a href="https://www.redbull.com/gb-en/vo2-max-vs-threshold-training-for-hyrox">Tiago Lousa on threshold training</a>
@@ -549,7 +681,6 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
     <a href="https://www.rmr.training/blog/hyrox-training-compromised-running-and-coaching-lessons-with-bracken-crocker">Kraker on compromised running, Ryan on the three-year build</a>
     <a href="https://www.trainingpeaks.com/blog/why-a-hyrox-race-is-an-endurance-competition/">Matt Fitzgerald on the 80/20 split</a>
     <a href="https://coros.com/stories/more-than-splits/c/dylan-scott-world-champion">Dylan Scott training data</a>
-    <a href="https://roxlyfe.com/lauren-weeks-profile/">Lauren Weeks profile (Rox Lyfe)</a>
     <a href="https://roxlyfe.com/how-to-pace-your-running-at-hyrox/">Run pacing and Roxzone targets (Rox Lyfe)</a>
     <a href="https://www.redbull.com/gb-en/hyrox-training-too-much-intensity">Piers Plowman on too much intensity</a>
     <a href="https://www.aol.com/articles/shaved-13-minutes-off-hyrox-175059021.html">Harry Bullmore, 13 minutes in six months</a>
@@ -633,7 +764,7 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
 
   // tabs: one group of sections on screen at a time
   var stopVideos = function () {};
-  var TABS = ['week', 'gaps', 'stations', 'training', 'tests', 'pros', 'info'];
+  var TABS = ['week', 'gaps', 'stations', 'training', 'tests', 'pros', 'mindset', 'info'];
   function showTab(t, keepScroll) {
     if (TABS.indexOf(t) < 0) t = 'week';
     document.querySelectorAll('[data-tab]').forEach(function (el) { el.hidden = el.dataset.tab !== t; });
@@ -648,6 +779,8 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
   }
   document.querySelector('.tablist').addEventListener('click', function (e) { var b = e.target.closest('button[data-go]'); if (b) showTab(b.dataset.go); });
   document.addEventListener('click', function (e) {
+    var g = e.target.closest('a[data-go]');
+    if (g) { e.preventDefault(); showTab(g.dataset.go); return; }
     var a = e.target.closest('a[href^="#station-"]');
     if (!a) return;
     e.preventDefault();
