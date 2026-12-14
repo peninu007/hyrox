@@ -802,7 +802,7 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
 
   var esc = function (t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); };
   document.getElementById('video-note').textContent = EMBED
-    ? 'Each clip plays a short loop of the 2025 World Championship men\'s final, won by Tim Wenisch, with the sound off. Turn the sound on and it plays on. Under each video you can switch to the women\'s final, won by Linda Meier, or to a coaching clip.'
+    ? 'Each clip loads paused on the moment to study, from the 2025 World Championship men\'s final, won by Tim Wenisch. Nothing plays until you press play. One clip plays at a time, as a short loop with the sound off. Turn the sound on and it plays on. The buttons under each video switch to the women\'s final, won by Linda Meier, or to a coaching clip.'
     : 'This claude.ai copy is not allowed to play outside video. Each button opens that exact moment on YouTube. The full page at peninu007.github.io/hyrox plays the clips right here in the page. Clips: the 2025 World Championship finals won by Tim Wenisch and Linda Meier, plus coaching from ex world champion Meg Jacoby, Mat Fraser and Jake Dearden.';
 
   document.getElementById('stations').innerHTML = S.map(function (s, i) {
@@ -827,55 +827,64 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
 
   if (!EMBED) return;
 
-  // ---- laptop and web copies: real YouTube players. Each plays a short muted loop of the moment to study.
-  // Turn the sound on and the loop stops, so the clip plays on. Only clips on screen play; at most 3 are loaded.
+  // ---- laptop and web copies: real YouTube players.
+  // A clip loads with the sound off and stops on the moment to study. Nothing plays until the viewer presses play
+  // or picks a clip. One clip plays at a time. While muted it loops 12 seconds; with the sound on it plays on.
   var live = [];
   var MAX_LIVE = 3, LOOP = 12, apiReady = false;
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var current = S.map(function () { return 0; });
 
-  function poster(box) { box.innerHTML = '<button type="button" class="poster"><span>Play clip</span>' + esc(box.dataset.label) + '</button>'; }
+  function poster(box) { box.innerHTML = '<button type="button" class="poster"><span>Load clip</span>' + esc(box.dataset.label) + '</button>'; }
   function drop(entry) { clearInterval(entry.timer); try { entry.player.destroy(); } catch (e) {} }
   function entryFor(box) { for (var n = 0; n < live.length; n++) if (live[n].box === box) return live[n]; return null; }
-  function load(box) {
+  function pauseOthers(keep) { live.forEach(function (o) { if (o !== keep) { try { o.player.pauseVideo(); } catch (e) {} } }); }
+  function load(box, play) {
     if (!apiReady) return;
     var old = entryFor(box);
     if (old) { drop(old); live.splice(live.indexOf(old), 1); }
     while (live.length >= MAX_LIVE) { var gone = live.shift(); drop(gone); poster(gone.box); markBox(gone.box); }
     var start = Number(box.dataset.s);
     box.innerHTML = '<div></div>';
-    var entry = { box: box };
+    var entry = { box: box, primed: false, chosen: !!play, playing: false };
     entry.player = new YT.Player(box.firstChild, {
       videoId: box.dataset.v, width: '100%', height: '100%',
-      playerVars: { start: start, autoplay: 1, mute: 1, playsinline: 1, rel: 0, origin: location.origin }
+      playerVars: { start: start, autoplay: 1, mute: 1, playsinline: 1, rel: 0, origin: location.origin },
+      events: { onStateChange: function (ev) {
+        if (ev.data === 1) {
+          if (!entry.primed) { entry.primed = true; if (!entry.chosen) { entry.player.pauseVideo(); return; } }
+          entry.playing = true; pauseOthers(entry);
+        } else if (ev.data === 2 || ev.data === 0) { entry.playing = false; }
+        markBox(box);
+      } }
     });
     entry.timer = setInterval(function () {
       var p = entry.player;
       try { if (p.isMuted() && p.getPlayerState() === 1 && p.getCurrentTime() > start + LOOP) p.seekTo(start, true); } catch (e) {}
     }, 500);
     live.push(entry);
+    if (play) pauseOthers(entry);
     markBox(box);
   }
   stopVideos = function () { var was = live; live = []; was.forEach(function (entry) { drop(entry); poster(entry.box); markBox(entry.box); }); };
   function mark(i) {
-    var playing = !!entryFor(document.getElementById('stage-' + i));
+    var entry = entryFor(document.getElementById('stage-' + i));
     document.querySelectorAll('.clip[data-i="' + i + '"]').forEach(function (b) {
-      var on = playing && Number(b.dataset.k) === current[i];
+      var on = !!entry && entry.playing && Number(b.dataset.k) === current[i];
       b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
   }
   function markBox(box) { var m = /^stage-(\d+)$/.exec(box.id || ''); if (m) mark(Number(m[1])); }
 
   document.querySelectorAll('.stagebox').forEach(poster);
-  S.forEach(function (s, i) { mark(i); });
   document.addEventListener('click', function (e) {
     var b = e.target.closest('.clip, .poster');
     if (!b) return;
-    if (b.classList.contains('poster')) { load(b.parentNode); return; }
+    if (b.classList.contains('poster')) { load(b.parentNode, false); return; }
     var i = Number(b.dataset.i), k = Number(b.dataset.k), c = S[i].clips[k], box = document.getElementById('stage-' + i);
     current[i] = k;
     box.dataset.v = c[1]; box.dataset.s = c[2]; box.dataset.label = c[0];
-    load(box);
+    load(box, true);
   });
 
   window.onYouTubeIframeAPIReady = function () {
@@ -884,10 +893,8 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         var box = en.target, entry = entryFor(box);
-        if (en.isIntersecting) {
-          if (!entry) { if (!calm) load(box); }
-          else { try { if (entry.player.isMuted()) entry.player.playVideo(); } catch (e) {} }
-        } else if (entry) { try { entry.player.pauseVideo(); } catch (e) {} }
+        if (en.isIntersecting) { if (!entry && !calm) load(box, false); }
+        else if (entry) { try { entry.player.pauseVideo(); } catch (e) {} }
       });
     }, { threshold: 0.5 });
     document.querySelectorAll('.stagebox').forEach(function (el) { io.observe(el); });
