@@ -183,7 +183,10 @@ ul.plain li::before { content: ''; position: absolute; left: 0; top: .62em; widt
 .poster:hover span { background: var(--white); }
 .poster:focus-visible { outline: 2px solid var(--yellow); outline-offset: -4px; }
 .clips { display: flex; flex-wrap: wrap; gap: 6px; }
-.clips .btn.on { background: var(--yellow); border-color: var(--yellow); color: #000; }
+.clips .btn.on { background: transparent; border-color: var(--white); color: var(--white); }
+.clips .btn.on::before { content: 'Playing'; font-size: 11px; letter-spacing: .12em; color: var(--yellow); margin-right: 8px; }
+.chip .d { font-weight: 800; margin-left: 9px; padding-left: 9px; border-left: 1px solid currentColor; color: var(--yellow); }
+.chip.cold .d, .chip.fire .d { color: #000; }
 .look h4 { font-family: var(--display); font-weight: 700; font-size: 15px; letter-spacing: .14em; text-transform: uppercase; color: var(--yellow); margin: 0 0 8px; }
 .swap { font-size: 15px; line-height: 1.45; background: var(--steel); border-left: 4px solid var(--white); padding: 10px 12px; }
 .swap b { display: block; font-family: var(--display); font-weight: 800; font-size: 15px; letter-spacing: .12em; text-transform: uppercase; color: var(--white); margin-bottom: 2px; }
@@ -192,8 +195,8 @@ ul.plain li::before { content: ''; position: absolute; left: 0; top: .62em; widt
 .watch { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
 .btn { display: inline-flex; align-items: center; font-family: var(--display); font-weight: 700; font-size: 15px; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; color: var(--white); padding: 7px 12px; border: 1px solid #4a4a4a; background: transparent; cursor: pointer; }
 .btn:hover { border-color: var(--yellow); color: var(--yellow); }
-.watch .btn:first-child { background: var(--yellow); border-color: var(--yellow); color: #000; }
-.watch .btn:first-child:hover { background: var(--white); border-color: var(--white); color: #000; }
+.watch.cta .btn:first-child { background: var(--yellow); border-color: var(--yellow); color: #000; }
+.watch.cta .btn:first-child:hover { background: var(--white); border-color: var(--white); color: #000; }
 .fig-man { stroke: var(--white); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; fill: none; }
 .fig-far { stroke: var(--white); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; fill: none; opacity: .32; }
 .fig-head { fill: var(--black); stroke: var(--white); stroke-width: 3.2; }
@@ -287,7 +290,7 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
         <li><b>Small, low jumps with feet level.</b> Fifteen small ones cost less than ten huge ones. <span class="who">Mat Fraser</span></li>
       </ul>
       <div class="stagebox embed-only" style="margin-top:14px" data-v="5s_DDfNRo0c" data-s="1010" data-label="Men's world final, burpee broad jumps"></div>
-      <div class="watch" style="margin-top:14px"><a class="btn" href="#station-4">All burpee clips and cues</a></div>
+      <div class="watch cta" style="margin-top:14px"><a class="btn" href="#station-4">All burpee clips and cues</a></div>
     </div>
   </div>
   <p class="note" style="margin-top:18px">On Sunday, say "check my Garmin week" to Claude. It reads your watch, marks what got done, and writes next week's card here.</p>
@@ -808,8 +811,8 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
       : '<div class="watch">' + s.clips.map(function (c) { return '<a class="btn" href="' + esc(yt(c)) + '">' + esc(c[0]) + '</a>'; }).join('') + '</div>';
     return '<article class="panel station" id="station-' + (i + 1) + '">' +
       '<div class="panel-head"><h3>' + (i + 1) + '. ' + esc(s.name) + '</h3><span class="chip">' + esc(s.dist) + '</span></div>' +
-      '<div class="times only-d"><span class="chip fire">You two ' + s.you + '</span><span class="chip">Sub-60 teams ' + s.sub + '</span><span class="chip cold">First place ' + s.win + '</span><span class="up">' + gap(s.you, s.win) + '</span></div>' +
-      '<div class="times only-s"><span class="chip fire">You, shared ' + s.you + '</span><span class="chip cold">Solo winner ' + SOLO[i] + '</span><span class="chip">Pro record ' + WR[i] + '</span><span class="up">' + gap(s.you, SOLO[i]) + ' or more</span></div>' +
+      '<div class="times only-d"><span class="chip fire">You two ' + s.you + '</span><span class="chip">Sub-60 teams ' + s.sub + '<b class="d">' + gap(s.you, s.sub) + '</b></span><span class="chip cold">First place ' + s.win + '<b class="d">' + gap(s.you, s.win) + '</b></span></div>' +
+      '<div class="times only-s"><span class="chip fire">You, shared ' + s.you + '</span><span class="chip cold">Solo winner ' + SOLO[i] + '<b class="d">' + gap(s.you, SOLO[i]) + ' or more</b></span><span class="chip">Pro record ' + WR[i] + '<b class="d">' + gap(s.you, WR[i]) + ' or more</b></span></div>' +
       media +
       '<div class="look"><h4>Watch for</h4><ul class="plain">' + s.look.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ul></div>' +
       '<p class="swap only-d"><b>Doubles swap</b> ' + esc(s.swap) + ' <span class="who">Rox Lyfe</span></p>' +
@@ -838,7 +841,7 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
     if (!apiReady) return;
     var old = entryFor(box);
     if (old) { drop(old); live.splice(live.indexOf(old), 1); }
-    while (live.length >= MAX_LIVE) { var gone = live.shift(); drop(gone); poster(gone.box); }
+    while (live.length >= MAX_LIVE) { var gone = live.shift(); drop(gone); poster(gone.box); markBox(gone.box); }
     var start = Number(box.dataset.s);
     box.innerHTML = '<div></div>';
     var entry = { box: box };
@@ -851,11 +854,17 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
       try { if (p.isMuted() && p.getPlayerState() === 1 && p.getCurrentTime() > start + LOOP) p.seekTo(start, true); } catch (e) {}
     }, 500);
     live.push(entry);
+    markBox(box);
   }
-  stopVideos = function () { live.forEach(function (entry) { drop(entry); poster(entry.box); }); live = []; };
+  stopVideos = function () { var was = live; live = []; was.forEach(function (entry) { drop(entry); poster(entry.box); markBox(entry.box); }); };
   function mark(i) {
-    document.querySelectorAll('.clip[data-i="' + i + '"]').forEach(function (b) { b.classList.toggle('on', Number(b.dataset.k) === current[i]); });
+    var playing = !!entryFor(document.getElementById('stage-' + i));
+    document.querySelectorAll('.clip[data-i="' + i + '"]').forEach(function (b) {
+      var on = playing && Number(b.dataset.k) === current[i];
+      b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
   }
+  function markBox(box) { var m = /^stage-(\d+)$/.exec(box.id || ''); if (m) mark(Number(m[1])); }
 
   document.querySelectorAll('.stagebox').forEach(poster);
   S.forEach(function (s, i) { mark(i); });
@@ -864,7 +873,7 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
     if (!b) return;
     if (b.classList.contains('poster')) { load(b.parentNode); return; }
     var i = Number(b.dataset.i), k = Number(b.dataset.k), c = S[i].clips[k], box = document.getElementById('stage-' + i);
-    current[i] = k; mark(i);
+    current[i] = k;
     box.dataset.v = c[1]; box.dataset.s = c[2]; box.dataset.label = c[0];
     load(box);
   });
