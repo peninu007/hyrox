@@ -74,7 +74,7 @@ html { scroll-padding-top: 120px; }
 body:not(.can-embed) .embed-only, body.can-embed .no-embed-only { display: none !important; }
 .banner { display: block; background: var(--yellow); color: #000; font-family: var(--display); font-weight: 800; font-size: 19px; letter-spacing: .04em; text-transform: uppercase; line-height: 1.2; padding: 14px 16px; text-decoration: none; }
 .banner:hover { background: var(--white); }
-.ledger.block { min-width: 640px; }
+.ledger.block { min-width: 760px; }
 .ledger.block th { white-space: nowrap; }
 .ledger.block td:nth-child(2) { white-space: nowrap; color: var(--fog); }
 .ledger.block td:last-child { min-width: 0; white-space: nowrap; color: var(--white); font-family: var(--display); font-weight: 700; font-size: 19px; }
@@ -267,19 +267,20 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
 
 <section data-tab="week" class="panel fire week">
   <div class="panel-head"><h2>This week</h2><span class="chip cold">Mon 14 to Sun 20 December</span></div>
-  <p class="lead">Two rest days after the race, then your first real run week: three runs, one of them hard.</p>
+  <p class="lead">Two rest days after the race, then three hard days: machines on Wednesday, the hard run on Friday, race practice on Sunday.</p>
   <div class="two">
     <div>
       <h3 class="sub">Your sessions, tick them off</h3>
       <ul class="checks">
         <li><label><input type="checkbox" data-k="rest"><span><b>Mon and Tue: rest or walk.</b>Let the legs come back.</span></label></li>
-        <li><label><input type="checkbox" data-k="easy1"><span><b>Wed: easy run plus strides.</b> 30 minutes easy, heart under 145, slow enough to talk in full sentences. Then 6 strides: 20 seconds fast and relaxed, walk back between each.</span></label></li>
-        <li><label><input type="checkbox" data-k="hard1"><span><b>Fri: your first threshold run.</b> 10 minutes easy. Then run hard for 6 minutes, jog slowly for 75 seconds, and do that 3 times. Hard means you can only say three words at a time. 10 minutes easy to finish. If your legs are still sore from the race, swap this with Sunday.</span></label></li>
-        <li><label><input type="checkbox" data-k="skill"><span><b>Sat: station skill.</b> Do 10 m of burpee broad jumps, walk back, and repeat 5 times. Tidy first, then faster each set.</span></label></li>
-        <li><label><input type="checkbox" data-k="long1"><span><b>Sun: long easy run.</b> 45 minutes with your heart under 145.</span></label></li>
-        <li><label><input type="checkbox" data-k="str"><span><b>Strength twice,</b> on any two days. Keep these. The runs replace your HIIT classes.</span></label></li>
+        <li><label><input type="checkbox" data-k="mach1"><span><b>Wed: hard on the machines.</b> Warm up for 10 minutes. Then 500 m on the SkiErg and 500 m on the rower, both as fast as you can hold, rest 90 seconds, and do that 4 times. No pounding on your legs, so it is fine this soon after the race.</span></label></li>
+        <li><label><input type="checkbox" data-k="easy1"><span><b>Thu: easy run plus fast bursts.</b> 30 minutes easy, heart under 145, slow enough to talk in full sentences. Then run fast and relaxed for 20 seconds, walk back, and do that 6 times.</span></label></li>
+        <li><label><input type="checkbox" data-k="hard1"><span><b>Fri: the hard run.</b> 10 minutes easy. Then run hard for 6 minutes, jog slowly for 75 seconds, and do that 3 times. Hard means you can only say three words at a time. 10 minutes easy to finish.</span></label></li>
+        <li><label><input type="checkbox" data-k="long1"><span><b>Sat: long easy run.</b> 45 minutes with your heart under 145.</span></label></li>
+        <li><label><input type="checkbox" data-k="race1"><span><b>Sun: race practice.</b> Run 1 km at a steady pace, then do 20 m of burpee broad jumps, and do that 4 times. Same pace on every km, tidy burpees.</span></label></li>
+        <li><label><input type="checkbox" data-k="str"><span><b>Strength twice,</b> after the Wednesday and Saturday sessions.</span></label></li>
       </ul>
-      <p class="note" style="margin-top:16px">Friday is the session that makes you faster. The easy runs are slow on purpose so you can hit Friday at full power. From next week it becomes four runs a week. The full 12 weeks are under Training. <span class="only-d">Elaura does the same week at her own paces.</span></p>
+      <p class="note" style="margin-top:16px">Wednesday, Friday and Sunday should leave you empty. Thursday and Saturday are slow on purpose so you can hit the hard days at full power. Three hard days a week is the most Rich Ryan allows, so this is the top setting. The full 12 weeks are under Training. <span class="only-d">Elaura does the same week at her own paces.</span></p>
     </div>
     <div>
       <h3 class="sub">Station of the week: burpee broad jumps</h3>
@@ -466,9 +467,10 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
     <li><b>One long easy run, building to 90 minutes.</b> <span class="who">Hunter McIntyre</span></li>
     <li><b>Strides after one easy run.</b> Six bursts of 20 seconds, fast but relaxed, with a walk back. They teach your legs speed without tiring you. This one is from general run coaching. I did not get it from a HYROX pro.</li>
     <li><b>One run-plus-stations session.</b> So running fast on tired legs stops being a shock. <span class="who">Jake Dearden, Brakken Kraker</span></li>
+    <li><b>One hard session on the machines.</b> The SkiErg and rower push your heart as hard as a run, with no pounding on your legs. That is how you add a third hard day safely. <span class="who">Tiago Lousa, Meg Jacoby</span></li>
     <li><b>Easy days stay easy.</b>Easy runs under 145 beats let the hard days be hard.</li>
   </ol>
-  <p class="note" style="margin-top:16px">The names are world champions and their coaches. <a href="#pros" data-go="pros">See who they are</a>. If the plan feels slow, look at the hard days. Tuesday's reps and Saturday's session should leave you empty. The easy runs are there so you can hit those two at full power and run four times a week without getting hurt. The running in this plan grows from about 2 hours a week to 3 hours 45 by week 12.</p>
+  <p class="note" style="margin-top:16px">The names are world champions and their coaches. <a href="#pros" data-go="pros">See who they are</a>. If the plan feels slow, look at the hard days. Tuesday, Thursday and Saturday should leave you empty. The easy runs are there so you can hit those three at full power and run four times a week without getting hurt. The running in this plan grows from about 2 hours a week to 3 hours 45 by week 12.</p>
 </section>
 
 <section data-tab="run">
@@ -566,31 +568,31 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
 
 
 <section data-tab="training" class="panel">
-  <div class="panel-head"><h2>Your 12-week run block</h2><span class="chip">Starts Monday 21 December</span></div>
+  <div class="panel-head"><h2>Your 12-week block</h2><span class="chip">Starts Monday 21 December</span></div>
   <div class="scroll">
     <table class="ledger block">
-      <thead><tr><th>Week</th><th>Starts</th><th>Tuesday hard run</th><th>Sunday long run</th><th>Running that week</th></tr></thead>
+      <thead><tr><th>Week</th><th>Starts</th><th>Tuesday hard run</th><th>Thursday machines</th><th>Saturday race practice</th><th>Sunday long run</th></tr></thead>
       <tbody>
-        <tr><td>1</td><td>21 Dec</td><td>Test day, 22 or 23 Dec</td><td>45 min</td><td>2 h</td></tr>
-        <tr><td>2</td><td>28 Dec</td><td>Japan week: three easy runs of 35 min, no hard run</td><td>one of the three</td><td>1 h 45</td></tr>
-        <tr><td>3</td><td>4 Jan</td><td>6 min hard, 4 times</td><td>50 min</td><td>2 h 15</td></tr>
-        <tr><td>4</td><td>11 Jan</td><td>5 min hard, 5 times</td><td>55 min</td><td>2 h 30</td></tr>
-        <tr><td>5</td><td>18 Jan</td><td>Test day, lighter week</td><td>45 min</td><td>2 h</td></tr>
-        <tr><td>6</td><td>25 Jan</td><td>6 min hard, 5 times</td><td>60 min</td><td>2 h 45</td></tr>
-        <tr><td>7</td><td>1 Feb</td><td>5 min hard, 6 times</td><td>65 min</td><td>3 h</td></tr>
-        <tr><td>8</td><td>8 Feb</td><td>8 min hard, 4 times</td><td>70 min</td><td>3 h 15</td></tr>
-        <tr><td>9</td><td>15 Feb</td><td>Test day, lighter week</td><td>50 min</td><td>2 h 15</td></tr>
-        <tr><td>10</td><td>22 Feb</td><td>5 min hard, 7 times</td><td>80 min</td><td>3 h 30</td></tr>
-        <tr><td>11</td><td>1 Mar</td><td>10 min hard, 3 times</td><td>85 min</td><td>3 h 40</td></tr>
-        <tr><td>12</td><td>8 Mar</td><td>8 min hard, 4 times</td><td>90 min</td><td>3 h 45</td></tr>
+        <tr><td>1</td><td>21 Dec</td><td>Test day, 22 or 23 Dec</td><td>4 rounds</td><td>4 rounds</td><td>45 min</td></tr>
+        <tr><td>2</td><td>28 Dec</td><td>Japan week: three easy runs of 35 min</td><td>Skip</td><td>Skip</td><td>one of the three</td></tr>
+        <tr><td>3</td><td>4 Jan</td><td>6 min hard, 4 times</td><td>5 rounds</td><td>5 rounds</td><td>50 min</td></tr>
+        <tr><td>4</td><td>11 Jan</td><td>5 min hard, 5 times</td><td>5 rounds</td><td>6 rounds</td><td>55 min</td></tr>
+        <tr><td>5</td><td>18 Jan</td><td>Test day, lighter week</td><td>4 rounds</td><td>4 rounds</td><td>45 min</td></tr>
+        <tr><td>6</td><td>25 Jan</td><td>6 min hard, 5 times</td><td>6 rounds</td><td>6 rounds</td><td>60 min</td></tr>
+        <tr><td>7</td><td>1 Feb</td><td>5 min hard, 6 times</td><td>6 rounds</td><td>Full practice race</td><td>65 min</td></tr>
+        <tr><td>8</td><td>8 Feb</td><td>8 min hard, 4 times</td><td>6 rounds</td><td>6 rounds</td><td>70 min</td></tr>
+        <tr><td>9</td><td>15 Feb</td><td>Test day, lighter week</td><td>4 rounds</td><td>4 rounds</td><td>50 min</td></tr>
+        <tr><td>10</td><td>22 Feb</td><td>5 min hard, 7 times</td><td>7 rounds</td><td>Full practice race</td><td>80 min</td></tr>
+        <tr><td>11</td><td>1 Mar</td><td>10 min hard, 3 times</td><td>7 rounds</td><td>6 rounds</td><td>85 min</td></tr>
+        <tr><td>12</td><td>8 Mar</td><td>8 min hard, 4 times</td><td>7 rounds</td><td>6 rounds</td><td>90 min</td></tr>
       </tbody>
     </table>
   </div>
-  <p class="note" style="margin-top:16px">How to read it: "6 min hard, 4 times" means run hard for 6 minutes, jog slowly for 60 to 75 seconds, and do that 4 times. It is counted in minutes, not km. Hard means the fastest speed you could keep up for about an hour, where you can only say three words at a time. Coaches call that threshold. Every hard run starts and ends with 10 easy minutes. Weeks 5 and 9 are lighter on purpose so your body can soak up the work. If a week goes badly or you get sick, repeat it and do not skip ahead. The steps follow Rich Ryan's rule of adding 3 to 8 minutes per session each week and build to Lauren Weeks's session of 5 minutes hard, 7 times. <span class="only-d">Each of you runs the same block at your own paces.</span></p>
+  <p class="note" style="margin-top:16px">How to read it: "6 min hard, 4 times" means run hard for 6 minutes, jog slowly for 60 to 75 seconds, and do that 4 times. It is counted in minutes, not km. Hard means the fastest speed you could keep up for about an hour, where you can only say three words at a time. Coaches call that threshold. Every hard run starts and ends with 10 easy minutes. A machine round is 500 m on the SkiErg and 500 m on the rower, both as fast as you can hold, then 90 seconds of rest. A race practice round is a 1 km run at your pace from the ladder, then one station at race weight. A full practice race is all 8 runs and all 8 stations, and Jake Dearden does that only every two to three weeks. From week 3, run the last 10 minutes of the Sunday long run fast. Weeks 5 and 9 are lighter on purpose so your body can soak up the work. If a week goes badly or you get sick, repeat it and do not skip ahead. The steps follow Rich Ryan's rule of adding 3 to 8 minutes per session each week and build to Lauren Weeks's session of 5 minutes hard, 7 times. <span class="only-d">Each of you runs the same block at your own paces.</span></p>
 </section>
 
 <section data-tab="training" class="panel">
-  <div class="panel-head"><h2>Your training week</h2><span class="chip">Built from Dearden, Rich Ryan and Fitzgerald</span></div>
+  <div class="panel-head"><h2>Your training week</h2><span class="chip">Three hard days, the most Rich Ryan allows</span></div>
   <div class="scroll">
     <table class="ledger">
       <thead><tr><th>Day</th><th>Session</th><th>How it should feel</th></tr></thead>
@@ -598,14 +600,14 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
         <tr><td>Mon</td><td>Strength: legs and pulling (squats, deadlifts, rows), then 10 easy minutes on the SkiErg</td><td>Heavy but tidy</td></tr>
         <tr><td>Tue</td><td>Hard run: 6 minutes hard then a 75 second jog, 3 times. Over the months this grows to 5 minutes hard, 7 times</td><td>Hard, you can say three words</td></tr>
         <tr><td>Wed</td><td>Easy run, 30 to 45 min, then 6 strides of 20 seconds</td><td>You can chat the whole way, strides fast but relaxed</td></tr>
-        <tr><td>Thu</td><td>Strength plus station skill: wall balls, burpee broad jumps, lunges, sled if the gym has one</td><td>Practise form, stop before it gets ugly</td></tr>
+        <tr><td>Thu</td><td>Hard on the machines: 500 m SkiErg and 500 m row, fast, then 90 seconds rest, 4 rounds growing to 7. Then station skill: wall balls, burpee broad jumps, lunges, sled if the gym has one</td><td>Very hard, you cannot talk. Then tidy form on the skills</td></tr>
         <tr><td>Fri</td><td>Easy run, 30 min. Rest instead if your legs feel heavy</td><td>Easy</td></tr>
-        <tr><td>Sat</td><td><span class="only-d">Together: 1 km run side by side, then one shared station with real handovers, repeat 4 to 6 times</span><span class="only-s">1 km run, then one full station on your own, repeat 4 to 6 times</span></td><td>Race effort, same pace on every km</td></tr>
-        <tr><td>Sun</td><td>Long easy run, 60 min building to 90</td><td>Slow on purpose</td></tr>
+        <tr><td>Sat</td><td><span class="only-d">Together: 1 km run side by side, then one shared station with real handovers, repeat 4 to 6 times</span><span class="only-s">1 km run, then one full station on your own, repeat 4 to 6 times</span>. A full practice race every third week</td><td>Race effort, same pace on every km</td></tr>
+        <tr><td>Sun</td><td>Long run, 45 min building to 90, with the last 10 minutes fast from week 3</td><td>Slow on purpose, then a strong finish</td></tr>
       </tbody>
     </table>
   </div>
-  <p class="note" style="margin-top:16px">This is the normal week once you have recovered from the race. <span class="only-d">Each of you follows it at your own paces, and Saturday is the one you do together.</span> Never more than three hard days a week (Rich Ryan). Every four weeks, run Tiago Lousa's check: 20 minutes easy, then 30 minutes near threshold at the same pace as last time, and note your average heart rate. When that number drops, raise the pace.</p>
+  <p class="note" style="margin-top:16px">This is the normal week once you have recovered from the race. <span class="only-d">Each of you follows it at your own paces, and Saturday is the one you do together.</span> Tuesday, Thursday and Saturday are the hard days. Three a week is the ceiling Rich Ryan sets, so there is no fourth to add. To make it harder, run the hard days faster and leave the easy days easy. If a shin, knee or foot still hurts the next morning, do the next run on the bike. Tiago Lousa and Meg Jacoby put some of their hard work on the bike, rower and SkiErg for the same reason. Every four weeks, run Tiago Lousa's check: 20 minutes easy, then 30 minutes near threshold at the same pace as last time, and note your average heart rate. When that number drops, raise the pace.</p>
 </section>
 
 <section data-tab="tests" class="panel">
@@ -674,7 +676,7 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
         <tr><td>Show up every week</td><td>Vivian Tafuto: a decent plan you follow every week beats a perfect plan you skip.</td><td>Tick every box on the This week tab.</td></tr>
         <tr><td>Think in years</td><td>Dylan Scott: small gains added up over six trips to the World Championship before he won it.</td><td>Compare yourself with your own last test day, nobody else.</td></tr>
         <tr><td>Keep most days easy</td><td>Lauren Weeks: only about 5% of her training is very hard, which lets her do more in total.</td><td>Easy runs under 145 beats, even when it feels too slow.</td></tr>
-        <tr><td>Save the deep suffering</td><td>Dylan Scott: he limits how often he goes all the way to the limit in training, because too often burns the body out.</td><td>Go to empty on Tuesday and Saturday only.</td></tr>
+        <tr><td>Save the deep suffering</td><td>Dylan Scott: he limits how often he goes all the way to the limit in training, because too often burns the body out.</td><td>Go to empty on Tuesday, Thursday and Saturday only.</td></tr>
         <tr><td>Hard does not mean flat out</td><td>Meg Jacoby: most people run their hard runs too fast, too often, and then pace badly on race day.</td><td>Hard runs at three-word effort. If you cannot say three words, slow down.</td></tr>
         <tr><td>Race your own race</td><td>Linda Meier: she races herself and ignores the field, and stayed calm when she found herself leading the world final.</td><td>Run 1 at your planned pace, whatever the people around you do.</td></tr>
         <tr><td>Expect the end to hurt</td><td>Linda Meier: she expects the last minutes to be all-out suffering and treats that as a normal part of the sport.</td><td>When the wall balls hurt, that is the plan working.</td></tr>
