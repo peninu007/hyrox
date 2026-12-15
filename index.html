@@ -241,6 +241,10 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
 .fix { font-size: 15px; line-height: 1.45; margin: 12px 0 0; }
 .fix b { display: block; font-family: var(--display); font-weight: 800; font-size: 15px; letter-spacing: .12em; text-transform: uppercase; color: var(--white); margin-bottom: 2px; }
 .mine-src { font-size: 13px; color: var(--fog); margin: 10px 0 0; }
+/* Elaura's own part of the box */
+.ela-box { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line); }
+.ela-box h5 { font-family: var(--display); font-weight: 800; font-size: 15px; letter-spacing: .14em; text-transform: uppercase; color: var(--yellow); margin: 0 0 8px; }
+.ela-box .hint { margin: 0; }
 @media (max-width: 560px) { .minevid { width: 240px; } }
 .stills { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; margin-top: 12px; }
 .stills img { display: block; width: 100%; height: auto; }
@@ -487,22 +491,25 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
 <section data-tab="run" class="panel">
   <div class="panel-head"><h2>The pace ladder</h2><span class="chip">One step at a time</span></div>
   <p class="lead" style="margin:0 0 14px">A list of running speeds, from yours today down to first place. You climb one step at a time.</p>
-  <p class="hint">Tap a row to open it.</p>
   <div class="folds">
-    <details class="fold"><summary><span class="num">Now</span><span>Race speed 6:21 per km</span></summary><div class="fold-body"><p>This is where you are. Your race runs in Kuala Lumpur on 12 December averaged 6:21 per km. Friday's run shows your Tuesday speed.</p></div></details>
-    <details class="fold"><summary><span class="num">1</span><span>Tuesday 5:30 per km</span><span class="chip">Race 5:45 per km</span></summary><div class="fold-body"><p>When the hard parts of your Tuesday run are at 5:30 per km, you can expect about 5:45 per km on the runs inside a race.</p><p>36 seconds per km faster than today.</p></div></details>
-    <details class="fold"><summary><span class="num">2</span><span>Tuesday 5:00 per km</span><span class="chip">Race 5:15 per km</span></summary><div class="fold-body"><p>When the hard parts of your Tuesday run are at 5:00 per km, you can expect about 5:15 per km on the runs inside a race.</p><p>Over a minute per km faster than today.</p></div></details>
-    <details class="fold"><summary><span class="num">3</span><span>Tuesday 4:30 per km</span><span class="chip">Race 4:45 per km</span></summary><div class="fold-body"><p>When the hard parts of your Tuesday run are at 4:30 per km, you can expect about 4:45 per km on the runs inside a race.</p><p>Halfway to first place speed.</p></div></details>
-    <details class="fold"><summary><span class="num">4</span><span>Tuesday 4:05 per km</span><span class="chip">Race 4:20 per km</span></summary><div class="fold-body"><p>When the hard parts of your Tuesday run are at 4:05 per km, you can expect about 4:20 per km on the runs inside a race.</p><p>Close to the doubles teams that finish under 60 minutes.</p></div></details>
-    <details class="fold"><summary><span class="num">5</span><span>Tuesday 3:45 per km</span><span class="chip">Race 4:00 per km</span></summary><div class="fold-body"><p>When the hard parts of your Tuesday run are at 3:45 per km, you can expect about 4:00 per km on the runs inside a race.</p><p><span class="only-d">First place in mixed doubles ran 4:09 per km.</span><span class="only-s">First place solo ran 3:59 per km.</span></p></div></details>
-    <details class="fold"><summary><span class="num">6</span><span>Tuesday 3:35 per km</span><span class="chip">Race 3:52 per km</span></summary><div class="fold-body"><p>When the hard parts of your Tuesday run are at 3:35 per km, you can expect about 3:52 per km on the runs inside a race.</p><p>This is what the world record holder averaged in his 53:15 race.</p></div></details>
+    <details class="fold" open><summary>What is the hard run? Is it 10 km?</summary><div class="fold-body"><p>No. It is counted in minutes, never in km.</p><ol class="steps"><li>Jog easy for 10 minutes.</li><li>Run hard for 6 minutes. Hard means you can only say three words at a time.</li><li>Jog slowly for 75 seconds.</li><li>Do the hard part and the jog 3 times in total.</li><li>Jog easy for 10 minutes to finish.</li></ol><p>That is about 40 minutes, roughly 6 km at your speed today. Only the hard 6-minute parts are run at the speed on your step.</p><p>When: Tuesday in the 12-week block. The This week tab always shows the exact day and the exact session.</p></div></details>
+  </div>
+  <p class="hint" style="margin-top:14px">Tap a step to open it.</p>
+  <div class="folds">
+    <details class="fold"><summary><span class="num">Now</span><span>Race speed 6:21 per km</span></summary><div class="fold-body"><p>This is where you are. Your runs in Kuala Lumpur on 12 December averaged 6:21 per km. On a treadmill that is 9.4 km/h.</p><p>Your first hard run shows your hard-run speed. After that you know your step.</p></div></details>
+    <details class="fold"><summary><span class="num">1</span><span>Hard run 5:30 per km</span><span class="chip">Race 5:45 per km</span></summary><div class="fold-body"><dl class="sess"><dt>Hard run</dt><dd>Run the hard parts at 5:30 per km. On a treadmill that is 10.9 km/h.</dd><dt>Race</dt><dd>Then you can expect about 5:45 per km on the 1 km runs in a race. That is 10.4 km/h.</dd><dt>Means</dt><dd>36 seconds per km faster than today.</dd></dl></div></details>
+    <details class="fold"><summary><span class="num">2</span><span>Hard run 5:00 per km</span><span class="chip">Race 5:15 per km</span></summary><div class="fold-body"><dl class="sess"><dt>Hard run</dt><dd>Run the hard parts at 5:00 per km. On a treadmill that is 12.0 km/h.</dd><dt>Race</dt><dd>Then you can expect about 5:15 per km on the 1 km runs in a race. That is 11.4 km/h.</dd><dt>Means</dt><dd>Over a minute per km faster than today.</dd></dl></div></details>
+    <details class="fold"><summary><span class="num">3</span><span>Hard run 4:30 per km</span><span class="chip">Race 4:45 per km</span></summary><div class="fold-body"><dl class="sess"><dt>Hard run</dt><dd>Run the hard parts at 4:30 per km. On a treadmill that is 13.3 km/h.</dd><dt>Race</dt><dd>Then you can expect about 4:45 per km on the 1 km runs in a race. That is 12.6 km/h.</dd><dt>Means</dt><dd>Halfway to first place speed.</dd></dl></div></details>
+    <details class="fold"><summary><span class="num">4</span><span>Hard run 4:05 per km</span><span class="chip">Race 4:20 per km</span></summary><div class="fold-body"><dl class="sess"><dt>Hard run</dt><dd>Run the hard parts at 4:05 per km. On a treadmill that is 14.7 km/h.</dd><dt>Race</dt><dd>Then you can expect about 4:20 per km on the 1 km runs in a race. That is 13.8 km/h.</dd><dt>Means</dt><dd>Close to the doubles teams that finish under 60 minutes.</dd></dl></div></details>
+    <details class="fold"><summary><span class="num">5</span><span>Hard run 3:45 per km</span><span class="chip">Race 4:00 per km</span></summary><div class="fold-body"><dl class="sess"><dt>Hard run</dt><dd>Run the hard parts at 3:45 per km. On a treadmill that is 16.0 km/h.</dd><dt>Race</dt><dd>Then you can expect about 4:00 per km on the 1 km runs in a race. That is 15.0 km/h.</dd><dt>Means</dt><dd><span class="only-d">First place in mixed doubles ran 4:09 per km.</span><span class="only-s">First place solo ran 3:59 per km.</span></dd></dl></div></details>
+    <details class="fold"><summary><span class="num">6</span><span>Hard run 3:35 per km</span><span class="chip">Race 3:52 per km</span></summary><div class="fold-body"><dl class="sess"><dt>Hard run</dt><dd>Run the hard parts at 3:35 per km. On a treadmill that is 16.7 km/h.</dd><dt>Race</dt><dd>Then you can expect about 3:52 per km on the 1 km runs in a race. That is 15.5 km/h.</dd><dt>Means</dt><dd>This is what the world record holder averaged in his 53:15 race.</dd></dl></div></details>
   </div>
   <h3 style="margin:20px 0 10px">Questions</h3>
   <div class="folds">
-    <details class="fold"><summary>What does "per km" mean?</summary><div class="fold-body"><p>How many minutes you need to run one kilometre. A smaller number is faster. 5:30 per km is faster than 6:21 per km.</p></div></details>
-    <details class="fold"><summary>What are Tuesday speed and race speed?</summary><div class="fold-body"><p>Tuesday speed is how fast you run the hard parts of your Tuesday hard run. Your watch shows it.</p><p>Race speed is how fast you can then expect to run the 1 km runs inside a HYROX race. It is about 15 seconds per km slower, because in a race your legs are tired from the stations. The 15 seconds is Claude's estimate.</p></div></details>
-    <details class="fold"><summary>Which step am I on?</summary><div class="fold-body"><p>After your Tuesday hard run, look at the speed your watch shows for the hard parts. Find the step with that Tuesday speed. That is your step.</p><p>Example: the watch says 5:30 per km. That is step 1, so expect about 5:45 per km in a race.</p></div></details>
-    <details class="fold"><summary>How do I move up a step?</summary><div class="fold-body"><p>When you can run every hard part at the next step's Tuesday speed, and still say three words at a time, you are on that step. Then aim Tuesday at the step after it.</p></div></details>
+    <details class="fold"><summary>What does "per km" mean?</summary><div class="fold-body"><p>How many minutes you need to run one kilometre. It is a speed. It does not say how far you run.</p><p>A smaller number is faster. 5:30 per km is faster than 6:21 per km.</p></div></details>
+    <details class="fold"><summary>Why is race speed slower than hard-run speed?</summary><div class="fold-body"><p>In a race your legs are tired from the stations, so you run about 15 seconds per km slower than in the hard run. The 15 seconds is Claude's estimate.</p></div></details>
+    <details class="fold"><summary>Which step am I on?</summary><div class="fold-body"><p>After your hard run, look at the speed your watch shows for the hard parts. Find the step with that hard-run speed. That is your step.</p><p>Example: the watch says 5:30 per km. That is step 1, so expect about 5:45 per km in a race.</p></div></details>
+    <details class="fold"><summary>How do I move up a step?</summary><div class="fold-body"><p>When you can run every hard part at the next step's speed, and still say three words at a time, you are on that step. Then aim the hard run at the step after it.</p></div></details>
     <details class="fold only-d"><summary>We race doubles. Whose step counts?</summary><div class="fold-body"><p>The step of the slower runner of you two, because you run together.</p></div></details>
   </div>
 </section>
@@ -679,7 +686,7 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
   </div>
   <article class="panel station" id="your-clips" style="margin-bottom:18px">
     <div class="panel-head"><h3>What your race clips show</h3><span class="chip fire">Kuala Lumpur, 12 Dec</span></div>
-    <details class="fold"><summary>Where do these notes come from?</summary><div class="fold-body"><p>27 phone clips from race day, from the Drive folder Elaura uploaded them to.</p><p>Claude went through all of them frame by frame with the sound off, then checked what it saw against the coaching cues on each card.</p><p>The yellow box on each card below is Claude's reading. It comes from one short clip per station, so treat it as a first look.</p></div></details>
+    <details class="fold"><summary>Where do these notes come from?</summary><div class="fold-body"><p>27 phone clips from race day, from the Drive folder Elaura uploaded them to.</p><p>Claude went through all of them frame by frame with the sound off, then checked what it saw against the coaching cues on each card.</p><p>The yellow box on each card below is Claude's reading. It comes from one or two short clips per station, so treat it as a first look. Elaura has her own part in each box wherever a clip shows her clearly.</p></div></details>
     <ul class="plain">
       <li><b>Burpee broad jumps</b> are the slowest thing on film. About 7 seconds a burpee in the clip, with long pauses on the floor.</li>
       <li><b>Wall balls and lunges:</b> you move at a decent speed, then lose about a minute on each to stops and handovers.</li>
@@ -1108,28 +1115,42 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
   var MINE = {
     0: { saw: ['Neville pulls about once a second.', 'On every pull his head drops to hip height. That is a much deeper bend than the pros in the clips use.', 'The swap from Elaura to Neville takes about 2 seconds. That part is good.'],
          fix: 'Neville: head, chest and shoulders drop first, and the pull ends with your hands beside your thighs. Your back should never get flat to the floor. Then try 40 to 45 pulls a minute and watch whether the pace on the screen holds for less effort.',
-         src: '16 second clip from the side. Elaura is on the machine for only 2 seconds of it, so there is no note on her pull.' },
+         ela: { saw: ['Elaura pulls about once a second too, for the whole clip.', 'Her head drops to hip height on every pull. It is the same deep bow as Neville\'s. Still 3 below shows it.', 'She reaches all the way up at the top, which is right.'],
+                fix: 'Elaura: same fix as Neville. End each pull with your hands beside your thighs and your back on a slant. Then try fewer, longer pulls and watch whether the pace on the screen holds.' },
+         src: '16 second clip from the side, mostly Neville. Elaura\'s notes come from a second clip, 17 seconds, filmed from far away through the machines.' },
     1: { saw: ['Neville pushes with straight arms and his hips high, so his arms carry the load.', 'Elaura gets low with a long body. Her angle is closer to the pros in the clips.', 'At the handover you both stand up straight for about 2 seconds before the sled moves again.'],
          fix: 'Neville: drop to the low position, forearms on the poles and cheek against one pole, so your body weight leans on the sled. Both: the next pusher gets low beside the sled before the swap, and you agree the swap points (every 6.25 m or 12.5 m) before the race.',
-         src: '14 second clip from across the hall. People walk through the shot.' },
-    2: { saw: ['The camera is across the hall, so your pulling style cannot be judged from this clip.'],
+         ela: { saw: ['In a second clip Elaura pushes for 14 seconds without one stop. Arms straight, body in one long line, head down between her arms.', 'In a third clip her hips ride high and her body bends in the middle, the same shape as Neville\'s. Still 3 below shows it.'],
+                fix: 'Elaura: you already have the good position. The job is to hold it for the whole lane. When your hips come up, shorten your steps and lean your chest back down between your arms.' },
+         src: '14 second clip from across the hall. People walk through the shot. Two more clips show Elaura pushing, 10 and 22 seconds.' },
+    2: { saw: ['The camera is across the hall, so your pulling style cannot be judged from this clip.', 'A second clip, also from across the hall, shows Neville on the rope. In the frames where he can be seen he is bent forward and pulling with his arms.'],
          fix: 'You lost 2:00 to first place here. Film it from close up and from the side at your next practice.',
-         src: '18 second clip from far away.' },
+         ela: { none: 'Elaura is not clearly on the rope in either clip. Film her from the side next time.' },
+         src: '18 second clip from far away. A second one is 46 seconds, also far.' },
     3: { saw: ['Neville gets through two and a bit burpees in 19 seconds. That is about 7 seconds each.', 'First place did the 80 m in 2:05, which works out at 2 to 3 seconds each.', 'He lies on the floor for about 3 seconds each time.', 'He gets up one leg at a time, then stands bent over for about 2 seconds before he jumps.', 'This looks like the tired end of the station. Your 4:29 means the average was faster than this.'],
          fix: 'Take short turns: swap every 7 or 8 burpees, which is Meg Jacoby\'s number for doubles. Inside your turn, never stop: chest down, straight back up, jump, straight back down. All your rest happens while Elaura moves you both forward.',
-         src: '19 second clip from the front. Two more clips show the same station from further away.' },
-    4: { saw: ['Filmed from behind and far away, so the stroke cannot be judged.'],
-         fix: 'Film one from the side, 20 seconds each. Then the legs, body, arms order on this card can be checked.',
-         src: '21 second clip from behind.' },
-    5: { saw: ['You both walk the carry.', 'In this clip Elaura has the two 24 kg kettlebells and Neville walks beside her with empty hands.'],
+         ela: { saw: ['Elaura takes about 4.5 seconds per burpee. That is quicker than Neville\'s 7 and roughly double first place.', 'She never stops moving. Each half is just slow: about 2 seconds from landing to chest on the floor, and about 2.5 seconds from the floor to the next jump.', 'She brings her feet in wide, outside her hands, then stands straight up into the jump. Still 4 below shows it.', 'The clip is filmed from the front, so the length of her jump cannot be seen.'],
+                fix: 'Elaura: speed up the way down first. As you land, your hands go to the floor and both feet kick back in one move, so your chest is down in about a second.' },
+         src: '19 second clip from the front. Elaura\'s notes come from a 26 second clip, also from the front, where she does 3 burpees in the first 13 seconds. Two more clips are too far away to use.' },
+    4: { saw: ['Filmed from behind and far away, so the stroke cannot be judged.', 'A second clip shows a swap, Elaura off and Neville on. At least 4 seconds pass with nobody rowing, most of it Neville bent over the foot straps.'],
+         fix: 'Both: every swap costs 4 seconds or more with nobody rowing. Plan as few swaps as you can, and set the foot straps loose enough to slide in and out of. Then film one from the side, 20 seconds each, so the legs, body, arms order on this card can be checked.',
+         ela: { none: 'Other people stand in front of Elaura while she rows, so there is no note on her stroke yet.' },
+         src: '21 second clip from behind. A second 21 second clip shows the swap.' },
+    5: { saw: ['You both walk the carry.', 'In one clip Elaura has the two 24 kg kettlebells and Neville walks beside her with empty hands. In another Neville has them and she walks beside him.'],
          fix: 'Jog it, even slowly. That is Mat Fraser\'s cue on this card. Neville takes the longer share if his grip lasts.',
-         src: '15 second clip.' },
+         ela: { saw: ['Elaura carries with long arms and level shoulders. That part is good.', 'She walks the whole time she is on screen.'],
+                fix: 'Elaura: keep your turns short here and move with small quick steps. Hand over while your grip still feels strong.' },
+         src: '15 second clip. A second one is 8 seconds.' },
     6: { saw: ['When Neville is moving, he lunges about every 1.3 seconds. At that speed 100 m takes under 4 minutes, so the rest of your 4:58 went on stops and handing the bag over.', 'He brings his feet together and stands tall between lunges.', 'He grips the bag hard, with his elbows up by his ears.', 'His back knee touches the floor every time, so no penalty risk there.'],
          fix: 'Your chest tips forward in the still below. John Singleton calls that the knee straightening before the hip, and his fix is split squats with the front foot on a low step. In the race, keep your arms loose on the bag and plan 3 or 4 swaps in total before you start.',
-         src: '10 second clip from the side.' },
+         ela: { saw: ['Elaura lunges about once every 2 seconds. Neville is at 1.3.', 'She steps straight through from one lunge into the next, with no stop in between. That is the right way.', 'She sits at the bottom of each lunge for about half a second before she comes up.', 'Her back knee touches the floor every time.', 'Her chest tips far forward and her head is down under the bag. Still 3 below shows it.'],
+                fix: 'Elaura: tap the knee and come straight back up. Without the half second at the bottom you would be at about 1.5 seconds a lunge. Keep your eyes on the floor a few metres ahead so your chest stays up.' },
+         src: '10 second clip from the side. Elaura\'s notes come from 5 seconds of a second clip, filmed close from the side.' },
     7: { saw: ['About 23 throws in 54 seconds, with one swap in the middle.', 'Your sets are about 11 or 12 throws each. That matches the 10 to 15 on this card.', 'The swap takes about 3 seconds.', 'At this rate 100 throws take just under 4 minutes. Your time was 5:13, so more than a minute went on longer breaks that are not in this clip.'],
          fix: 'Hold these same sets from throw 1 to throw 100. First place needs one throw every 1.8 seconds with the swaps included. You are at about 2.3 here.',
-         src: '54 second clip from behind, so squat depth and where the ball hits cannot be seen.' },
+         ela: { saw: ['Elaura throws once every 2 seconds while she is on the ball. One clip shows 9 in a row with no break.', 'Her arms reach all the way up on every throw. Still 2 below shows it.', 'Neville stands between her and the camera, so her squat depth cannot be seen.'],
+                fix: 'Elaura: first place needs 1.8 seconds with the swaps included, so you are a little short. Catch the ball while you are already sinking into the squat. Film your next set from the side so the depth can be checked.' },
+         src: '54 second clip from behind, so squat depth and where the ball hits cannot be seen. Elaura\'s notes come from two more clips, 27 and 20 seconds, filmed from the front.' },
     12: { saw: ['There are two run clips, 4 and 9 seconds long. Both are too short and too front-on to judge how you run.', 'Another clip shows you both walking near the farmers carry start. You spent 7:11 between the track and the stations in total.'],
           fix: 'Jog every metre between the track and the stations. For your running form, film 15 seconds from the side on a hard run.',
           src: '9 second clip, running together through the tunnel.' }
@@ -1188,6 +1209,14 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
      ['Train it: as many throws as you can in 90 seconds, rest 25 seconds, 5 rounds.', 'Paul Gillingham']]
   ];
   var MYCLIPS = window.MYCLIPS || {}, MYSTILLS = window.MYSTILLS || {};
+  // Elaura's own notes, from the clips where she can be seen. "none" says plainly that there is no clear view.
+  function elaFor(e) {
+    if (!e) return '';
+    return '<div class="ela-box"><h5>Elaura</h5>' +
+      (e.saw ? '<ul class="plain">' + e.saw.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ul>' : '') +
+      (e.fix ? '<p class="fix"><b>Fix first</b> ' + esc(e.fix) + '</p>' : '') +
+      (e.none ? '<p class="hint">' + esc(e.none) + '</p>' : '') + '</div>';
+  }
   function mineFor(i) {
     var m = MINE[i]; if (!m) return '';
     var src = MYCLIPS[i];
@@ -1196,7 +1225,7 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
       '<div class="mine-row">' +
       (src ? '<video class="minevid" muted playsinline controls preload="none" poster="' + esc(src.replace('.mp4', '.jpg')) + '" src="' + esc(src) + '"></video>' : '') +
       '<div class="mine-notes"><ul class="plain">' + m.saw.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ul>' +
-      '<p class="fix"><b>Fix first</b> ' + esc(m.fix) + '</p></div></div>' +
+      '<p class="fix"><b>Fix first</b> ' + esc(m.fix) + '</p>' + elaFor(m.ela) + '</div></div>' +
       (MYSTILLS[i] ? '<div class="stills">' + MYSTILLS[i].map(function (f, k) { return '<figure><img loading="lazy" width="420" height="420" src="' + esc(f[0]) + '" alt="Still ' + (k + 1) + ' from your race clip"><figcaption><b>' + (k + 1) + '</b> ' + esc(f[1]) + '</figcaption></figure>'; }).join('') + '</div>' : '') +
       '<p class="mine-src">' + esc(m.src) + '</p></div>';
   }
