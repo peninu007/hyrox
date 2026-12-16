@@ -280,6 +280,9 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
   .ledger.shoes td:nth-child(3)::before { content: 'Watch out: '; color: var(--fog); }
 }
 .folds.wide { max-width: none; margin-top: 14px; }
+/* rows inside a row (Running tab groups) */
+.folds.in { max-width: none; width: 100%; }
+.folds.in .fold { background: var(--black); }
 
 </style>
 </head>
@@ -502,18 +505,18 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
   <div class="times only-d"><span class="chip fire">You two 6:21 per km</span><span class="chip">Sub-60 teams 4:06<b class="d">+2:15</b></span><span class="chip cold">First place 4:09<b class="d">+2:12</b></span></div>
   <div class="times only-s"><span class="chip fire">You 6:21 per km</span><span class="chip cold">Solo winner 3:59<b class="d">+2:22</b></span><span class="chip">World record race 3:52<b class="d">+2:29</b></span></div>
   <p class="lead" style="margin-top:16px">Running is the biggest piece of your gap: <span class="only-d">17 of the 34 minutes</span><span class="only-s">18 of the 30 minutes</span>. This tab is everything about closing it.</p>
-  <ul class="plain">
-    <li><b>4:00 per km is the real race target.</b> <span class="only-d">First place in your race ran 4:09.</span><span class="only-s">The solo winner in your race ran 3:59.</span></li>
-    <li><b>Nobody holds 3:30 per km inside a HYROX.</b> Alexander Roncevic averaged 3:52 in his 53:15 record race in Hamburg. <span class="who">BOXROX</span></li>
-    <li><b>Use 3:30 as a fresh-legs target.</b> That is a speed for your all-out 1 km on test day and for the hard parts of Tuesday's run, once you reach step 6 of the ladder below.</li>
-  </ul>
+  <div class="folds">
+    <details class="fold"><summary><span>4:00 per km is the real race target</span></summary><div class="fold-body"><p><span class="only-d">First place in your race ran 4:09.</span><span class="only-s">The solo winner in your race ran 3:59.</span></p></div></details>
+    <details class="fold"><summary><span>Nobody holds 3:30 per km inside a HYROX</span></summary><div class="fold-body"><p>Alexander Roncevic averaged 3:52 in his 53:15 record race in Hamburg. <span class="who">BOXROX</span></p></div></details>
+    <details class="fold"><summary><span>Where 3:30 fits in</span></summary><div class="fold-body"><p>Use it as a fresh-legs target. That is a speed for your all-out 1 km on test day and for the hard parts of Tuesday's run, once you reach step 6 of the ladder below.</p></div></details>
+  </div>
 </section>
 
 <section data-tab="run" class="panel">
   <div class="panel-head"><h2>The pace ladder</h2><span class="chip">One step at a time</span></div>
   <p class="lead" style="margin:0 0 14px">A list of running speeds, from yours today down to first place. You climb one step at a time.</p>
   <div class="folds">
-    <details class="fold" open><summary>What is the hard run? Is it 10 km?</summary><div class="fold-body"><p>No. It is counted in minutes, never in km.</p><ol class="steps"><li>Jog easy for 10 minutes.</li><li>Run hard for 6 minutes. Hard means you can only say three words at a time.</li><li>Jog slowly for 75 seconds.</li><li>Do the hard part and the jog 3 times in total.</li><li>Jog easy for 10 minutes to finish.</li></ol><p>That is about 40 minutes, roughly 6 km at your speed today. Only the hard 6-minute parts are run at the speed on your step.</p><p>When: Tuesday in the 12-week block. The This week tab always shows the exact day and the exact session.</p></div></details>
+    <details class="fold"><summary>What is the hard run? Is it 10 km?</summary><div class="fold-body"><p>No. It is counted in minutes, never in km.</p><ol class="steps"><li>Jog easy for 10 minutes.</li><li>Run hard for 6 minutes. Hard means you can only say three words at a time.</li><li>Jog slowly for 75 seconds.</li><li>Do the hard part and the jog 3 times in total.</li><li>Jog easy for 10 minutes to finish.</li></ol><p>That is about 40 minutes, roughly 6 km at your speed today. Only the hard 6-minute parts are run at the speed on your step.</p><p>When: Tuesday in the 12-week block. The This week tab always shows the exact day and the exact session.</p></div></details>
   </div>
   <p class="hint" style="margin-top:14px">Tap a step to open it.</p>
   <div class="folds">
@@ -525,27 +528,28 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
     <details class="fold"><summary><span class="num">5</span><span>Hard run 3:45 per km</span><span class="chip">Race 4:00 per km</span></summary><div class="fold-body"><dl class="sess"><dt>Hard run</dt><dd>Run the hard parts at 3:45 per km. On a treadmill that is 16.0 km/h.</dd><dt>Race</dt><dd>Then you can expect about 4:00 per km on the 1 km runs in a race. That is 15.0 km/h.</dd><dt>Means</dt><dd><span class="only-d">First place in mixed doubles ran 4:09 per km.</span><span class="only-s">First place solo ran 3:59 per km.</span></dd></dl></div></details>
     <details class="fold"><summary><span class="num">6</span><span>Hard run 3:35 per km</span><span class="chip">Race 3:52 per km</span></summary><div class="fold-body"><dl class="sess"><dt>Hard run</dt><dd>Run the hard parts at 3:35 per km. On a treadmill that is 16.7 km/h.</dd><dt>Race</dt><dd>Then you can expect about 3:52 per km on the 1 km runs in a race. That is 15.5 km/h.</dd><dt>Means</dt><dd>This is what the world record holder averaged in his 53:15 race.</dd></dl></div></details>
   </div>
-  <h3 style="margin:20px 0 10px">Questions</h3>
-  <div class="folds">
+  <div class="folds" style="margin-top:8px">
+    <details class="fold"><summary><span>Questions about the ladder</span><span class="sub">tap for the answers</span></summary><div class="fold-body"><div class="folds in">
     <details class="fold"><summary>What does "per km" mean?</summary><div class="fold-body"><p>How many minutes you need to run one kilometre. It is a speed. It does not say how far you run.</p><p>A smaller number is faster. 5:30 per km is faster than 6:21 per km.</p></div></details>
     <details class="fold"><summary>Why is race speed slower than hard-run speed?</summary><div class="fold-body"><p>In a race your legs are tired from the stations, so you run about 15 seconds per km slower than in the hard run. The 15 seconds is Claude's estimate.</p></div></details>
     <details class="fold"><summary>Which step am I on?</summary><div class="fold-body"><p>After your hard run, look at the speed your watch shows for the hard parts. Find the step with that hard-run speed. That is your step.</p><p>Example: the watch says 5:30 per km. That is step 1, so expect about 5:45 per km in a race.</p></div></details>
     <details class="fold"><summary>How do I move up a step?</summary><div class="fold-body"><p>When you can run every hard part at the next step's speed, and still say three words at a time, you are on that step. Then aim the hard run at the step after it.</p></div></details>
     <details class="fold only-d"><summary>We race doubles. Whose step counts?</summary><div class="fold-body"><p>The step of the slower runner of you two, because you run together.</p></div></details>
+    </div></div></details>
   </div>
 </section>
 
 <section data-tab="run" class="panel fire">
   <div class="panel-head"><h2>What moves your pace the most</h2><span class="chip cold">Biggest first</span></div>
-  <ol class="steps">
-    <li><b>Run four times a week, every week.</b>Going to four is the biggest single change you can make.</li>
-    <li><b>One hard run.</b> Hard means the fastest speed you could keep up for about an hour. Coaches call it threshold. This is the session that makes 6:21 per km feel slow. <span class="who">Rich Ryan, Lauren Weeks</span></li>
-    <li><b>One long easy run, building to 90 minutes.</b> <span class="who">Hunter McIntyre</span></li>
-    <li><b>Strides after one easy run.</b> Six bursts of 20 seconds, fast but relaxed, with a walk back. They teach your legs speed without tiring you. This one is from general run coaching. I did not get it from a HYROX pro.</li>
-    <li><b>One run-plus-stations session.</b> So running fast on tired legs stops being a shock. <span class="who">Jake Dearden, Brakken Kraker</span></li>
-    <li><b>One hard session on the machines.</b> The SkiErg and rower push your heart as hard as a run, with no pounding on your legs. That is how you add a third hard day safely. <span class="who">Tiago Lousa, Meg Jacoby</span></li>
-    <li><b>Easy days stay easy.</b>Easy runs under 145 beats let the hard days be hard.</li>
-  </ol>
+  <div class="folds">
+    <details class="fold"><summary><span class="num">1</span><span>Run four times a week, every week</span></summary><div class="fold-body"><p>Going to four is the biggest single change you can make.</p></div></details>
+    <details class="fold"><summary><span class="num">2</span><span>One hard run</span></summary><div class="fold-body"><p>Hard means the fastest speed you could keep up for about an hour. Coaches call it threshold. This is the session that makes 6:21 per km feel slow. <span class="who">Rich Ryan, Lauren Weeks</span></p></div></details>
+    <details class="fold"><summary><span class="num">3</span><span>One long easy run, building to 90 minutes</span></summary><div class="fold-body"><p><span class="who">Hunter McIntyre</span></p></div></details>
+    <details class="fold"><summary><span class="num">4</span><span>Strides after one easy run</span></summary><div class="fold-body"><p>Six bursts of 20 seconds, fast but relaxed, with a walk back. They teach your legs speed without tiring you. This one is from general run coaching. I did not get it from a HYROX pro.</p></div></details>
+    <details class="fold"><summary><span class="num">5</span><span>One run-plus-stations session</span></summary><div class="fold-body"><p>So running fast on tired legs stops being a shock. <span class="who">Jake Dearden, Brakken Kraker</span></p></div></details>
+    <details class="fold"><summary><span class="num">6</span><span>One hard session on the machines</span></summary><div class="fold-body"><p>The SkiErg and rower push your heart as hard as a run, with no pounding on your legs. That is how you add a third hard day safely. <span class="who">Tiago Lousa, Meg Jacoby</span></p></div></details>
+    <details class="fold"><summary><span class="num">7</span><span>Easy days stay easy</span></summary><div class="fold-body"><p>Easy runs under 145 beats let the hard days be hard.</p></div></details>
+  </div>
   <div class="folds" style="margin-top:16px">
     <details class="fold"><summary>Who are these names?</summary><div class="fold-body"><p>World champions and their coaches. <a href="#pros" data-go="pros">See who they are</a>.</p></div></details>
     <details class="fold"><summary>The plan feels slow. Is that right?</summary><div class="fold-body"><p>Look at the hard days. Tuesday, Thursday and Saturday should leave you empty.</p><p>The easy runs are there so you can hit those three at full power and run four times a week without getting hurt.</p></div></details>
@@ -562,15 +566,18 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
     <details class="fold"><summary><span>Calves</span></summary><div class="fold-body"><p>Your calf and Achilles tendon work like a spring. Land with the ankle relaxed and level and let the heel touch. The spring loads and hands the energy back. Staying up on your toes wastes it, and so does pushing off with your toes on purpose. <span class="who">Steve Magness</span></p></div></details>
     <details class="fold"><summary><span>Arms and body</span></summary><div class="fold-body"><p>Stand tall with a small lean from the ankles, never from the waist. Arms swing front to back with loose hands. <span class="who">Steve Magness</span></p></div></details>
   </div>
-  <p class="note" style="margin-top:16px">In your race clip the body and arms already look right. The stride is short and the knee stays low, which is normal at 6:21 pace. A stronger push and a springier calf change that, and the work below builds both.</p>
-  <h3 class="sub" style="margin-top:20px">Exercises that build it</h3>
-  <div class="folds">
+  <div class="folds" style="margin-top:8px">
+    <details class="fold"><summary><span>What your race clip shows</span></summary><div class="fold-body"><p>In your race clip the body and arms already look right. The stride is short and the knee stays low, which is normal at 6:21 pace. A stronger push and a springier calf change that, and the work below builds both.</p></div></details>
+  </div>
+  <div class="folds" style="margin-top:8px">
+    <details class="fold"><summary><span>Exercises that build it</span><span class="sub">6 exercises</span></summary><div class="fold-body"><div class="folds in">
     <details class="fold"><summary><span>Fast hops</span><span class="sub">Every day, at home</span></summary><div class="fold-body"><p>Hop on two feet for 10 seconds, rest, and repeat for 5 minutes. In a 2023 trial, 34 amateur runners did this daily for 6 weeks. Running cost them less energy at 5:00 and 4:17 per km, and nothing changed at 6:00. <span class="who">Engeroff trial, Scientific Reports. Only the summary was read.</span></p></div></details>
     <details class="fold"><summary><span>Hill sprints</span><span class="sub">Wednesday after the easy run, swapped in for the flat bursts every second week</span></summary><div class="fold-body"><p>Sprint all out for 10 to 12 seconds up a steep hill, walk back down, rest 2 minutes. Start with 2 or 3 and add one a week. <span class="who">Brad Hudson's method, written up by Jeff Gaudette</span></p></div></details>
     <details class="fold"><summary><span>Form drills</span><span class="sub">Tuesday and Saturday, in the warm-up</span></summary><div class="fold-body"><p>Pick 3 or 4: high knees, A-skips, B-skips, butt kicks, straight-leg bounds. 30 to 50 m each, 2 or 3 times through. <span class="who">Jason Fitzgerald. Steve Magness disagrees and prefers one cue during the fast bursts.</span></p></div></details>
     <details class="fold"><summary><span>Calf raises, stage 1</span><span class="sub">Monday and Thursday, the days you do not run</span></summary><div class="fold-body"><p>One leg at a time, knee straight, slow up and slow down. Build until you can do 20 to 30 on each side. <span class="who">Tom Goom, running physio</span></p></div></details>
     <details class="fold"><summary><span>Calf raises, stage 2</span><span class="sub">Monday and Thursday</span></summary><div class="fold-body"><p>On a step, holding a weight you can lift 10 times. 3 sets of 10 with 2 to 3 minutes rest. Then the same with the knee bent about 30 degrees, which works the deeper calf muscle. <span class="who">Tom Goom</span></p></div></details>
     <details class="fold"><summary><span>Calf raises, stage 3</span><span class="sub">Monday and Thursday</span></summary><div class="fold-body"><p>Add 3 sets of 6 fast reps. Over 6 to 8 weeks, build to raises with half your body weight in a backpack. <span class="who">Tom Goom, Dr Seth O'Neill</span></p></div></details>
+    </div></div></details>
   </div>
   <div class="folds" style="margin-top:8px">
     <details class="fold"><summary><span>What are A-skips, B-skips and bounds?</span></summary><div class="fold-body"><p>A-skip: skip forward and lift one knee to hip height on every skip. B-skip: the same, then kick that foot out and sweep it back down under you. Straight-leg bounds: bounce forward with your knees locked, legs working like scissors.</p></div></details>
@@ -581,8 +588,8 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
 <section data-tab="run" class="panel">
   <div class="panel-head"><h2>Leg strength and form, from the reels you sent</h2><span class="chip">9 Instagram posts</span></div>
   <p class="hint">Five posts are gym exercises for runners. Four are about how the legs move. Tap a row.</p>
-  <h3 style="margin:14px 0 10px">Gym exercises the posts agree on</h3>
-  <div class="folds">
+  <div class="folds" style="margin-top:8px">
+    <details class="fold"><summary><span>Gym exercises the posts agree on</span><span class="sub">8 exercises</span></summary><div class="fold-body"><div class="folds in">
     <details class="fold"><summary><span>One-leg calf raises</span><span class="sub">In all 5 posts</span></summary><div class="fold-body"><p>Stand on one foot on a step. Rise onto your toes, then lower slowly.</p><p>Theresa adds a second kind with the knee bent, which works the deeper calf muscle.</p><p>This is already in your plan.</p></div></details>
     <details class="fold"><summary><span>Step-downs</span><span class="sub">In 3 posts</span></summary><div class="fold-body"><p>Stand on a step on one leg. Lower the other heel slowly until it taps the floor, then come back up.</p><p>It trains the muscle that keeps your knee steady every time your foot lands.</p></div></details>
     <details class="fold"><summary><span>Side plank with the top leg on a bench</span><span class="sub">In 3 posts</span></summary><div class="fold-body"><p>Coaches call it a Copenhagen plank. Lie on your side, put your top leg on a bench, and lift your body off the floor.</p><p>It trains the inner thigh, which keeps your hips level when you run.</p></div></details>
@@ -591,40 +598,37 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
     <details class="fold"><summary><span>One-leg hip lift</span><span class="sub">In 2 posts</span></summary><div class="fold-body"><p>Shoulders on a bench, one foot on the floor. Push your hips up to the ceiling and lower them.</p><p>It trains the push that sends your leg back when you run.</p></div></details>
     <details class="fold"><summary><span>Shin raises</span><span class="sub">In 2 posts</span></summary><div class="fold-body"><p>Sit down, loop a band or a light weight over your foot, and pull your toes up towards your shin.</p><p>It trains the front of the shin. Mathew Wright uses it against shin pain.</p></div></details>
     <details class="fold"><summary><span>Quick hops</span><span class="sub">In 2 posts</span></summary><div class="fold-body"><p>Small fast bounces with stiff ankles, on two feet or one.</p><p>You already have these as the daily fast hops above.</p></div></details>
+    </div></div></details>
   </div>
-  <div class="look" style="margin-top:16px"><h4>How to use it</h4><ul class="plain">
+  <div class="folds" style="margin-top:8px">
+    <details class="fold"><summary><span>How to fit them into your week</span></summary><div class="fold-body"><ul class="plain">
     <li>Monday is your strength day. After the squats and deadlifts, pick 3 of these.</li>
     <li>3 rounds of 10 to 12 on each side. That is Theresa's number, and she does it once or twice a week.</li>
     <li>Swap to 3 different ones every 4 weeks.</li>
-  </ul></div>
-  <h3 style="margin:20px 0 10px">How the legs move</h3>
-  <div class="folds">
+  </ul></div></details>
+  </div>
+  <div class="folds" style="margin-top:8px">
+    <details class="fold"><summary><span>How the legs move</span><span class="sub">4 posts</span></summary><div class="fold-body"><div class="folds in">
     <details class="fold"><summary>Tomi: four cues in 20 seconds</summary><div class="fold-body"><ul class="plain"><li>Land on the middle of your foot.</li><li>Push the ground back and away behind you.</li><li>Chest forward, arms driving back.</li><li>Look ahead, never down.</li></ul><p>These agree with the Steve Magness cues above.</p></div></details>
     <details class="fold"><summary>Dex Moore: running on the spot</summary><div class="fold-body"><p>Run on the spot. Each step, pull your foot straight up under your hip and swap feet.</p><p>Lean a little forward and you start to move. Lean back and you move backwards.</p><p>His point is that reaching forward with your foot works like a brake. Use it for 30 seconds in your warm-up.</p></div></details>
     <details class="fold"><summary>Two sprint coaches: how fast the back leg comes through</summary><div class="fold-body"><p>Matthew Gonzales and Parisi Speed School both show the same thing.</p><p>When your front foot hits the ground, look at the knee of the other leg. In slow runners it is still behind. In fast runners it is level, and in the fastest it is already in front.</p><p>This matters most on your fast 20 second bursts. One cue for those: snap the back knee forward the moment your foot leaves the ground.</p><p>The Parisi clip is a coach talking. Claude saw the frames with the sound off and read the caption, and did not hear the talk.</p></div></details>
     <details class="fold"><summary>How much to trust these</summary><div class="fold-body"><p>These are run coaches and fit runners on Instagram. They are not HYROX podium athletes.</p><p>What makes the gym list worth using is that five people picked nearly the same moves on their own.</p><p>One post names its exercises only in pictures, so Claude counted what it could see.</p><p>Add them slowly. The "Go up slowly" rules above still apply.</p></div></details>
+    </div></div></details>
   </div>
 </section>
 
 <section data-tab="run" class="panel hex">
   <div class="panel-head"><h2>How to breathe when you run</h2><span class="chip cold">Counted in steps</span></div>
-  <div class="look" style="margin-bottom:16px">
-    <h4>Nose or mouth? Run with your mouth open</h4>
-    <p>Let air in through both. The pros in London did, and so did 96% of the runners in a filmed 10 km race.</p>
+  <div class="folds">
+    <details class="fold"><summary><span>Nose or mouth? Run with your mouth open</span></summary><div class="fold-body"><p>Let air in through both. The pros in London did, and so did 96% of the runners in a filmed 10 km race.</p></div></details>
+    <details class="fold"><summary><span>Easy runs</span><span class="sub">in for 3 steps, out for 3</span></summary><div class="fold-body"><p>That is about 30 breaths a minute. <span class="who">Jack Daniels</span></p></div></details>
+    <details class="fold"><summary><span>Hard run, and most of a race</span><span class="sub">in for 2 steps, out for 2</span></summary><div class="fold-body"><p>That is about 45 breaths a minute. More than 80% of the elite runners Daniels counted use it for most hard running. <span class="who">Jack Daniels</span></p></div></details>
+    <details class="fold"><summary><span>Last third of a race</span><span class="sub">in for 2 steps, out for 1</span></summary><div class="fold-body"><p>Or the other way round: in for 1, out for 2. That is about 60 breaths a minute. <span class="who">Jack Daniels</span></p></div></details>
+    <details class="fold"><summary><span>Never one in, one out</span></summary><div class="fold-body"><p>The breaths get too shallow to move useful air. If you catch yourself panting like this, slow down. <span class="who">Jack Daniels</span></p></div></details>
   </div>
-  <div class="scroll">
-    <table class="ledger habits">
-      <thead><tr><th>When</th><th>Pattern</th><th>What it means</th></tr></thead>
-      <tbody>
-        <tr><td>Easy runs</td><td>3-3. About 30 breaths a minute. <span class="who">Jack Daniels</span></td><td>Breathe in for 3 steps, out for 3 steps.</td></tr>
-        <tr><td>Hard run, most of a race</td><td>2-2. About 45 breaths a minute. More than 80% of the elite runners Daniels counted use it for most hard running. <span class="who">Jack Daniels</span></td><td>In for 2 steps, out for 2 steps.</td></tr>
-        <tr><td>Last third of a race</td><td>2-1 or 1-2. About 60 breaths a minute. <span class="who">Jack Daniels</span></td><td>In for 2 steps and out for 1, or the other way round.</td></tr>
-        <tr><td>Never</td><td>1-1. The breaths get too shallow to move useful air. <span class="who">Jack Daniels</span></td><td>If you catch yourself panting like this, slow down.</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <div class="folds" style="margin-top:16px">
-    <details class="fold"><summary><span>Your built-in pace check</span></summary><div class="fold-body"><p>If you cannot hold 2-2 during a hard run, you are going too fast. <span class="who">Jack Daniels</span></p></div></details>
+  <div class="folds" style="margin-top:8px">
+    <details class="fold"><summary><span>Breathing tips</span><span class="sub">8 tips</span></summary><div class="fold-body"><div class="folds in">
+    <details class="fold"><summary><span>Your built-in pace check</span></summary><div class="fold-body"><p>If you cannot hold 2 steps in and 2 steps out during a hard run, you are going too fast. <span class="who">Jack Daniels</span></p></div></details>
     <details class="fold"><summary><span>Loose jaw</span></summary><div class="fold-body"><p>Let your mouth hang a little open and your cheeks go soft. Air comes in through mouth and nose at once, so you never have to choose. Keep nose-only for easy runs, if you like it. <span class="who">Jack Daniels</span></p></div></details>
     <details class="fold"><summary><span>Breathe with your belly</span></summary><div class="fold-body"><p>Lie on your back with knees bent and a hand on your belly. Keep chest and shoulders still. The belly rises as you breathe in and falls as you breathe out. Then do it sitting, standing, walking, and last of all running. <span class="who">Budd Coates</span></p></div></details>
     <details class="fold"><summary><span>The talk test</span></summary><div class="fold-body"><p>Easy: you can talk but could not sing. Hard run: two or three words between breaths, the effort a trained runner holds for 30 to 60 minutes. <span class="who">American Council on Exercise</span></p></div></details>
@@ -632,19 +636,22 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
     <details class="fold"><summary><span>On the stations, one breath per rep</span></summary><div class="fold-body"><p>SkiErg: in on the way up, out on the pull. Rower: out on the push. Wall balls: in on the catch, out on the throw. Burpees: out on the jump. Sled: never hold your breath. <span class="who">Jake Dearden, BOXROX</span></p></div></details>
     <details class="fold"><summary><span>Side stitch</span></summary><div class="fold-body"><p>Best guess at the cause is the lining of the belly wall getting irritated. No big meal or drink in the 2 hours before a run, 3 to 4 hours if you get stitches often, and skip sugary drinks before. If one hits, slowing down is what works most reliably. <span class="who">Morton and Callister, Sports Medicine 2015</span></p></div></details>
     <details class="fold"><summary><span>Breathing trainer</span></summary><div class="fold-body"><p>A small device you breathe in through against resistance: 30 hard breaths, twice a day. In one 6-week test, 16 trained cyclists rode time trials 3.8% and 4.6% faster than the group with a fake device. It is a small extra and it ranks far below running more. <span class="who">Romer, McConnell and Jones, 2002</span></p></div></details>
+    </div></div></details>
   </div>
-  <div class="folds" style="margin-top:16px">
+  <div class="folds" style="margin-top:8px">
+    <details class="fold"><summary><span>Blocked nose, race plan and the proof</span><span class="sub">6 answers</span></summary><div class="fold-body"><div class="folds in">
     <details class="fold"><summary><span>Why mouth open? The proof</span></summary><div class="fold-body"><ul class="plain">
       <li>A researcher filmed runners in a 10 km race and could judge 917 of them. 96% breathed through mouth and nose together. Three people kept their mouths shut. <span class="who">Niinimaa, 1983</span></li>
       <li>The HYROX pros do it too. In the close-ups we checked from the London Elite 15 race on 3 December 2026, most had their mouths open while running.</li>
       <li>A nose that does nothing costs little. 12 trained cyclists rode to exhaustion with their noses clipped shut. They used the same oxygen and lasted 2.8% less, a gap too small to be sure of. <span class="who">Gothenburg study, 2025</span></li>
       <li>Forcing nose-only costs a lot. Nine men ran at a hard pace until they had to stop, and nose-only made them stop about 24% sooner. <span class="who">Tong, 2001</span></li>
     </ul></div></details>
-    <details class="fold"><summary>Where the experts disagree</summary><div class="fold-body"><p>Budd Coates teaches odd counts: in for 3 steps and out for 2 when easy, in for 2 and out for 1 when racing. That way the same foot does not land at the start of every breath out.</p><p>A 2022 review calls that untested, and physiologist Jerry Dempsey says natural breathing is best.</p><p>Start with 2-2 on your hard run and see if it settles you.</p></div></details>
+    <details class="fold"><summary>Where the experts disagree</summary><div class="fold-body"><p>Budd Coates teaches odd counts: in for 3 steps and out for 2 when easy, in for 2 and out for 1 when racing. That way the same foot does not land at the start of every breath out.</p><p>A 2022 review calls that untested, and physiologist Jerry Dempsey says natural breathing is best.</p><p>Start with 2 steps in and 2 steps out on your hard run and see if it settles you.</p></div></details>
     <details class="fold"><summary><span>Where to breathe how, through the race</span></summary><div class="fold-body"><dl class="sess"><dt>Each run</dt><dd>Mouth open, jaw loose, in for 2 steps and out for 2.</dd><dt>Leaving a station</dt><dd>Make the breath out long for the first 200 m. The breath in looks after itself.</dd><dt>Sleds</dt><dd>Short breaths out as you push or pull. Do not hold your breath.</dd><dt>Lunges</dt><dd>One breath per step or per two steps, always the same. This is where Wenisch settles himself.</dd><dt>Doubles</dt><dd>When your partner is working, breathe out slowly until it is your turn again.</dd></dl></div></details>
     <details class="fold"><summary><span>If your nose is often blocked</span><span class="sub">what helps, and two race rules</span></summary><div class="fold-body"><dl class="sess"><dt>On race day</dt><dd>Breathe through your mouth and forget the nose. You lose very little.</dd><dt>Blow it before the start</dt><dd>Spitting or clearing your nose onto the floor is a 2-minute penalty each time. Use a wristband to wipe. Wristbands are allowed. <span class="who">HYROX rulebook 2026/27</span></dd><dt>Nose strips</dt><dd>They do open the nose. 65 teenage athletes, 30 of them with nose allergies, did a little better and found it easier with a real strip than with a fake one. A bigger review of 19 studies in healthy people found no gain at all. So they are worth a try with a blocked nose, and a waste with a clear one. <span class="who">Dinardi, 2017 and 2020</span></dd><dt>Ask before you race in one</dt><dd>The rulebook bans any item it does not list, unless the Race Director agrees in writing before the start. Nose strips are not on the list. They are fine in training.</dd><dt>Salt water rinse</dt><dd>A cheap thing to try before a run. Saline is one of the standard treatments for a blocked nose. <span class="who">Patient.info</span></dd><dt>Unblocking sprays</dt><dd>Five days in a row at most. After that they can make the nose more blocked than before. <span class="who">UK medicines regulator, via Patient.info</span></dd><dt>See a doctor</dt><dd>Go if it lasts more than two weeks, if you cannot name a cause, if only one side is blocked, or if there is blood. Allergies, small growths and a bent middle wall are common causes, and they can be treated.</dd></dl></div></details>
     <details class="fold"><summary><span>Dry throat or a cough after hard runs</span></summary><div class="fold-body"><p>Your nose warms and wets the air. Your mouth does much less of that, so a dry throat is normal. Take a sip at the water station. Water is offered at least once on each pass through the Roxzone.</p><p>Wheezing, a tight chest or a cough that comes on after hard runs is different. Tell a doctor, because it can be asthma brought on by exercise. In old tests with asthma patients, breathing through the mouth made it worse and breathing through the nose made it milder. <span class="who">Shturman-Ellstein, 1978</span></p></div></details>
     <details class="fold"><summary>What do the HYROX pros say about breathing?</summary><div class="fold-body"><p>Tim Wenisch, 2025 world champion, uses the sandbag lunges to calm down: find a rhythm, stay calm, and think only about your steps and your breath. He said it in a clip shown during the London 2026 race. The commentators laughed, because nobody else finds lunges restful.</p><p>We found no pro who says nose or mouth. Nearly every page about HYROX and nose breathing belongs to a company that sells nose strips, so read those as adverts.</p></div></details>
+    </div></div></details>
   </div>
 </section>
 
@@ -653,7 +660,7 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
   <div class="folds" style="margin:0 2px 18px">
     <details class="fold"><summary>About the clips and quotes on these cards</summary><div class="fold-body"><p id="run-note"></p></div></details>
   </div>
-  <div id="runcards"></div>
+  <div id="runcards" class="folds wide"></div>
 </section>
 
 <section data-tab="run" class="panel">
@@ -674,54 +681,53 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
     <div><b>Run 1</b>620 m</div><div><b>Run 2</b>after ski</div><div><b>Run 3</b>after push</div><div><b>Run 4</b>after pull</div>
     <div><b>Run 5</b>after burpees</div><div><b>Run 6</b>after row</div><div><b>Run 7</b>after carry</div><div><b>Run 8</b>after lunges</div>
   </div>
-  <div class="two" style="margin-top:22px">
+  <div class="folds" style="margin-top:22px">
     <div>
-      <h3 class="sub">What the chart says</h3>
-      <ul class="plain">
+      <details class="fold"><summary><span>What the chart says</span></summary><div class="fold-body"><ul class="plain">
         <li>Run 1 was 50 seconds per km faster than run 2. Coach Rich Ryan's rule is that run 1 should feel controlled.</li>
         <li>Your first four runs averaged 6:14 per km and your last four 6:29, a 15 second fade. <span class="only-d">The sub-60 teams faded 8 seconds, from 4:02 to 4:10.</span></li>
         <li class="only-d">After run 1, the sub-60 teams ran every lap between 4:03 and 4:15 per km. Their pace barely moved all race.</li>
         <li class="only-s">After run 1, the solo winner ran every lap between about 3:50 and 4:11 per km. His pace barely moved all race.</li>
-      </ul>
+      </ul></div></details>
     </div>
     <div class="only-d">
-      <h3 class="sub">What it means for a pair</h3>
-      <ul class="plain">
+      <details class="fold"><summary><span>What it means for a pair</span></summary><div class="fold-body"><ul class="plain">
         <li>You run every km side by side, so the team pace is the pace of whoever is slower that day. Both of you need to hold about 4:09 per km.</li>
         <li>Better pacing at today's fitness saves maybe 2 to 3 minutes. The other 14 minutes of running come from a bigger engine for both of you: months of easy running plus one hard run a week.</li>
         <li>The KL course measured 7.75 km of running. Runs 1 and 8 were shorter than the rest.</li>
-      </ul>
+      </ul></div></details>
     </div>
     <div class="only-s">
-      <h3 class="sub">What it means solo</h3>
-      <ul class="plain">
+      <details class="fold"><summary><span>What it means solo</span></summary><div class="fold-body"><ul class="plain">
         <li>Solo you do every rep yourself, so each run starts on more tired legs than it did in doubles.</li>
         <li>First place pace was 3:59 per km. That is 2:22 per km faster than you ran on Saturday.</li>
         <li>Better pacing at today's fitness saves maybe 2 to 3 minutes. The other 15 minutes of running come from a bigger engine: months of easy running plus one hard run a week.</li>
-      </ul>
+      </ul></div></details>
     </div>
   </div>
 </section>
 
 <section data-tab="run" class="panel hex">
   <div class="panel-head"><h2>What the pros say about run pace</h2><span class="chip cold">In plain words, links under Info</span></div>
-  <h3 class="sub">How they get faster</h3>
-  <div class="folds">
+  <div class="folds" style="margin-top:8px">
+    <details class="fold"><summary><span>How they get faster</span><span class="sub">6 tips</span></summary><div class="fold-body"><div class="folds in">
     <details class="fold"><summary><span>Most of their running feels easy</span></summary><div class="fold-body"><p>World champion Dylan Scott did 81% of his training at an easy, chatting effort in the 12 weeks before Worlds. Lauren Weeks says only about 5% of her week is all-out. <span class="who">Scott, Weeks</span></p></div></details>
     <details class="fold"><summary><span>Two easy runs for every hard one</span></summary><div class="fold-body"><p>And about half of all training time is running. <span class="who">Matt Fitzgerald</span></p></div></details>
     <details class="fold"><summary><span>One hard run a week</span></summary><div class="fold-body"><p>Hard means the fastest speed you could keep up for about an hour. Coaches call it threshold. Start small: run hard for 6 minutes, jog for 75 seconds, 3 times. Over months, build to 5 minutes hard with a 60 second jog, 7 times. <span class="who">Rich Ryan, Lauren Weeks</span></p></div></details>
     <details class="fold"><summary><span>One long slow run a week</span></summary><div class="fold-body"><p>If you cannot run for an hour without stopping, you are not ready to race hard. <span class="who">Hunter McIntyre</span></p></div></details>
     <details class="fold"><summary><span>Add a little each week</span></summary><div class="fold-body"><p>3 to 8 more minutes per run, never a big jump. "A slow straight line will get you there faster than fast zig zags." <span class="who">Rich Ryan</span></p></div></details>
     <details class="fold"><summary><span>Protect your legs</span></summary><div class="fold-body"><p>Do some of the hard work on the bike, rower or SkiErg, so a sore knee or shin does not stop your training. <span class="who">Tiago Lousa, Meg Jacoby</span></p></div></details>
+    </div></div></details>
   </div>
-  <h3 class="sub" style="margin-top:20px">How they keep the pace when tired</h3>
-  <div class="folds">
+  <div class="folds" style="margin-top:8px">
+    <details class="fold"><summary><span>How they keep the pace when tired</span><span class="sub">6 tips</span></summary><div class="fold-body"><div class="folds in">
     <details class="fold"><summary><span>Once a week, run straight after a station exercise</span></summary><div class="fold-body"><p>Only once. If every run is on tired legs, you never practise running fast. <span class="who">Jake Dearden, Brakken Kraker</span></p></div></details>
     <details class="fold"><summary><span>The simple version</span></summary><div class="fold-body"><p>Do 8 deadlifts, run for 4 minutes, and repeat. Watch how fast you can run at the same heart rate from week to week. <span class="who">Brakken Kraker</span></p></div></details>
     <details class="fold"><summary><span>Run fast first, do stations after</span></summary><div class="fold-body"><p>Do the hard run, then 20 to 40 minutes of station exercises. <span class="who">Rich Ryan</span></p></div></details>
     <details class="fold"><summary><span>No full practice race every week</span></summary><div class="fold-body"><p>Train pieces of the race. Jake Dearden does the whole thing only every two to three weeks. <span class="who">Piers Plowman, Dearden</span></p></div></details>
     <details class="fold"><summary><span>Pace it like a half marathon</span></summary><div class="fold-body"><p>No sprint on run 1 and no all-out SkiErg. <span class="who">Jake Dearden</span></p></div></details>
     <details class="fold"><summary><span>Jog between the track and the stations</span></summary><div class="fold-body"><p>If a station leaves you walking to the next run, you went too hard on it. You spent 7:11 in those walk zones. First place spent about 4. <span class="who">Meg Jacoby, Rox Lyfe</span></p></div></details>
+    </div></div></details>
   </div>
   <div class="folds" style="margin-top:18px">
     <details class="fold"><summary>Do the pros agree on how much to run?</summary><div class="fold-body"><p>No. Joanna Wietrzyk and Hidde Weersma run 70 to 120 km a week. Pelayo Menendez says many athletes should run less and make the hard sessions better.</p><p>For where you two are now, more running is the safe bet, and every coach above says to build it slowly.</p></div></details>
@@ -1445,8 +1451,8 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
   var ALL = S.concat(R);
   document.getElementById('runcards').innerHTML = R.map(function (r, j) {
     var i = S.length + j;
-    return '<article class="panel station" id="run-' + (j + 1) + '">' +
-      '<div class="panel-head"><h3>' + (j + 1) + '. ' + esc(r.name) + '</h3><span class="chip">' + esc(r.when) + '</span></div>' +
+    return '<details class="fold runrow" id="run-' + (j + 1) + '"><summary><span class="num">' + (j + 1) + '</span><span>' + esc(r.name) + '</span><span class="sub">' + esc(r.when) + '</span></summary>' +
+      '<div class="fold-body station">' +
       '<div class="times"><span class="chip fire">' + esc(r.now) + '</span><span class="chip cold">' + esc(r.goal) + '</span></div>' +
       mediaFor(r, i) +
       '<div class="look"><h4>How to do it</h4><ul class="plain">' + r.how.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ul></div>' +
@@ -1454,7 +1460,7 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
       foldRow('Your race clip', 'Kuala Lumpur', mineFor(i)) +
       foldRow('What the pros say', '', r.cues.length ? '<ul class="plain">' + r.cues.map(function (c) { return '<li>' + esc(c[0]) + ' <span class="who">' + esc(c[1]) + '</span></li>'; }).join('') + '</ul>' : '') +
       '</div>' +
-      '</article>';
+      '</div></details>';
   }).join('');
   document.getElementById('run-note').textContent = 'The race clips show the London Elite 15 field on 3 December 2026 at race speed, on the run named on each button. Lines with a name come from that person. Lines without a name are standard run coaching. The two full coaching videos were picked for who made them, and Claude has not watched them to the end.';
 
