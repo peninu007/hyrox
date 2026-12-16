@@ -270,6 +270,16 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
 @media (max-width: 480px) { .sess { grid-template-columns: 1fr; gap: 2px; } .sess dd { margin-bottom: 8px; } }
 @media (prefers-reduced-motion: reduce) { .fold > summary::after { transition: none; } }
 
+/* shoe and food tables: one card per row on a phone, so nothing is cut off */
+@media (max-width: 640px) {
+  .ledger.shoes, .ledger.meals { min-width: 0; display: block; }
+  .ledger.shoes thead, .ledger.meals thead { display: none; }
+  .ledger.shoes tbody, .ledger.meals tbody { display: block; }
+  .ledger.shoes tr, .ledger.meals tr { display: block; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .ledger.shoes tr td, .ledger.meals tr td { display: block; min-width: 0; padding: 2px 0; border: 0; white-space: normal; text-align: left; }
+  .ledger.shoes td:nth-child(3)::before { content: 'Watch out: '; color: var(--fog); }
+}
+
 </style>
 </head>
 <body data-mode="doubles">
@@ -283,6 +293,7 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
       <button type="button" role="tab" data-go="stations" aria-selected="false">Stations</button>
       <button type="button" role="tab" data-go="training" aria-selected="false">Training</button>
       <button type="button" role="tab" data-go="tests" aria-selected="false">Tests</button>
+      <button type="button" role="tab" data-go="kit" aria-selected="false">Kit + food</button>
       <button type="button" role="tab" data-go="pros" aria-selected="false">Pro tips</button>
       <button type="button" role="tab" data-go="mindset" aria-selected="false">Mindset</button>
       <button type="button" role="tab" data-go="info" aria-selected="false">Info</button>
@@ -590,6 +601,15 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
 
 <section data-tab="run" class="panel hex">
   <div class="panel-head"><h2>How to breathe when you run</h2><span class="chip cold">Counted in steps</span></div>
+  <div class="look" style="margin-bottom:16px">
+    <h4>Nose or mouth? Run with your mouth open</h4>
+    <ul class="plain">
+      <li>A researcher filmed runners in a 10 km race and could judge 917 of them. 96% breathed through mouth and nose together. Three people kept their mouths shut. <span class="who">Niinimaa, 1983</span></li>
+      <li>The HYROX pros do it too. In the close-ups we checked from the London Elite 15 race on 3 December 2026, most had their mouths open while running.</li>
+      <li>A nose that does nothing costs little. 12 trained cyclists rode to exhaustion with their noses clipped shut. They used the same oxygen and lasted 2.8% less, a gap too small to be sure of. <span class="who">Gothenburg study, 2025</span></li>
+      <li>Forcing nose-only costs a lot. Nine men ran at a hard pace until they had to stop, and nose-only made them stop about 24% sooner. <span class="who">Tong, 2001</span></li>
+    </ul>
+  </div>
   <div class="scroll">
     <table class="ledger habits">
       <thead><tr><th>When</th><th>Pattern</th><th>What it means</th></tr></thead>
@@ -603,7 +623,7 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
   </div>
   <ol class="steps" style="margin-top:16px">
     <li><b>Your built-in pace check.</b> If you cannot hold 2-2 during a hard run, you are going too fast. <span class="who">Jack Daniels</span></li>
-    <li><b>Nose or mouth.</b> When you run hard, breathe through nose and mouth together and keep your face relaxed. Nose-only is an option for easy runs. The proof that it helps is thin: the best known test had 10 runners who were already used to it. <span class="who">Jack Daniels, George Dallam, 2022 review by Harbour</span></li>
+    <li><b>Loose jaw.</b> Let your mouth hang a little open and your cheeks go soft. Air comes in through mouth and nose at once, so you never have to choose. Keep nose-only for easy runs, if you like it. <span class="who">Jack Daniels</span></li>
     <li><b>Breathe with your belly.</b> Lie on your back with knees bent and a hand on your belly. Keep chest and shoulders still. The belly rises as you breathe in and falls as you breathe out. Then do it sitting, standing, walking, and last of all running. <span class="who">Budd Coates</span></li>
     <li><b>The talk test.</b> Easy: you can talk but could not sing. Hard run: two or three words between breaths, the effort a trained runner holds for 30 to 60 minutes. <span class="who">American Council on Exercise</span></li>
     <li><b>The first 200 m after a station.</b> Shuffle with short strides, take slow deep breaths, and build back to your pace over 30 to 60 seconds. This gets better with practice, which is what Saturdays are for. <span class="who">Piers Plowman of HYROX Academy, BOXROX</span></li>
@@ -613,7 +633,10 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
   </ol>
   <div class="folds" style="margin-top:16px">
     <details class="fold"><summary>Where the experts disagree</summary><div class="fold-body"><p>Budd Coates teaches odd counts: in for 3 steps and out for 2 when easy, in for 2 and out for 1 when racing. That way the same foot does not land at the start of every breath out.</p><p>A 2022 review calls that untested, and physiologist Jerry Dempsey says natural breathing is best.</p><p>Start with 2-2 on your hard run and see if it settles you.</p></div></details>
-    <details class="fold"><summary>What do the HYROX pros say about breathing?</summary><div class="fold-body"><p>No written breathing advice turned up from Hunter McIntyre, Lauren Weeks or Meg Jacoby.</p></div></details>
+    <details class="fold"><summary><span>Where to breathe how, through the race</span></summary><div class="fold-body"><dl class="sess"><dt>Each run</dt><dd>Mouth open, jaw loose, in for 2 steps and out for 2.</dd><dt>Leaving a station</dt><dd>Make the breath out long for the first 200 m. The breath in looks after itself.</dd><dt>Sleds</dt><dd>Short breaths out as you push or pull. Do not hold your breath.</dd><dt>Lunges</dt><dd>One breath per step or per two steps, always the same. This is where Wenisch settles himself.</dd><dt>Doubles</dt><dd>When your partner is working, breathe out slowly until it is your turn again.</dd></dl></div></details>
+    <details class="fold"><summary><span>If your nose is often blocked</span><span class="sub">what helps, and two race rules</span></summary><div class="fold-body"><dl class="sess"><dt>On race day</dt><dd>Breathe through your mouth and forget the nose. You lose very little.</dd><dt>Blow it before the start</dt><dd>Spitting or clearing your nose onto the floor is a 2-minute penalty each time. Use a wristband to wipe. Wristbands are allowed. <span class="who">HYROX rulebook 2026/27</span></dd><dt>Nose strips</dt><dd>They do open the nose. 65 teenage athletes, 30 of them with nose allergies, did a little better and found it easier with a real strip than with a fake one. A bigger review of 19 studies in healthy people found no gain at all. So they are worth a try with a blocked nose, and a waste with a clear one. <span class="who">Dinardi, 2017 and 2020</span></dd><dt>Ask before you race in one</dt><dd>The rulebook bans any item it does not list, unless the Race Director agrees in writing before the start. Nose strips are not on the list. They are fine in training.</dd><dt>Salt water rinse</dt><dd>A cheap thing to try before a run. Saline is one of the standard treatments for a blocked nose. <span class="who">Patient.info</span></dd><dt>Unblocking sprays</dt><dd>Five days in a row at most. After that they can make the nose more blocked than before. <span class="who">UK medicines regulator, via Patient.info</span></dd><dt>See a doctor</dt><dd>Go if it lasts more than two weeks, if you cannot name a cause, if only one side is blocked, or if there is blood. Allergies, small growths and a bent middle wall are common causes, and they can be treated.</dd></dl></div></details>
+    <details class="fold"><summary><span>Dry throat or a cough after hard runs</span></summary><div class="fold-body"><p>Your nose warms and wets the air. Your mouth does much less of that, so a dry throat is normal. Take a sip at the water station. Water is offered at least once on each pass through the Roxzone.</p><p>Wheezing, a tight chest or a cough that comes on after hard runs is different. Tell a doctor, because it can be asthma brought on by exercise. In old tests with asthma patients, breathing through the mouth made it worse and breathing through the nose made it milder. <span class="who">Shturman-Ellstein, 1978</span></p></div></details>
+    <details class="fold"><summary>What do the HYROX pros say about breathing?</summary><div class="fold-body"><p>Tim Wenisch, 2025 world champion, uses the sandbag lunges to calm down: find a rhythm, stay calm, and think only about your steps and your breath. He said it in a clip shown during the London 2026 race. The commentators laughed, because nobody else finds lunges restful.</p><p>We found no pro who says nose or mouth. Nearly every page about HYROX and nose breathing belongs to a company that sells nose strips, so read those as adverts.</p></div></details>
   </div>
 </section>
 
@@ -926,6 +949,70 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
   <p class="note" style="margin-top:16px">I could not find an interview with a Pro mixed doubles world champion pair about how they split the work, so these come from other doubles winners and record holders.</p>
 </section>
 
+<section data-tab="kit" class="panel hex">
+  <div class="panel-head"><h2>What to wear</h2><span class="chip cold">Nobody paid for this list</span></div>
+  <div class="look" style="margin-bottom:16px">
+    <h4>The short version</h4>
+    <ul class="plain">
+      <li><b>Shoes:</b> a running shoe with rubber under the front of the foot. If yours do not slip on the sled, keep them.</li>
+      <li><b>Socks:</b> no cotton, snug, high enough to sit under the timing chip strap on your ankle.</li>
+      <li><b>Shorts:</b> fitted, ending mid-thigh, with a liner that stops your thighs rubbing.</li>
+      <li><b>Top:</b> light and fitted. The hall gets hot.</li>
+      <li><b>Nothing new on race day.</b> Alex Roncevic once wore new shoes to a big-money race. The sled push took him 6 minutes and a shoe came off. He finished fourth.</li>
+    </ul>
+  </div>
+  <h3 class="sub">Shoes worth trying on</h3>
+  <div class="scroll">
+    <table class="ledger habits shoes">
+      <thead><tr><th>Shoe</th><th>Why</th><th>Watch out</th><th>Price in Malaysia</th></tr></thead>
+      <tbody>
+        <tr><td>Saucony Endorphin Pro 5</td><td>RunRepeat's best overall. Meg Jacoby tested 7 race shoes in November 2026 and gave it 9 out of 10 on the sled push, burpees and lunges. <span class="who">Two testers agree</span></td><td>Stiff carbon plate. Alastair Running could not get on with the heel.</td><td class="num">RM 1,049, men's</td></tr>
+        <tr><td>Puma Velocity Nitro 4</td><td>Bends easily for lunges and burpees, grips well, low to the ground. Best value here. <span class="who">RunRepeat</span></td><td>Narrow at the toes. Puma sponsors HYROX, but RunRepeat bought its own pair.</td><td class="num">RM 300 to 317, down from RM 599</td></tr>
+        <tr><td>Hoka Mach 7</td><td>RunRepeat's grip pick for HYROX. Alastair Running's best shoe without a stiff plate. <span class="who">Two testers agree</span></td><td>Snug, so try the wide one. The heel can rub the Achilles tendon.</td><td class="num">RM 599 to 749, men's wide</td></tr>
+        <tr><td>Saucony Endorphin Speed 5</td><td>Springy for the runs. Its nylon plate still bends. <span class="who">RunRepeat</span></td><td>The front of the upper wears through fast.</td><td class="num">RM 399, women's</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="hint">Prices seen on 16 December 2026 at Puma Malaysia, Sports Direct Malaysia and Running Lab. Sizes and prices change. RunRepeat and Alastair Running earn money if you buy through their links. RunRepeat says it buys every shoe it tests.</p>
+  <div class="folds" style="margin-top:16px">
+    <details class="fold"><summary><span>Test your own shoes first</span><span class="sub">free, 5 minutes</span></summary><div class="fold-body"><p>Load a sled heavier than race weight and push it on turf. If your feet slide back, you need more rubber under the toes. If they hold, spend nothing.</p><p>If only your heel slips, lace through the top holes to lock it. <span class="who">Greg Williams, Rox Lyfe</span></p></div></details>
+    <details class="fold"><summary><span>Do you need a carbon plate?</span><span class="sub">no</span></summary><div class="fold-body"><p>A carbon plate is a stiff sheet inside the sole that makes the shoe springy. RunRepeat says you do not need one for HYROX, and very stiff ones get in the way when the foot has to bend in lunges and burpees.</p><p>Very tall soles can wobble on lunges and wall balls. Many pros still race in plated shoes, because they run much faster than most of us.</p></div></details>
+    <details class="fold"><summary><span>Socks</span><span class="sub">cotton is the one to avoid</span></summary><div class="fold-body"><p>In a trial with 35 distance runners, cotton socks gave twice as many blisters as the same sock in acrylic, and the blisters were three times bigger. <span class="who">Herring and Richie</span></p><p>Thick and padded beat thin. No sock brand has proof that it beats the others, so buy the one that fits without wrinkles. The London pros wear theirs above the ankle.</p></div></details>
+    <details class="fold"><summary><span>Shorts</span><span class="sub">fitted, with a liner</span></summary><div class="fold-body"><p>The London men raced in fitted shorts that end mid-thigh. The women raced in short, tight shorts. Nothing flaps or catches on the sled.</p><p>For men, the Patagonia Strider Pro 5 inch came top with two separate testers, Outdoor Gear Lab and iRunFar. Outdoor Gear Lab takes no free kit. It warns that the brief liner leaves the inner thigh bare, so if your thighs rub, pick a longer boxer-style liner.</p><p>Both tested for running, not for HYROX. Do ten lunges and ten burpees in the changing room.</p></div></details>
+    <details class="fold"><summary><span>Top</span><span class="sub">light and fitted</span></summary><div class="fold-body"><p>Most London men raced bare-chested and the women in crop tops. The rulebook does not name a top. It asks you to dress for the heat and for local customs, so a light fitted vest or T-shirt is the safe pick in Malaysia.</p><p>A T-shirt also keeps the sandbag off your skin. We found no test of vest against T-shirt.</p></div></details>
+    <details class="fold"><summary><span>What the rulebook allows</span><span class="sub">straight from the 2026/27 rules</span></summary><div class="fold-body"><dl class="sess"><dt>Allowed</dt><dd>Knee sleeves, gloves, a lifting belt, wristbands, a hydration pack, prescribed inhalers. Wear or carry them from start to finish.</dd><dt>Not allowed</dt><dd>Hand grips, headphones, ear plugs, phones, body cameras, smart glasses.</dd><dt>Everything else</dt><dd>If it is not on the list, it counts as banned unless the Race Director agrees in writing first. Knee pads and nose strips are not on the list.</dd><dt>Chalk</dt><dd>Only theirs, only at the sled pull and the farmers carry. Breaking this is a 2-minute penalty.</dd><dt>Gels</dt><dd>Carry your own from the start. Put the wrapper in a bin, or it is 2 minutes.</dd><dt>Shoes</dt><dd>Closed toes. You may take them off for the wall balls.</dd></dl></div></details>
+    <details class="fold"><summary><span>Who gets paid to wear what</span><span class="sub">most of the pros</span></summary><div class="fold-body"><p>Most pro shoe choices are paid for. Meg Jacoby is the closest we found to a free voice. Puma named her as its athlete in October 2025, but this year she raced in the Adidas Boston, and the partners she lists now include no shoe brand.</p><dl class="sess"><dt>Paid by Nike</dt><dd>Dylan Scott, Lauren Weeks, Calypso Sheridan, Tim Wenisch</dd><dt>Paid by Puma</dt><dd>Joanna Wietrzyk and Linda Meier. Puma also named Hunter McIntyre as its athlete in October 2025.</dd><dt>Paid by Adidas</dt><dd>Alyssa McElheny</dd><dt>Reported signed by On</dt><dd>Alexander Roncevic. He won in On shoes before the deal was announced.</dd><dt>No shoe deal found</dt><dd>James Kelly, who races in the Puma Deviate Elite 4. Rich Ryan praises the Mizuno Wave Rebellion Pro, but he has since helped start his own shoe brand.</dd><dt>Regular racer, no deal found</dt><dd>Carina Lee, 11 HYROX races, picked the Saucony Endorphin Pro 4 and says to practise the stations in your race shoes.</dd></dl><p class="hint">"No deal found" means we searched and saw nothing. A private deal could still exist.</p></div></details>
+  </div>
+</section>
+
+<section data-tab="kit" class="panel fire">
+  <div class="panel-head"><h2>What to eat, and when</h2><span class="chip">For a race of about 90 minutes</span></div>
+  <p class="hint">A gel is a small sachet of sugar syrup. Carbs are sugar and starch, the fuel your body burns when you go hard.</p>
+  <div class="scroll">
+    <table class="ledger habits meals">
+      <thead><tr><th>When</th><th>What</th><th>How much</th></tr></thead>
+      <tbody>
+        <tr><td>The day before</td><td>White rice, pasta, bread, juice at every meal. Less fat, less fibre. No giant pasta dinner.</td><td class="num">5 to 8 g of carbs per kg. At 70 kg: 350 to 560 g</td></tr>
+        <tr><td>3 to 4 hours before</td><td>Main meal you know well: white toast with honey and banana, or plain pasta.</td><td class="num">1 to 2 g per kg. At 70 kg: 70 to 140 g</td></tr>
+        <tr><td>60 minutes before</td><td>Coffee, if you drink it already.</td><td class="num">Up to 3 mg of caffeine per kg. At 70 kg: 210 mg, about 2 strong coffees</td></tr>
+        <tr><td>10 minutes before</td><td>Gel 1, with a sip of water.</td><td class="num">20 to 30 g of carbs</td></tr>
+        <tr><td>Run 4, after the sled pull</td><td>Gel 2. Eat it before you feel empty.</td><td class="num">20 to 30 g</td></tr>
+        <tr><td>Run 6 or 7, after the row or the carry</td><td>Gel 3, if your stomach is happy.</td><td class="num">20 to 30 g</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="hint">The amounts come from Strive, a dietitian practice in Australia, and from the sports nutrition society's caffeine paper. The gel times follow Meg Jacoby and Rich Ryan. Under 75 minutes you can drop gel 3.</p>
+  <div class="folds" style="margin-top:16px">
+    <details class="fold"><summary><span>What the men eat on race day</span><span class="sub">Wenisch, Dearden, McIntyre, Ryan</span></summary><div class="fold-body"><dl class="sess"><dt>Tim Wenisch, 2025 world champion</dt><dd>Breakfast: scrambled eggs, muesli and a honey roll. About 3 and a half hours before: a good plate of pasta. Right before the race: another honey roll and a gel. Then one more gel during the race, and lots of water with salts beforehand. This was a doubles race in Karlsruhe in autumn 2026, which he won.</dd><dt>Jake Dearden, 2024 Pro doubles world champion</dt><dd>No solid food in the last 2 hours. Maybe a carb drink 60 minutes out. The day before, white carbs little and often, with less fat and fibre.</dd><dt>Hunter McIntyre, three-time world champion</dt><dd>On a hard training day: a small coffee with honey, then carb drinks and gels, about 250 g of carbs in the first 3 hours. He trains twice that day, so do not copy the amount.</dd><dt>Rich Ryan, Elite 15</dt><dd>One gel after the sled pull and one after the farmers carry.</dd></dl></div></details>
+    <details class="fold"><summary><span>When the pros took gels in London</span><span class="sub">3 December 2026</span></summary><div class="fold-body"><p>Joanna Wietrzyk and Rachel Wade took theirs on run 4, right after the sled pull, about 22 minutes in. Wade is a dietitian. The men's leader, Hidde Weersma, took his on run 5, after the burpees, about 28 minutes in.</p><p>They finish in under an hour and still take one. You are out there longer, so you need it more.</p><p><a href="https://www.youtube.com/watch?v=PvuMZLdZxYc&amp;t=3222s">Watch the women at 53:42</a> or <a href="https://www.youtube.com/watch?v=PvuMZLdZxYc&amp;t=8960s">the men at 2:29:20</a>.</p></div></details>
+    <details class="fold"><summary><span>Meg Jacoby, the clearest plan of all</span><span class="sub">three gels</span></summary><div class="fold-body"><p>White toast, peanut butter, honey and banana for breakfast. About 2 hours before, a bag of gummy bears, roughly 100 g. Then three gels of 24 g: one 10 minutes before the start, and one every 20 minutes after that.</p><p>Her dietitian, Elle Kelly, says waiting for the rower is too late, because a gel needs 10 to 15 minutes to work.</p></div></details>
+    <details class="fold"><summary><span>Which gel to buy</span><span class="sub">any thin one your stomach likes</span></summary><div class="fold-body"><p>Pros mostly name the brand that pays them, so the name tells you little.</p><dl class="sess"><dt>Tim Wenisch</dt><dd>Myprotein gel. Myprotein is listed as his sponsor.</dd><dt>Rich Ryan</dt><dd>Enervit Liquid Gel when breathing is wild, because thick gels are hard to swallow. BPN gels in training. BPN is a brand partner of his.</dd><dt>Hunter McIntyre</dt><dd>Maurten Bicarb before hard training, in a video made by a shop that sells it. It is baking soda in a gel and it can upset your stomach. Leave it for now.</dd><dt>What to look for</dt><dd>20 to 30 g of carbs on the label, and a thin texture. If you breathe through your mouth, a thin gel goes down faster. Thick ones need water.</dd><dt>In Malaysia</dt><dd>Running Lab sells GU gels at RM 61.80 for six (16 December 2026). GU is a thick one, so take it with water.</dd></dl></div></details>
+    <details class="fold"><summary><span>Early start or evening start</span></summary><div class="fold-body"><dl class="sess"><dt>8 am</dt><dd>Eat at 4:30 to 5, or a lighter breakfast 2 hours before. The day before matters more.</dd><dt>Midday</dt><dd>One proper breakfast, then a small sweet snack.</dd><dt>Afternoon or evening</dt><dd>Normal breakfast, light lunch 3 hours before, then the snack. Go easy on caffeine late in the day, or you will not sleep.</dd></dl></div></details>
+    <details class="fold"><summary><span>Doubles trick: eat while your partner works</span></summary><div class="fold-body"><p>Open your gel while your partner is on the machine, when you can stand still and breathe. Finish it before you swap. This is our own suggestion, so try it in training.</p><p>Carry your own gels from the start. Taking food from anyone outside the race counts as help and can cost you time. Wrappers go in the bin, or it is a 2-minute penalty.</p></div></details>
+    <details class="fold"><summary><span>Practise it on Saturdays</span><span class="sub">your stomach needs training too</span></summary><div class="fold-body"><p>Take one gel 10 minutes before your hard session and one about 25 minutes in. Same brand, same breakfast as race day. Do it at least four times before a race.</p><p>Skip caffeine if it makes your heart race or if a doctor has told you to avoid it. Count all of it together: coffee, pre-workout and caffeine gels.</p></div></details>
+  </div>
+</section>
+
 <section data-tab="info" class="panel">
   <div class="panel-head"><h2>Where the numbers come from</h2></div>
   <div class="sources">
@@ -940,6 +1027,35 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
     <a href="https://www.myprotein.com/thezone/training/jake-dearden-hyrox-tips-from-a-master-trainer/">Jake Dearden's station tips (Myprotein)</a>
     <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4281377">Side stitch review (Morton and Callister)</a>
     <a href="https://pubmed.ncbi.nlm.nih.gov/12166881/">Breathing-muscle training in cyclists (Romer, McConnell, Jones)</a>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/6622862/">917 runners filmed: mouth or nose (Niinimaa)</a>
+    <a href="https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2025.1654725/full">Mouth only against mouth and nose, 12 cyclists (2025)</a>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/11687766/">Nose-only running at a hard pace (Tong)</a>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/28483221/">Nose strips with and without allergies (Dinardi 2017)</a>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/32683573/">Nose strips, 19 studies (Dinardi 2020)</a>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/677559/">Mouth breathing and exercise asthma (1978)</a>
+    <a href="https://patient.info/ears-nose-throat-mouth/nasal-congestion">Blocked nose: causes and when to see a doctor</a>
+    <a href="https://patient.info/features/ear-nose-throat/how-long-should-you-use-a-decongestant-nasal-spray-the-new-five-day-warning-explained">Unblocking sprays: the five-day limit</a>
+    <a href="https://www.youtube.com/watch?v=PvuMZLdZxYc">London 2026 Elite 15, the full race</a>
+    <a href="https://hyrox.com/rulebook/">HYROX rulebooks 2026/27</a>
+    <a href="https://runrepeat.com/guides/best-hyrox-running-shoes">HYROX shoes in the lab (RunRepeat)</a>
+    <a href="https://www.alastairrunning.com/best-shoes-for-hyrox/">HYROX shoes (Alastair Running)</a>
+    <a href="https://roxlyfe.com/what-is-the-best-footwear-for-hyrox/">What the pros race in (Rox Lyfe)</a>
+    <a href="https://operatingatlevel12.substack.com/p/11-actually-practical-not-so-obvious">Tips after 11 races (Carina Lee)</a>
+    <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10783476/">Socks and blisters, a review</a>
+    <a href="https://www.outdoorgearlab.com/topics/clothing-mens/best-running-shorts-men">Running shorts (Outdoor Gear Lab)</a>
+    <a href="https://www.irunfar.com/best-running-shorts-for-men">Running shorts (iRunFar)</a>
+    <a href="https://about.nike.com/en-GB/newsroom/releases/nike-signs-three-time-hyrox-world-champion-tim-wenisch-to-the-nike-elite-training-division">Nike signs Tim Wenisch</a>
+    <a href="https://morningchalkup.com/2026/07/08/calm-collected-champion-dylan-scotts-first-hyrox-world-title/">Dylan Scott and Nike</a>
+    <a href="https://eu.puma.com/de/en/articles/hyrox-athletes-elite-15-series">Puma athletes</a>
+    <a href="https://www.youtube.com/watch?v=lG-qvFKh8P0">Seven HYROX shoes tested (Meg Jacoby)</a>
+    <a href="https://www.youtube.com/watch?v=HCKD4YOrGRQ">Race-day eating (Meg Jacoby and dietitian Elle Kelly)</a>
+    <a href="https://www.youtube.com/watch?v=_3ZjovpcsYY">Race day with Tim Wenisch</a>
+    <a href="https://www.youtube.com/watch?v=N0YfQOwWHd4">HYROX race prep (Jake Dearden)</a>
+    <a href="https://www.youtube.com/watch?v=SVaMLMYdp8w">A training day of eating (Hunter McIntyre)</a>
+    <a href="https://www.youtube.com/watch?v=KM6OGHgoDTg">Alex Roncevic on the Jake Dearden podcast</a>
+    <a href="https://www.rmr.training/blog/rmr-gift-amp-buyers-guide">Gels Rich Ryan uses</a>
+    <a href="https://strivedietetics.com.au/blogs/news/hyrox-nutrition">HYROX eating guide (Strive dietitians)</a>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/33388079/">Caffeine and exercise, position paper</a>
     <a href="https://pubmed.ncbi.nlm.nih.gov/20221773/">Why you stop: 242 watts, then 731 (Marcora and Staiano)</a>
     <a href="https://pubmed.ncbi.nlm.nih.gov/24121242/">Self-talk and time to exhaustion (Blanchfield and Marcora)</a>
     <a href="https://runnersworldonline.com.au/6-keys-to-sticking-with-difficult-runs/">Sticking with hard runs (Steve Magness)</a>
@@ -1110,7 +1226,7 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
   // tabs: one group of sections on screen at a time
   var stopVideos = function () {};
   var pauseYT = function () {};
-  var TABS = ['week', 'gaps', 'run', 'stations', 'training', 'tests', 'pros', 'mindset', 'info'];
+  var TABS = ['week', 'gaps', 'run', 'stations', 'training', 'tests', 'kit', 'pros', 'mindset', 'info'];
   function showTab(t, keepScroll) {
     if (TABS.indexOf(t) < 0) t = 'week';
     document.querySelectorAll('[data-tab]').forEach(function (el) { el.hidden = el.dataset.tab !== t; });
