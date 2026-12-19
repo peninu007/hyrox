@@ -283,6 +283,11 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
 /* rows inside a row (Running tab groups) */
 .folds.in { max-width: none; width: 100%; }
 .folds.in .fold { background: var(--black); }
+/* Instagram reels inside a row: Instagram's own player, made only when the row opens */
+.ig { width: 100%; max-width: 340px; }
+.ig iframe { display: block; width: 100%; height: 620px; border: 1px solid var(--line); background: var(--black); }
+.ig-cap { margin: 6px 0 0; font-size: 14px; color: var(--fog); }
+
 
 </style>
 </head>
@@ -622,33 +627,50 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
 </section>
 
 <section data-tab="run" class="panel">
-  <div class="panel-head"><h2>Leg strength and form, from the reels you sent</h2><span class="chip">9 Instagram posts</span></div>
-  <p class="hint">Five posts are gym exercises for runners. Four are about how the legs move. Tap a row.</p>
+  <div class="panel-head"><h2>Leg strength and form, from the reels you sent</h2><span class="chip">12 Instagram posts</span></div>
+  <p class="hint">Six posts are gym exercises for runners. Four are about how the legs move. One is a jump workout. The last one is run sessions, and it sits on the Training tab. Tap a row to see the reel it came from. Nothing plays until you press play.</p>
   <div class="folds" style="margin-top:8px">
     <details class="fold"><summary><span>Gym exercises the posts agree on</span><span class="sub">8 exercises</span></summary><div class="fold-body"><div class="folds in">
-    <details class="fold"><summary><span>One-leg calf raises</span><span class="sub">In all 5 posts</span></summary><div class="fold-body"><p>Stand on one foot on a step. Rise onto your toes, then lower slowly.</p><p>Theresa adds a second kind with the knee bent, which works the deeper calf muscle.</p><p>This is already in your plan.</p></div></details>
-    <details class="fold"><summary><span>Step-downs</span><span class="sub">In 3 posts</span></summary><div class="fold-body"><p>Stand on a step on one leg. Lower the other heel slowly until it taps the floor, then come back up.</p><p>It trains the muscle that keeps your knee steady every time your foot lands.</p></div></details>
-    <details class="fold"><summary><span>Side plank with the top leg on a bench</span><span class="sub">In 3 posts</span></summary><div class="fold-body"><p>Coaches call it a Copenhagen plank. Lie on your side, put your top leg on a bench, and lift your body off the floor.</p><p>It trains the inner thigh, which keeps your hips level when you run.</p></div></details>
-    <details class="fold"><summary><span>Split squats with the back foot on a bench</span><span class="sub">In 2 posts</span></summary><div class="fold-body"><p>Coaches call it a Bulgarian split squat. Back foot up on a bench behind you, then squat on the front leg.</p><p>It is close to John Singleton's lunge fix on your lunge card, so it helps two things at once.</p></div></details>
-    <details class="fold"><summary><span>One-leg deadlift</span><span class="sub">In 2 posts</span></summary><div class="fold-body"><p>Stand on one leg with a weight in your hand. Tip forward with a flat back while the free leg goes back, then stand up.</p><p>It trains the back of the leg and your balance.</p></div></details>
-    <details class="fold"><summary><span>One-leg hip lift</span><span class="sub">In 2 posts</span></summary><div class="fold-body"><p>Shoulders on a bench, one foot on the floor. Push your hips up to the ceiling and lower them.</p><p>It trains the push that sends your leg back when you run.</p></div></details>
-    <details class="fold"><summary><span>Shin raises</span><span class="sub">In 2 posts</span></summary><div class="fold-body"><p>Sit down, loop a band or a light weight over your foot, and pull your toes up towards your shin.</p><p>It trains the front of the shin. Mathew Wright uses it against shin pain.</p></div></details>
-    <details class="fold"><summary><span>Quick hops</span><span class="sub">In 2 posts</span></summary><div class="fold-body"><p>Small fast bounces with stiff ankles, on two feet or one.</p><p>You already have these as the daily fast hops above.</p></div></details>
+    <details class="fold"><summary><span>One-leg calf raises</span><span class="sub">In all 6 posts</span></summary><div class="fold-body"><p>Stand on one foot on a step. Rise onto your toes, then lower slowly.</p><p>Theresa and Eden Potter add a second kind with the knee bent, which works the deeper calf muscle. Eden does it sitting on a calf machine.</p><p>This is already in your plan.</p><div class="ig" data-ig="Df7hJvdo-ND" data-who="Sam Zellien's reel" data-note="It is the last move in this reel."></div></div></details>
+    <details class="fold"><summary><span>Step-downs</span><span class="sub">In 3 posts</span></summary><div class="fold-body"><p>Stand on a step on one leg. Lower the other heel slowly until it taps the floor, then come back up.</p><p>It trains the muscle that keeps your knee steady every time your foot lands.</p><div class="ig" data-ig="Df7hJvdo-ND" data-who="Sam Zellien's reel" data-note="It is the third move in this reel."></div></div></details>
+    <details class="fold"><summary><span>Side plank with the top leg on a bench</span><span class="sub">In 3 posts</span></summary><div class="fold-body"><p>Coaches call it a Copenhagen plank. Lie on your side, put your top leg on a bench, and lift your body off the floor.</p><p>It trains the inner thigh, which keeps your hips level when you run.</p><div class="ig" data-ig="Df7hJvdo-ND" data-who="Sam Zellien's reel" data-note="It is the seventh move in this reel."></div></div></details>
+    <details class="fold"><summary><span>Split squats with the back foot on a bench</span><span class="sub">In 3 posts</span></summary><div class="fold-body"><p>Coaches call it a Bulgarian split squat. Back foot up on a bench behind you, then squat on the front leg.</p><p>Eden Potter puts the front foot on a low step as well, so the squat goes deeper.</p><p>It is close to John Singleton's lunge fix on your lunge card, so it helps two things at once.</p><div class="ig" data-ig="Df7hJvdo-ND" data-who="Sam Zellien's reel" data-note="It is the first move in this reel."></div></div></details>
+    <details class="fold"><summary><span>One-leg deadlift</span><span class="sub">In 2 posts</span></summary><div class="fold-body"><p>Stand on one leg with a weight in your hand. Tip forward with a flat back while the free leg goes back, then stand up.</p><p>It trains the back of the leg and your balance.</p><div class="ig" data-ig="Df7hJvdo-ND" data-who="Sam Zellien's reel" data-note="It is the second move in this reel."></div></div></details>
+    <details class="fold"><summary><span>One-leg hip lift</span><span class="sub">In 2 posts</span></summary><div class="fold-body"><p>Shoulders on a bench, one foot on the floor. Push your hips up to the ceiling and lower them.</p><p>It trains the push that sends your leg back when you run.</p><div class="ig" data-ig="Df7hJvdo-ND" data-who="Sam Zellien's reel" data-note="It is the sixth move in this reel."></div></div></details>
+    <details class="fold"><summary><span>Shin raises</span><span class="sub">In 3 posts</span></summary><div class="fold-body"><p>Sit down, loop a band or a light weight over your foot, and pull your toes up towards your shin.</p><p>It trains the front of the shin. Mathew Wright uses it against shin pain.</p><div class="ig" data-ig="DhBhdxDt0SZ" data-who="Eden Potter's reel" data-note="It is the fourth move in this reel, sitting on a box."></div></div></details>
+    <details class="fold"><summary><span>Quick hops</span><span class="sub">In 2 posts</span></summary><div class="fold-body"><p>Small fast bounces with stiff ankles, on two feet or one.</p><p>You already have these as the daily fast hops above.</p><div class="ig" data-ig="Df7hJvdo-ND" data-who="Sam Zellien's reel" data-note="It is the fourth move in this reel."></div></div></details>
+    </div></div></details>
+  </div>
+  <div class="folds" style="margin-top:8px">
+    <details class="fold"><summary><span>Four more moves from a runner's leg day</span><span class="sub">Added 18 December</span></summary><div class="fold-body"><dl class="sess"><dt>For you</dt><dd>Use the side-to-side squat and the floor hip openers as your warm-up before Monday squats. Put the knee lift in your pick of 3.</dd><dt>Who does it</dt><dd>Eden Potter, a distance runner. The clip shows a 60 km run of theirs.</dd></dl><div class="ig" data-ig="DhBhdxDt0SZ" data-who="Eden Potter's reel" data-note="All four are in this reel: the knee lift is second, the side-to-side squat third, the kneeling lunge sixth, the hip openers last."></div><div class="folds in">
+    <details class="fold"><summary>Knee lift with a weight on your foot</summary><div class="fold-body"><p>Stand on a low step on one leg. Hook a light kettlebell over the other foot. Lift that knee to hip height, then lower it slowly. 10 on each side.</p><p>It trains the muscle at the front of your hip, the one that pulls your knee forward on every step. None of the other five posts train it.</p><p>It is the strength behind the cue "snap the back knee forward" further down.</p></div></details>
+    <details class="fold"><summary>Side-to-side squat</summary><div class="fold-body"><p>Coaches call it a Cossack squat. Stand with your feet wide. Sink onto one leg while the other leg stays straight, then go across to the other side. 8 on each side, no weight.</p><p>It opens the inner thigh and the hips, so the deep squat in wall balls gets easier too.</p></div></details>
+    <details class="fold"><summary>Kneeling lunge with a shift</summary><div class="fold-body"><p>Kneel on one knee with the front foot flat. Shift your weight forward and out over the front foot, then come back. 8 on each side.</p><p>It loosens the ankle and the front of the hip on the kneeling leg.</p></div></details>
+    <details class="fold"><summary>Hip openers on the floor</summary><div class="fold-body"><p>Coaches call it 90/90. Sit on the floor with both knees bent and dropped to one side. Swing both knees over to the other side. Hands behind you for balance. 8 each way.</p><p>It frees the hips to turn, which lets the leg swing back further when you run.</p></div></details>
+    </div></div></details>
+    <details class="fold"><summary><span>Jump workout for speed</span><span class="sub">Added 18 December</span></summary><div class="fold-body"><dl class="sess"><dt>For you</dt><dd>Monday, after the warm-up and before the squats, while your legs are fresh. 2 rounds of each jump. About 10 minutes.</dd><dt>Who does it</dt><dd>Julian Hayes, a speed coach, who says to do it 2 to 3 times a week.</dd></dl><div class="ig" data-ig="Df5EuDtJMF8" data-who="Julian Hayes's reel" data-note="All four jumps are in this 21 second reel."></div><div class="folds in">
+    <details class="fold"><summary>Side-to-side jumps</summary><div class="fold-body"><p>Jump sideways off one leg and land on the other, like a speed skater. Hold the landing for a moment, then jump back. 8 to 10 on each side.</p><p>Each landing is on one leg, the same as every step of a run.</p></div></details>
+    <details class="fold"><summary>One-leg jumps with a knee drive</summary><div class="fold-body"><p>Jump off one leg and drive the other knee up to hip height, like a big skip on the spot. 10 on each leg.</p><p>Spend as little time on the floor as you can.</p></div></details>
+    <details class="fold"><summary>Fast feet on a low step</summary><div class="fold-body"><p>Tap your feet on and off a low step as fast as you can for 10 seconds. Then 10 seconds on each leg alone.</p><p>This one is about quick feet. Height does not matter.</p></div></details>
+    <details class="fold"><summary>Split squat jumps, back foot on a bench</summary><div class="fold-body"><p>Same position as the split squat above. Drop down, then jump so the front foot leaves the floor. 8 on each leg.</p><p>This is the hardest of the four. Leave it out until the other three feel easy.</p></div></details>
+    <details class="fold"><summary>How to build it up</summary><div class="fold-body"><ul class="plain"><li>Rest about a minute between rounds. Every jump should be as sharp as the first one. When they get slow, stop.</li><li>When 2 rounds feel easy and nothing is sore the next morning, go to 3 rounds. That is the number in the post.</li><li>After that, add a second day on Thursday, before the machines. Stop at two days.</li><li>It sits inside days you already train, so your three hard days stay three.</li><li>Your daily fast hops stay as they are.</li></ul></div></details>
+    <details class="fold"><summary>How sure is this?</summary><div class="fold-body"><p>The post has no caption. Claude read the jumps and the numbers off the frames with the sound off.</p><p>The names here are descriptions of what the frames show. They are not Julian's own names for the moves.</p><p>Starting at one day and 2 rounds is Claude's call for a runner who is new to jumping. The post goes straight to 3 rounds.</p></div></details>
     </div></div></details>
   </div>
   <div class="folds" style="margin-top:8px">
     <details class="fold"><summary><span>How to fit them into your week</span></summary><div class="fold-body"><ul class="plain">
     <li>Monday is your strength day. After the squats and deadlifts, pick 3 of these.</li>
+    <li>Before the squats, warm up with the side-to-side squat and the floor hip openers. Then do the jump workout.</li>
     <li>3 rounds of 10 to 12 on each side. That is Theresa's number, and she does it once or twice a week.</li>
     <li>Swap to 3 different ones every 4 weeks.</li>
   </ul></div></details>
   </div>
   <div class="folds" style="margin-top:8px">
     <details class="fold"><summary><span>How the legs move</span><span class="sub">4 posts</span></summary><div class="fold-body"><div class="folds in">
-    <details class="fold"><summary>Tomi: four cues in 20 seconds</summary><div class="fold-body"><ul class="plain"><li>Land on the middle of your foot.</li><li>Push the ground back and away behind you.</li><li>Chest forward, arms driving back.</li><li>Look ahead, never down.</li></ul><p>These agree with the Steve Magness cues above.</p></div></details>
-    <details class="fold"><summary>Dex Moore: running on the spot</summary><div class="fold-body"><p>Run on the spot. Each step, pull your foot straight up under your hip and swap feet.</p><p>Lean a little forward and you start to move. Lean back and you move backwards.</p><p>His point is that reaching forward with your foot works like a brake. Use it for 30 seconds in your warm-up.</p></div></details>
-    <details class="fold"><summary>Two sprint coaches: how fast the back leg comes through</summary><div class="fold-body"><p>Matthew Gonzales and Parisi Speed School both show the same thing.</p><p>When your front foot hits the ground, look at the knee of the other leg. In slow runners it is still behind. In fast runners it is level, and in the fastest it is already in front.</p><p>This matters most on your fast 20 second bursts. One cue for those: snap the back knee forward the moment your foot leaves the ground.</p><p>The Parisi clip is a coach talking. Claude saw the frames with the sound off and read the caption, and did not hear the talk.</p></div></details>
-    <details class="fold"><summary>How much to trust these</summary><div class="fold-body"><p>These are run coaches and fit runners on Instagram. They are not HYROX podium athletes.</p><p>What makes the gym list worth using is that five people picked nearly the same moves on their own.</p><p>One post names its exercises only in pictures, so Claude counted what it could see.</p><p>Add them slowly. The "Go up slowly" rules above still apply.</p></div></details>
+    <details class="fold"><summary>Tomi: four cues in 20 seconds</summary><div class="fold-body"><ul class="plain"><li>Land on the middle of your foot.</li><li>Push the ground back and away behind you.</li><li>Chest forward, arms driving back.</li><li>Look ahead, never down.</li></ul><p>These agree with the Steve Magness cues above.</p><div class="ig" data-ig="De97SlXoxne" data-who="Tomi's reel"></div></div></details>
+    <details class="fold"><summary>Dex Moore: running on the spot</summary><div class="fold-body"><p>Run on the spot. Each step, pull your foot straight up under your hip and swap feet.</p><p>Lean a little forward and you start to move. Lean back and you move backwards.</p><p>His point is that reaching forward with your foot works like a brake. Use it for 30 seconds in your warm-up.</p><div class="ig" data-ig="DdvopoYhOtN" data-who="Dex Moore's reel"></div></div></details>
+    <details class="fold"><summary>Two sprint coaches: how fast the back leg comes through</summary><div class="fold-body"><p>Matthew Gonzales and Parisi Speed School both show the same thing.</p><p>When your front foot hits the ground, look at the knee of the other leg. In slow runners it is still behind. In fast runners it is level, and in the fastest it is already in front.</p><p>This matters most on your fast 20 second bursts. One cue for those: snap the back knee forward the moment your foot leaves the ground.</p><p>The Parisi clip is a coach talking. Claude saw the frames with the sound off and read the caption, and did not hear the talk.</p><div class="ig" data-ig="Dg6O818S8Ix" data-who="Matthew Gonzales's reel"></div><div class="ig" data-ig="DfC6ALTxkfn" data-who="the Parisi Speed School reel"></div></div></details>
+    <details class="fold"><summary>How much to trust these</summary><div class="fold-body"><p>These are run coaches and fit runners on Instagram. They are not HYROX podium athletes.</p><p>What makes the gym list worth using is that six people picked nearly the same moves on their own.</p><p>One post names its exercises only in pictures, so Claude counted what it could see.</p><p>Add them slowly. The "Go up slowly" rules above still apply.</p></div></details>
     </div></div></details>
   </div>
 </section>
@@ -851,8 +873,8 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
   <div class="panel-head"><h2>Your training week</h2><span class="chip">Three hard days, the most Rich Ryan allows</span></div>
   <p class="hint">Tap a day to see the session.</p>
   <div class="folds">
-    <details class="fold"><summary><span class="num">Mon</span><span>Strength</span><span class="sub">Heavy but tidy</span></summary><div class="fold-body"><p>Back squats first: 5 reps, 4 sets, at a weight where the last rep is hard but tidy. Then deadlifts and rows. Then 10 easy minutes on the SkiErg.</p></div></details>
-    <details class="fold"><summary><span class="num">Tue</span><span>Hard run</span><span class="sub">Hard, you can say three words</span></summary><div class="fold-body"><p>Run hard for 6 minutes, jog for 75 seconds, and do that 3 times. Over the months this grows to 5 minutes hard, 7 times. The 12-week block above says what to do each week.</p></div></details>
+    <details class="fold"><summary><span class="num">Mon</span><span>Strength</span><span class="sub">Heavy but tidy</span></summary><div class="fold-body"><p>Warm up with the side-to-side squat and the floor hip openers. Then the jump workout, 2 rounds.</p><p>Back squats next: 5 reps, 4 sets, at a weight where the last rep is hard but tidy. Then deadlifts and rows.</p><p>Then 3 of the runner's gym moves, and 10 easy minutes on the SkiErg.</p><p>The warm-up, the jumps and the gym moves are on the Running tab under "Leg strength and form".</p></div></details>
+    <details class="fold"><summary><span class="num">Tue</span><span>Hard run</span><span class="sub">Hard, you can say three words</span></summary><div class="fold-body"><p>Run hard for 6 minutes, jog for 75 seconds, and do that 3 times. Over the months this grows to 5 minutes hard, 7 times. The 12-week block above says what to do each week.</p><p>Before the first hard part, run on the spot for 30 seconds. Pull each foot straight up under your hip, then lean forward and let that carry you into the run. It is Dex Moore's drill.</p><div class="ig" data-ig="DdvopoYhOtN" data-who="Dex Moore's reel"></div></div></details>
     <details class="fold"><summary><span class="num">Wed</span><span>Easy run, fast bursts, wall balls</span><span class="sub">You can chat the whole way</span></summary><div class="fold-body"><p>Easy run, 30 to 45 minutes. Then run fast for 20 seconds, walk back, and do that 6 times. Fast but relaxed.</p><p>Then wall balls with the 6 kg race ball: 50 throws, rest 2 minutes, and do that 4 times. Full squat every time. If 50 in a row makes your squat shallow, do sets of 25.</p></div></details>
     <details class="fold"><summary><span class="num">Thu</span><span>Hard on the machines</span><span class="sub">Very hard, you cannot talk</span></summary><div class="fold-body"><p>500 m SkiErg and 500 m row, fast, then 90 seconds of rest. 4 rounds, growing to 7.</p><p>Then, while you are tired, wall balls with a 9 kg ball: 10 throws, a short rest, and do that 10 times.</p><p>Then station skill, every rep to race rules: burpee broad jumps, lunges, and the sled if the gym has one.</p></div></details>
     <details class="fold"><summary><span class="num">Fri</span><span>Easy run</span><span class="sub">Easy</span></summary><div class="fold-body"><p>30 minutes. Rest instead if your legs feel heavy. If you want more work, add 45 to 60 easy minutes on a bike here.</p></div></details>
@@ -869,6 +891,25 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
     <details class="fold"><summary>Why wall balls twice a week?</summary><div class="fold-body"><p>It is what the world record holder does: one day of 50s with the race ball, one tired day of 10s with a heavier ball. About 300 throws a week, 10 to 15 minutes each time.</p></div></details>
     <details class="fold"><summary>What if something still hurts the next morning?</summary><div class="fold-body"><p>If a shin, knee or foot still hurts the next morning, do the next run on the bike. Tiago Lousa and Meg Jacoby put some of their hard work on the bike, rower and SkiErg for the same reason.</p></div></details>
     <details class="fold"><summary>How do I check I am getting fitter?</summary><div class="fold-body"><p>Every four weeks, run Tiago Lousa's check: 20 minutes easy, then 30 minutes at just under your hard-run speed, the same speed as last time. Note your average heart rate.</p><p>When that number drops, raise the speed.</p></div></details>
+  </div>
+</section>
+<section data-tab="training" class="panel">
+  <div class="panel-head"><h2>Five run sessions built for HYROX</h2><span class="chip">Added 18 December</span></div>
+  <p class="hint">From the HYBRID Globe post you sent. One a week at most, in place of a hard day. Tap a session.</p>
+  <div class="folds">
+    <details class="fold"><summary><span>How to use these</span><span class="sub">read this one</span></summary><div class="fold-body"><ul class="plain">
+      <li>Pick one a week. That is the post's own rule.</li>
+      <li>It takes the place of Tuesday, Thursday or Saturday. It never becomes a fourth hard day.</li>
+      <li>Skip them in test weeks. Those weeks are lighter on purpose.</li>
+      <li>Start with the one that scares you least. That is from the post too.</li>
+      <li>"Race speed" means the speed of the step you are on in the pace ladder, on the Running tab.</li>
+    </ul></div></details>
+    <details class="fold"><summary><span class="num">1</span><span>Run, then wall balls</span><span class="sub">Saturday swap</span></summary><div class="fold-body"><dl class="sess"><dt>For you</dt><dd>Run 400 m at race speed. Do 20 wall balls with your race ball. Rest 90 seconds. Do that 6 times.</dd><dt>Why</dt><dd>Your legs learn to run straight after a station. Every run in a HYROX starts that way.</dd></dl><p>That is 2.4 km of running and 120 throws.</p><p>In a week you do this one, skip Thursday's wall balls, so the week stays near 300 throws.</p><p class="only-d">Do it side by side with Elaura, each at your own speed with your own ball.</p></div></details>
+    <details class="fold"><summary><span class="num">2</span><span>All-out SkiErg or rower</span><span class="sub">You already do it</span></summary><div class="fold-body"><dl class="sess"><dt>For you</dt><dd>Nothing to add. Your Thursday is this session with both machines back to back.</dd><dt>In the post</dt><dd>500 m on the SkiErg or the rower as fast as you can, rest 90 seconds, 5 times.</dd></dl></div></details>
+    <details class="fold"><summary><span class="num">3</span><span>Up and down run</span><span class="sub">Tuesday swap</span></summary><div class="fold-body"><dl class="sess"><dt>For you</dt><dd>Jog easy for 10 minutes. Run 200 m hard, jog 200 m. Then 400 and 400, 600 and 600, 800 and 800. Then come back down: 600, 400 and 200, with the same jog after each one. Jog easy for 10 minutes to finish.</dd><dt>Why</dt><dd>It raises the speed you can hold before your legs give in.</dd></dl><p>"Hard" is the same hard as every Tuesday: you can say three words. The short ones will feel easy. Do not sprint them.</p><p>That is 3.2 km of hard running.</p><p>Use it for a change, on one Tuesday in four at most, so the 12-week block keeps building.</p></div></details>
+    <details class="fold"><summary><span class="num">4</span><span>Sled, then run</span><span class="sub">Saturday swap, needs a sled</span></summary><div class="fold-body"><dl class="sess"><dt>For you</dt><dd>Push the sled 25 m. Run 200 m at race speed. Rest 60 seconds. Do that 8 times.</dd><dt>Why</dt><dd>The run after the sled is where your legs feel worst in the race, so you practise that exact moment.</dd></dl><p>Load the sled so you never have to stop inside the 25 m. Add weight only when all 8 pushes are non-stop.</p></div></details>
+    <details class="fold"><summary><span class="num">5</span><span>1 km repeats at race speed</span><span class="sub">Saturday swap, no gym needed</span></summary><div class="fold-body"><dl class="sess"><dt>For you</dt><dd>Run 1 km at race speed. Rest 60 seconds. Do that 6 times.</dd><dt>Why</dt><dd>Your body learns what race speed feels like, so on race day you find it without looking at your watch.</dd></dl><p>Every km at the same speed. If the last km is more than 10 seconds slower than the first, you started too fast.</p><p>Use it on a Saturday when you cannot get to a gym.</p></div></details>
+    <details class="fold"><summary><span>Who is this from, and how far to trust it?</span></summary><div class="fold-body"><p>HYBRID Globe is an Instagram page about HYROX. The post ends by offering its own 16-week plan, so it is partly an advert.</p><p>No coach or athlete is named on it. It is not a podium athlete's plan.</p><p>The sessions are common ones. Two of the five were in your week before this post.</p><p>The swap days and the limits are Claude's fit to your week. The post only says to run one a week.</p><div class="ig" data-ig="DgdfW8zjTLI" data-who="the HYBRID Globe post" data-note="Swipe through it to see the 5 sessions."></div></div></details>
   </div>
 </section>
 
@@ -1106,6 +1147,9 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
     <a href="https://www.instagram.com/p/DgDvBAmzbzj/">Gym work behind a 2:49 marathon (Liam Henderson)</a>
     <a href="https://www.instagram.com/p/De97SlXoxne/">Running form in 20 seconds (Tomi)</a>
     <a href="https://www.instagram.com/p/DdvopoYhOtN/">Running on the spot drill (Dex Moore)</a>
+    <a href="https://www.instagram.com/p/Df5EuDtJMF8/">Jump workout for speed (Julian Hayes)</a>
+    <a href="https://www.instagram.com/p/DhBhdxDt0SZ/">Runner's leg day (Eden Potter)</a>
+    <a href="https://www.instagram.com/p/DgdfW8zjTLI/">5 run sessions that carry over to HYROX (HYBRID Globe)</a>
     <a href="https://www.instagram.com/p/DfC6ALTxkfn/">Leg recovery in sprinting (Parisi Speed School)</a>
     <a href="https://www.instagram.com/p/Dg6O818S8Ix/">What the swing leg shows about speed (Matthew Gonzales)</a>
     <a href="https://roxlyfe.com/hyrox-skierg-guide">SkiErg guide (Rox Lyfe)</a>
@@ -1592,6 +1636,38 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
   var tag = document.createElement('script');
   tag.src = 'https://www.youtube.com/iframe_api';
   document.head.appendChild(tag);
+})();
+</script>
+<script>
+/* Instagram reels: the row gets Instagram's own player the first time it opens. Nothing is copied or re-hosted. */
+(function () {
+  function fill(el) {
+    if (el.dataset.done) return;
+    el.dataset.done = '1';
+    var id = el.dataset.ig, who = el.dataset.who || 'the reel', note = el.dataset.note || '';
+    var url = 'https://www.instagram.com/p/' + id + '/';
+    var cap = '<p class="ig-cap">' + (note ? note + ' ' : '') + '<a href="' + url + '" target="_blank" rel="noopener">Open ' + who + ' on Instagram</a></p>';
+    if (!document.body.classList.contains('can-embed')) { el.innerHTML = cap; return; }
+    el.innerHTML = '<iframe loading="lazy" scrolling="no" allowfullscreen title="Instagram: ' + who + '" src="' + url + 'embed/"></iframe>' + cap;
+  }
+  document.addEventListener('toggle', function (e) {
+    var d = e.target;
+    if (!d || d.tagName !== 'DETAILS' || !d.open) return;
+    for (var i = 0; i < d.children.length; i++) {
+      var body = d.children[i];
+      if (!body.classList || !body.classList.contains('fold-body')) continue;
+      for (var k = 0; k < body.children.length; k++) if (body.children[k].classList.contains('ig')) fill(body.children[k]);
+    }
+  }, true);
+  /* Instagram tells the page how tall its player is. Use it so nothing is cut off. */
+  window.addEventListener('message', function (e) {
+    if (e.origin !== 'https://www.instagram.com') return;
+    var data; try { data = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch (err) { return; }
+    var h = data && data.details && Number(data.details.height);
+    if (!h || h < 200 || h > 1400) return;
+    var frames = document.querySelectorAll('.ig iframe');
+    for (var i = 0; i < frames.length; i++) if (frames[i].contentWindow === e.source) frames[i].style.height = Math.ceil(h) + 'px';
+  });
 })();
 </script>
 </body>
