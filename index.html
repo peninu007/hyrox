@@ -287,6 +287,24 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
 .ig { width: 100%; max-width: 340px; }
 .ig iframe { display: block; width: 100%; height: 620px; border: 1px solid var(--line); background: var(--black); }
 .ig-cap { margin: 6px 0 0; font-size: 14px; color: var(--fog); }
+/* ---------- calmer page: blocks stay closed until tapped ---------- */
+.wrap { gap: 14px; }
+section[data-tab], .group { scroll-margin-top: 120px; }
+.can-shut > .panel-head { cursor: pointer; position: relative; padding-right: 40px; }
+.can-shut > .panel-head::after { content: '+'; position: absolute; right: 2px; top: 0; font-family: var(--display); font-weight: 800; font-size: 32px; line-height: 1; color: var(--yellow); transition: transform .15s; }
+.can-shut:not(.shut) > .panel-head::after { transform: rotate(45deg); }
+.can-shut > .panel-head:focus-visible { outline: 2px solid var(--yellow); outline-offset: 4px; }
+.can-shut.shut { padding: 14px 18px; border-top-width: 1px; background: var(--coal); border: 1px solid var(--line); }
+.can-shut.shut > :not(.panel-head) { display: none !important; }
+.can-shut.shut > .panel-head { margin: 0 !important; padding-bottom: 0; border-bottom: 0; align-items: center; }
+.can-shut.shut > .panel-head h2 { font-size: clamp(21px, 3.6vw, 27px); }
+.can-shut.shut > .panel-head::after { font-size: 26px; top: 50%; transform: translateY(-50%); }
+.can-shut.shut > .panel-head:hover h2 { color: var(--yellow); }
+.group { font-family: var(--display); font-weight: 800; font-size: 15px; letter-spacing: .12em; text-transform: uppercase; color: var(--fog); margin: 14px 2px -4px; }
+.checks li.today { border-left: 4px solid var(--yellow); padding-left: 12px; }
+.today-tag { margin-bottom: 6px; }
+@media (max-width: 560px) { .tablist button { font-size: 14.5px; padding: 9px 7px; letter-spacing: .04em; } .can-shut.shut > .panel-head .chip { display: none; } }
+@media (prefers-reduced-motion: reduce) { .can-shut > .panel-head::after { transition: none; } }
 
 
 </style>
@@ -297,15 +315,10 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
   <div class="tabs-in">
     <div class="tablist" role="tablist">
       <button type="button" role="tab" data-go="week" aria-selected="true">This week</button>
-      <button type="button" role="tab" data-go="gaps" aria-selected="false">Your gaps</button>
+      <button type="button" role="tab" data-go="training" aria-selected="false">Training</button>
       <button type="button" role="tab" data-go="run" aria-selected="false">Running</button>
       <button type="button" role="tab" data-go="stations" aria-selected="false">Stations</button>
-      <button type="button" role="tab" data-go="training" aria-selected="false">Training</button>
-      <button type="button" role="tab" data-go="tests" aria-selected="false">Tests</button>
-      <button type="button" role="tab" data-go="kit" aria-selected="false">Kit + food</button>
-      <button type="button" role="tab" data-go="pros" aria-selected="false">Pro tips</button>
-      <button type="button" role="tab" data-go="mindset" aria-selected="false">Mindset</button>
-      <button type="button" role="tab" data-go="info" aria-selected="false">Info</button>
+      <button type="button" role="tab" data-go="more" aria-selected="false">More</button>
     </div>
     <div class="mode" role="group" aria-label="Which race to plan for">
       <button type="button" data-mode="doubles" aria-pressed="true">Doubles</button>
@@ -318,9 +331,9 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
 <a class="banner no-embed-only" href="https://peninu007.github.io/hyrox/">Your own race clips play here. The podium clips cannot play inside Claude. Tap here for the page that plays them.</a>
 
 <header class="top" data-tab="week">
-  <span class="eyebrow">HYROX plan, Elaura Khu and Neville, mixed doubles, updated 18 December 2026</span>
+  <span class="eyebrow">HYROX plan, Elaura Khu and Neville, mixed doubles, updated 19 December 2026</span>
   <h1 class="title">Road to <em>first place</em></h1>
-  <p class="lead">You two did 1:30:32 in Kuala Lumpur mixed doubles on 12 December 2026. First place did 56:48 in doubles and 1:00:10 solo. Use the menu at the top to move around, and the Doubles or Solo switch to pick your race.</p>
+  <p class="lead">You two did 1:30:32 in Kuala Lumpur mixed doubles on 12 December 2026. First place did 56:48 in doubles and 1:00:10 solo. Start with This week. Everything else stays closed until you tap it.</p>
 </header>
 
 <section data-tab="week" class="panel fire week">
@@ -356,7 +369,8 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
   <p class="note" style="margin-top:18px">On Sunday, say "check my Garmin week" to Claude. It reads your watch, marks what got done, and writes next week's card here.</p>
 </section>
 
-<section data-tab="gaps" class="panel fire">
+<h3 class="group" data-tab="more" id="g-gaps">Your gaps</h3>
+<section data-tab="more" data-group="gaps" class="panel fire">
   <div class="panel-head"><h2>Where your <span class="only-d">34</span><span class="only-s">30</span> minutes are</h2><span class="chip fire only-d">You vs first place in your race</span><span class="chip fire only-s">Your doubles race vs the solo winner</span></div>
   <div class="tiles" style="margin-bottom:22px">
     <div class="tile"><span class="eyebrow">Your finish</span><span class="big">1:30:32</span><span class="muted">582nd of 2,002 mixed teams</span></div>
@@ -412,108 +426,7 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
 
 
 
-<section data-tab="pros" class="panel fire">
-  <div class="panel-head"><h2>What the fastest man does</h2><span class="chip cold">Added 18 December</span></div>
-  <p class="hint">Alex Roncevic, world record holder. Every row here is now part of your plan.</p>
-  <div class="folds">
-    <details class="fold"><summary><span>Wall balls twice a week, 10 to 15 minutes</span></summary><div class="fold-body"><dl class="sess"><dt>For you</dt><dd><b>Wednesday:</b> 50 throws, rest 2 minutes, and do that 4 times, with the 6 kg race ball. <b>Thursday, after the machines, while you are tired:</b> 10 throws with a 9 kg ball, short rest, and do that 10 times. If 50 in a row makes your squat shallow, do sets of 25 and build up.</dd><dt>He does</dt><dd>200 to 300 throws a week in two short sessions, every week, for years. In London he threw all 100 in a row and no judge failed a single rep.</dd></dl></div></details>
-    <details class="fold"><summary><span>Every training rep to race rules</span></summary><div class="fold-body"><dl class="sess"><dt>For you</dt><dd>Full squat and the ball hits the target. Chest on the floor in burpees. Back knee touches the floor in lunges. If you cannot keep that up, go slower. Never cut a rep short to get a faster time.</dd><dt>He does</dt><dd>He keeps the rules strict in every session and changes his speed to fit. On race day he has nothing to think about.</dd></dl></div></details>
-    <details class="fold"><summary><span>Hold back at the start</span></summary><div class="fold-body"><dl class="sess"><dt>For you</dt><dd>SkiErg and run 1 at your planned speed. Let the fast starters go. You will pass most of them later.</dd><dt>He does</dt><dd>He started flat out in about 50 races. It stopped working at the 2026 Worlds and in Hamburg. In London he held back early and won.</dd></dl></div></details>
-    <details class="fold"><summary><span>Add running slowly</span></summary><div class="fold-body"><dl class="sess"><dt>For you</dt><dd>Your 12-week block adds a few minutes each week. Do not add extra runs on top because one week felt good.</dd><dt>He does</dt><dd>He began in 2018 with 2 or 3 easy runs, about 20 km a week. Eight years later he runs about 70. He says people who jump from 20 km to 30 or 40 get hurt or sick within a month.</dd></dl></div></details>
-    <details class="fold"><summary><span>Slept badly or ate nothing? Swap the hard session</span></summary><div class="fold-body"><dl class="sess"><dt>For you</dt><dd>Do 20 minutes of stretching and an easy walk, and move the hard session to the next day. If you are sick, stop until you are well.</dd><dt>He does</dt><dd>He once told his coach he was taking the whole week off because he was sick. He says a skipped day costs less than an injury.</dd></dl></div></details>
-    <details class="fold"><summary><span>If you held back, go again</span></summary><div class="fold-body"><dl class="sess"><dt>For you</dt><dd>On a hard day, if you finish knowing you coasted, rest 5 minutes and repeat the last block properly.</dd><dt>He does</dt><dd>He does this with whole workouts. He wants to know the easy version was not his real level.</dd></dl></div></details>
-    <details class="fold"><summary><span>Practise with someone chasing you</span></summary><div class="fold-body"><dl class="sess"><dt>For you</dt><dd><span class="only-d">On wall ball day, give Elaura a 20 throw head start and try to catch her. Swap the week after.</span><span class="only-s">Give a training partner a 20 throw head start on wall balls and try to catch them.</span></dd><dt>He does</dt><dd>He gives friends 20 to 30 throws of head start, or uses a heavier ball, or lets them throw gym balls at him. It teaches him to keep his rhythm when someone is next to him at the wall.</dd></dl></div></details>
-    <details class="fold"><summary><span>Sleep first, gadgets last</span></summary><div class="fold-body"><dl class="sess"><dt>For you</dt><dd>7 to 8 hours a night, and a nap when you can. If you sleep under 6 hours, fix that before you buy recovery boots or an ice bath.</dd><dt>He does</dt><dd>His order is sleep, then food, then loosening up. He naps for about 90 minutes most days.</dd></dl></div></details>
-    <details class="fold"><summary><span>Loosen up every day</span></summary><div class="fold-body"><dl class="sess"><dt>For you</dt><dd>10 minutes of stretching after each session: hips, ankles, upper back. The 10 minutes is our number, he gives none.</dd><dt>He does</dt><dd>He calls it his third most important habit, so he can still move well at 60.</dd></dl></div></details>
-    <details class="fold"><summary><span>If a judge warns you, fix it on the very next rep</span></summary><div class="fold-body"><dl class="sess"><dt>For you</dt><dd>Do a few perfect reps and the judge moves on. If you did not understand the warning, ask. Asking costs 2 seconds. A penalty costs 15 seconds to a minute.</dd><dt>He does</dt><dd>He says he never argues with a judge during a race. He changes the rep and carries on.</dd></dl></div></details>
-    <details class="fold"><summary><span>Touch every station every week</span></summary><div class="fold-body"><dl class="sess"><dt>For you</dt><dd>Thursday has a skill block and Saturday is race practice. Between them, every station gets some reps each week.</dd><dt>He does</dt><dd>He says he still gets better every season from weekly reps on the machines, sleds, wall balls, burpees and lunges.</dd></dl></div></details>
-    <details class="fold"><summary><span>His week, and why yours is smaller</span></summary><div class="fold-body"><dl class="sess"><dt>For you</dt><dd>You copy where he started: a few easy runs and one hard run, growing a little each week.</dd><dt>He does</dt><dd>He runs 6 days a week. 2 or 3 easy runs at 4:30 to 4:45 per km. One steady fast run. Two days of fast repeats, one short and one with repeats up to 2 km. A long run of about 20 km on Sunday, often on hilly trails. His gym work sits on top, and the hardest gym days fall on easy run days.</dd></dl></div></details>
-    <details class="fold"><summary><span>Who is he, and where is this from?</span></summary><div class="fold-body"><p>Alexander Roncevic holds the world records in the pro race, the open race and pro doubles. He won the London Major on 3 December 2026. This is from his talk on the Jake Dearden Podcast, episode 88, published 15 December 2026.</p></div></details>
-  </div>
-</section>
-
-<section data-tab="pros" class="panel">
-  <div class="panel-head"><h2>What Hunter McIntyre does</h2><span class="chip">Added 18 December</span></div>
-  <p class="hint">The second video you sent is a different champion. He is the one Roncevic calls the hardest man to race.</p>
-  <div class="folds">
-    <details class="fold"><summary><span>Train heavier than race day</span></summary><div class="fold-body"><dl class="sess"><dt>For you</dt><dd>Thursday's 9 kg wall balls and Monday's heavy squats are your heavy work. Race weights should feel light next to them.</dd><dt>He says</dt><dd>He calls it bookend training. Get much stronger and much fitter than the race needs, and the race sits in the middle. He says most people only ever throw the race ball.</dd></dl></div></details>
-    <details class="fold"><summary><span>Squat for the sled</span></summary><div class="fold-body"><dl class="sess"><dt>For you</dt><dd>Monday starts with back squats: 5 reps, 4 sets, at a weight where the last rep is hard but tidy. The numbers are ours.</dd><dt>He says</dt><dd>He says stronger legs fix the sled push better than grinding a sled every week.</dd></dl></div></details>
-    <details class="fold"><summary><span>Spend your time where the seconds are</span></summary><div class="fold-body"><dl class="sess"><dt>For you</dt><dd>Your biggest gaps are the running, the burpee broad jumps and the lunges. Put your extra effort there, and leave SkiErg form alone for now.</dd><dt>He says</dt><dd>He says 10 hours a week on the SkiErg would gain him about 3 seconds per 500 m. Work on his sled push gained him far more.</dd></dl></div></details>
-    <details class="fold"><summary><span>Plan short stops on the sled push</span></summary><div class="fold-body"><dl class="sess"><dt>For you</dt><dd>Keep the planned breathers from the Stations tab. Do not push until the sled stalls.</dd><dt>He says</dt><dd>He pushed all four lengths without a stop in 1:39. He says short breaks would have been smarter, because he carried the tired legs for the rest of the race.</dd></dl></div></details>
-    <details class="fold"><summary><span>Want more training? Add easy bike time</span></summary><div class="fold-body"><dl class="sess"><dt>For you</dt><dd>There is no fourth hard day. Add 45 to 60 easy minutes on a bike on Friday instead. Easy means you can chat.</dd><dt>He says</dt><dd>He rides about 15 hours a week in the off season. He says people who go hard every day stop improving.</dd></dl></div></details>
-    <details class="fold"><summary><span>Eat enough on hard days</span></summary><div class="fold-body"><dl class="sess"><dt>For you</dt><dd>Rice, bread or oats before a hard session, and a sports drink during anything over an hour. The amounts are on the Kit + food tab.</dd><dt>He says</dt><dd>He treats food as fuel and says most athletes eat too little. He also says he almost never eats vegetables. We left that part out. It is his own taste.</dd></dl></div></details>
-    <details class="fold"><summary><span>Picture the finish, and say your line</span></summary><div class="fold-body"><dl class="sess"><dt>For you</dt><dd>The night before a hard session, picture yourself finishing the last set strong. On the start line, say one short line to yourself, the same one every time.</dd><dt>He says</dt><dd>He pictures the person at the finish line, never the one at the start. He has repeated a line to himself on start lines since school, and every night he says thanks for healthy legs.</dd></dl></div></details>
-    <details class="fold"><summary><span>Have someone who tells you the truth</span></summary><div class="fold-body"><dl class="sess"><dt>For you</dt><dd><span class="only-d">Once a week, tell each other the one thing the other is avoiding.</span><span class="only-s">Ask one training partner to name the thing you are avoiding.</span></dd><dt>He says</dt><dd>He hires coaches because on his own he picks the comfortable work.</dd></dl></div></details>
-    <details class="fold"><summary><span>Who is he, and what did we leave out?</span></summary><div class="fold-body"><p>Hunter McIntyre is a three-time HYROX world champion. This is from the Jake Dearden Podcast, episode 59, published 4 September 2026.</p><p>Two things are not in your plan. His coach had him throw a 45 kg ball for 5 minutes, twice a day, for two months. That is for a pro with ten years of lifting behind him. He also says he sleeps about 6 and a half hours and that it suits him. Roncevic puts sleep first, and your plan follows Roncevic.</p></div></details>
-  </div>
-</section>
-
-<section data-tab="pros" class="panel fire">
-  <div class="panel-head"><h2>Ten tips to use now</h2><span class="chip">Tap one to open it</span></div>
-  <div class="folds">
-    <details class="fold" open><summary><span>Start slower than you want to</span></summary><div class="fold-body"><dl class="sess"><dt>For you</dt><dd>Run 1 at your planned pace, whatever the people around you do. No all-out SkiErg either.</dd><dt>Who does it</dt><dd>Jake Dearden, who says to pace it like a half marathon. Alex Roncevic held back at the start in London in December 2026 and won.</dd></dl></div></details>
-    <details class="fold"><summary><span>Jog out of every station</span></summary><div class="fold-body"><dl class="sess"><dt>For you</dt><dd>You spent 7:11 walking between the track and the stations. First place spent about 4 minutes. If you have to walk, you went too hard on that station.</dd><dt>Who does it</dt><dd>Meg Jacoby and Rox Lyfe.</dd></dl></div></details>
-    <details class="fold"><summary><span>Use the lunges to get your breath back</span></summary><div class="fold-body"><dl class="sess"><dt>For you</dt><dd>Find one rhythm, one breath per step, and think about nothing else.</dd><dt>Who does it</dt><dd>Tim Wenisch.</dd></dl></div></details>
-    <details class="fold"><summary><span>Break the wall balls into tens</span></summary><div class="fold-body"><dl class="sess"><dt>For you</dt><dd>Count to 10, ten times. Think only about the set you are on.</dd><dt>Who does it</dt><dd>Alyssa McElheny.</dd></dl></div></details>
-    <details class="fold"><summary><span>Eat a gel before you feel empty</span></summary><div class="fold-body"><dl class="sess"><dt>For you</dt><dd>One 10 minutes before the start, one after the sled pull, one after the row or the carry. The full plan is on the Kit + food tab.</dd><dt>Who does it</dt><dd>Meg Jacoby. She takes one every 20 minutes.</dd></dl></div></details>
-    <details class="fold"><summary><span>Run hard once a week, and keep the rest easy</span></summary><div class="fold-body"><dl class="sess"><dt>For you</dt><dd>Easy means you can chat and your heart stays under 145 beats. The hard run is on Tuesday.</dd><dt>Who does it</dt><dd>Dylan Scott did 81% of his training easy in the 12 weeks before he became world champion.</dd></dl></div></details>
-    <details class="fold"><summary><span>Once a week, run straight after a station</span></summary><div class="fold-body"><dl class="sess"><dt>For you</dt><dd>Do 8 deadlifts, run for 4 minutes, and repeat. Saturday is the day for it. Once is enough, so your other runs stay fast.</dd><dt>Who does it</dt><dd>Brakken Kraker and Jake Dearden.</dd></dl></div></details>
-    <details class="fold"><summary><span>Train pieces of the race, and save the full one</span></summary><div class="fold-body"><dl class="sess"><dt>For you</dt><dd>Do a full practice race every two to three weeks at most.</dd><dt>Who does it</dt><dd>Jake Dearden and Piers Plowman.</dd></dl></div></details>
-    <details class="fold"><summary><span>Never race in new shoes</span></summary><div class="fold-body"><dl class="sess"><dt>For you</dt><dd>Push a heavy sled in them first, then do a whole Saturday session in them.</dd><dt>Who does it</dt><dd>Alex Roncevic did it once. The sled push took him 6 minutes and a shoe came off.</dd></dl></div></details>
-    <details class="fold"><summary><span>When you want to stop, do one more</span></summary><div class="fold-body"><dl class="sess"><dt>For you</dt><dd>One more wall ball, then ask yourself again. You only ever owe one.</dd><dt>Who does it</dt><dd>Elli Stenfors.</dd></dl></div></details>
-  </div>
-</section>
-
-
-
-<section data-tab="pros" class="panel only-d">
-  <div class="panel-head"><h2>Racing as a pair</h2><span class="chip">Doubles only</span></div>
-  <div class="folds">
-    <details class="fold"><summary><span>Share by strength, not half and half</span></summary><div class="fold-body"><p>Whoever is better at a station takes more of it. <span class="who">Rox Lyfe</span></p></div></details>
-    <details class="fold"><summary><span>The stronger runner takes more station work</span></summary><div class="fold-body"><p>The run is easier for them, so they have more left for the stations, and the other partner gets more rest before the next km. <span class="who">Greg Williams, Rox Lyfe</span></p></div></details>
-    <details class="fold"><summary><span>Swap before the working partner slows</span></summary><div class="fold-body"><p>Give a warning word a few reps early so the other is ready. <span class="who">Rox Lyfe</span></p></div></details>
-    <details class="fold"><summary><span>Drill the handovers</span></summary><div class="fold-body"><p>Changeovers are one of the biggest places to win or lose time. Practise the sandbag pass and the kettlebell pass. <span class="who">Rox Lyfe</span></p></div></details>
-    <details class="fold"><summary><span>Train your team pace</span></summary><div class="fold-body"><p>Run together once a week at a pace you can both hold after a station. <span class="who">Rox Lyfe</span></p></div></details>
-    <details class="fold"><summary><span>Elaura's running decides the team pace</span></summary><div class="fold-body"><p>First place ran 4:09 per km, and she has to hold it too. That is a very high level for a woman, so her run plan matters as much as yours.</p></div></details>
-    <details class="fold"><summary><span>Train your own weak spots apart, and the handovers together</span></summary><div class="fold-body"><p>Jake Dearden and James Kelly keep separate training plans and use their joint sessions for switches and talking. <span class="who">Dearden, Kelly</span></p></div></details>
-    <details class="fold"><summary><span>Start calmer than feels right</span></summary><div class="fold-body"><p>Jake Williamson and Luke Greer, 3rd at the 2026 Hamburg Major, said their opening pace was too fast and the fix was even splits. <span class="who">Williamson, Greer</span></p></div></details>
-    <details class="fold"><summary><span>Small tricks add up</span></summary><div class="fold-body"><p>Paul Richardson and Leah Smith, 2022 mixed doubles world champions in the 40 to 49 group, have him row first because his feet are bigger, so she slides into the straps without adjusting them. <span class="who">Richardson, Smith</span></p></div></details>
-    <details class="fold"><summary><span>One big session together each week</span></summary><div class="fold-body"><p>An amateur couple, Madeline and CJ Tully, did theirs every Sunday. She was the faster runner and matched his pace, and he took more of the sled work. <span class="who">The Tullys</span></p></div></details>
-    <details class="fold"><summary><span>The doubles rules, in short</span></summary><div class="fold-body"><ul class="plain"><li>Both of you run every km together and enter each station together. You have to stay side by side on the track. <span class="who">Red Bull</span></li><li>At a station only one of you works at a time, and you can share the work any way you like. One of you may even do a whole station. <span class="who">Rox Lyfe</span></li><li>The weights are not shared. Whoever is working moves the full load. <span class="who">Red Bull</span></li></ul></div></details>
-  </div>
-</section>
-
-<section data-tab="pros" class="panel">
-  <div class="folds">
-    <details class="fold"><summary><span>Who are these people?</span><span class="sub">titles and wins, if you want to check</span></summary><div class="fold-body">
-  <div class="scroll">
-    <table class="ledger who-table">
-      <thead><tr><th>Name</th><th>Why listen</th></tr></thead>
-      <tbody>
-        <tr><td>Dylan Scott</td><td>2026 HYROX world champion, 3rd in 2025. He won the title at his sixth World Championship.</td></tr>
-        <tr><td>Lauren Weeks</td><td>World champion in 2020, 2021 and 2023, and 2026 doubles world champion. She and Vivian Tafuto win the women's doubles clips on the Stations tab.</td></tr>
-        <tr><td>Alexander Roncevic</td><td>Holds the world record, 51:59. World champion in 2024. He wins the men's race in the clips on the Stations tab, London, 3 December 2026, in 52:28.</td></tr>
-        <tr><td>Tim Wenisch</td><td>2025 world champion.</td></tr>
-        <tr><td>Linda Meier</td><td>2025 women's world champion.</td></tr>
-        <tr><td>Joanna Wietrzyk</td><td>Won the London Elite 15 race on 3 December 2026 in 54:53. She also won all four Majors in 2025/26 and was 2nd at the 2026 Worlds.</td></tr>
-        <tr><td>Meg Jacoby</td><td>2024 women's world champion. Before that a top college runner in the US.</td></tr>
-        <tr><td>Hunter McIntyre</td><td>Three-time HYROX world champion and 2nd in 2025. Six world titles in obstacle racing before HYROX.</td></tr>
-        <tr><td>Jake Dearden</td><td>2024 Pro doubles world champion with about 50 HYROX races behind him.</td></tr>
-        <tr><td>Pelayo Menendez</td><td>2nd at the 2024 European Championships. 12 years of triathlon before HYROX.</td></tr>
-        <tr><td>Mat Fraser</td><td>Five-time CrossFit Games champion. His station tips come from his own HYROX videos.</td></tr>
-        <tr><td>Rich Ryan</td><td>Has raced in the Elite 15, the top 15 in the world, and coaches HYROX athletes at RMR Training.</td></tr>
-        <tr><td>Matt Fitzgerald</td><td>Endurance coach and author of the book 80/20 Running.</td></tr>
-        <tr><td>Brakken Kraker, Tiago Lousa, Piers Plowman</td><td>HYROX coaches. Their advice here comes from interviews with RMR Training and Red Bull.</td></tr>
-        <tr><td>Sophia Kaiser</td><td>Former women's doubles record holder.</td></tr>
-        <tr><td>Rox Lyfe</td><td>A HYROX site run by Greg Williams that interviews the top athletes. The doubles swap tips come from there.</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p class="hint">Titles come from athlete profiles, interviews and race reports read on 14 December 2026. The links are on the Info tab.</p></div></details>
-  </div>
-</section>
-
-<section data-tab="gaps" class="panel hex">
+<section data-tab="more" data-group="gaps" class="panel hex">
   <div class="panel-head"><h2>Where a podium is closest</h2><span class="chip cold">All 25 Asia races of 2026 checked</span></div>
   <p class="lead">Podiums are given to the top 3 in each age group. Your pair's group comes from the average of your two ages, and in Kuala Lumpur that put you in 30 to 34. That group was the biggest and fastest there.</p>
   <div class="scroll">
@@ -541,7 +454,109 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
   <p class="note" style="margin-top:16px">Times are from hyresult.com, read on 14 December 2026. The 2027 dates for the other India and China races were not announced yet. My read: use Bengaluru in May as a checkpoint race, and aim your first podium attempt at an India race in the second half of 2027.</p>
 </section>
 
-<section data-tab="run" class="panel fire">
+<h3 class="group" data-tab="more" id="g-pros">Pro tips</h3>
+<section data-tab="more" data-group="pros" class="panel fire">
+  <div class="panel-head"><h2>What the fastest man does</h2><span class="chip cold">Added 18 December</span></div>
+  <p class="hint">Alex Roncevic, world record holder. Every row here is now part of your plan.</p>
+  <div class="folds">
+    <details class="fold"><summary><span>Wall balls twice a week, 10 to 15 minutes</span></summary><div class="fold-body"><dl class="sess"><dt>For you</dt><dd><b>Wednesday:</b> 50 throws, rest 2 minutes, and do that 4 times, with the 6 kg race ball. <b>Thursday, after the machines, while you are tired:</b> 10 throws with a 9 kg ball, short rest, and do that 10 times. If 50 in a row makes your squat shallow, do sets of 25 and build up.</dd><dt>He does</dt><dd>200 to 300 throws a week in two short sessions, every week, for years. In London he threw all 100 in a row and no judge failed a single rep.</dd></dl></div></details>
+    <details class="fold"><summary><span>Every training rep to race rules</span></summary><div class="fold-body"><dl class="sess"><dt>For you</dt><dd>Full squat and the ball hits the target. Chest on the floor in burpees. Back knee touches the floor in lunges. If you cannot keep that up, go slower. Never cut a rep short to get a faster time.</dd><dt>He does</dt><dd>He keeps the rules strict in every session and changes his speed to fit. On race day he has nothing to think about.</dd></dl></div></details>
+    <details class="fold"><summary><span>Hold back at the start</span></summary><div class="fold-body"><dl class="sess"><dt>For you</dt><dd>SkiErg and run 1 at your planned speed. Let the fast starters go. You will pass most of them later.</dd><dt>He does</dt><dd>He started flat out in about 50 races. It stopped working at the 2026 Worlds and in Hamburg. In London he held back early and won.</dd></dl></div></details>
+    <details class="fold"><summary><span>Add running slowly</span></summary><div class="fold-body"><dl class="sess"><dt>For you</dt><dd>Your 12-week block adds a few minutes each week. Do not add extra runs on top because one week felt good.</dd><dt>He does</dt><dd>He began in 2018 with 2 or 3 easy runs, about 20 km a week. Eight years later he runs about 70. He says people who jump from 20 km to 30 or 40 get hurt or sick within a month.</dd></dl></div></details>
+    <details class="fold"><summary><span>Slept badly or ate nothing? Swap the hard session</span></summary><div class="fold-body"><dl class="sess"><dt>For you</dt><dd>Do 20 minutes of stretching and an easy walk, and move the hard session to the next day. If you are sick, stop until you are well.</dd><dt>He does</dt><dd>He once told his coach he was taking the whole week off because he was sick. He says a skipped day costs less than an injury.</dd></dl></div></details>
+    <details class="fold"><summary><span>If you held back, go again</span></summary><div class="fold-body"><dl class="sess"><dt>For you</dt><dd>On a hard day, if you finish knowing you coasted, rest 5 minutes and repeat the last block properly.</dd><dt>He does</dt><dd>He does this with whole workouts. He wants to know the easy version was not his real level.</dd></dl></div></details>
+    <details class="fold"><summary><span>Practise with someone chasing you</span></summary><div class="fold-body"><dl class="sess"><dt>For you</dt><dd><span class="only-d">On wall ball day, give Elaura a 20 throw head start and try to catch her. Swap the week after.</span><span class="only-s">Give a training partner a 20 throw head start on wall balls and try to catch them.</span></dd><dt>He does</dt><dd>He gives friends 20 to 30 throws of head start, or uses a heavier ball, or lets them throw gym balls at him. It teaches him to keep his rhythm when someone is next to him at the wall.</dd></dl></div></details>
+    <details class="fold"><summary><span>Sleep first, gadgets last</span></summary><div class="fold-body"><dl class="sess"><dt>For you</dt><dd>7 to 8 hours a night, and a nap when you can. If you sleep under 6 hours, fix that before you buy recovery boots or an ice bath.</dd><dt>He does</dt><dd>His order is sleep, then food, then loosening up. He naps for about 90 minutes most days.</dd></dl></div></details>
+    <details class="fold"><summary><span>Loosen up every day</span></summary><div class="fold-body"><dl class="sess"><dt>For you</dt><dd>10 minutes of stretching after each session: hips, ankles, upper back. The 10 minutes is our number, he gives none.</dd><dt>He does</dt><dd>He calls it his third most important habit, so he can still move well at 60.</dd></dl></div></details>
+    <details class="fold"><summary><span>If a judge warns you, fix it on the very next rep</span></summary><div class="fold-body"><dl class="sess"><dt>For you</dt><dd>Do a few perfect reps and the judge moves on. If you did not understand the warning, ask. Asking costs 2 seconds. A penalty costs 15 seconds to a minute.</dd><dt>He does</dt><dd>He says he never argues with a judge during a race. He changes the rep and carries on.</dd></dl></div></details>
+    <details class="fold"><summary><span>Touch every station every week</span></summary><div class="fold-body"><dl class="sess"><dt>For you</dt><dd>Thursday has a skill block and Saturday is race practice. Between them, every station gets some reps each week.</dd><dt>He does</dt><dd>He says he still gets better every season from weekly reps on the machines, sleds, wall balls, burpees and lunges.</dd></dl></div></details>
+    <details class="fold"><summary><span>His week, and why yours is smaller</span></summary><div class="fold-body"><dl class="sess"><dt>For you</dt><dd>You copy where he started: a few easy runs and one hard run, growing a little each week.</dd><dt>He does</dt><dd>He runs 6 days a week. 2 or 3 easy runs at 4:30 to 4:45 per km. One steady fast run. Two days of fast repeats, one short and one with repeats up to 2 km. A long run of about 20 km on Sunday, often on hilly trails. His gym work sits on top, and the hardest gym days fall on easy run days.</dd></dl></div></details>
+    <details class="fold"><summary><span>Who is he, and where is this from?</span></summary><div class="fold-body"><p>Alexander Roncevic holds the world records in the pro race, the open race and pro doubles. He won the London Major on 3 December 2026. This is from his talk on the Jake Dearden Podcast, episode 88, published 15 December 2026.</p></div></details>
+  </div>
+</section>
+
+<section data-tab="more" data-group="pros" class="panel">
+  <div class="panel-head"><h2>What Hunter McIntyre does</h2><span class="chip">Added 18 December</span></div>
+  <p class="hint">The second video you sent is a different champion. He is the one Roncevic calls the hardest man to race.</p>
+  <div class="folds">
+    <details class="fold"><summary><span>Train heavier than race day</span></summary><div class="fold-body"><dl class="sess"><dt>For you</dt><dd>Thursday's 9 kg wall balls and Monday's heavy squats are your heavy work. Race weights should feel light next to them.</dd><dt>He says</dt><dd>He calls it bookend training. Get much stronger and much fitter than the race needs, and the race sits in the middle. He says most people only ever throw the race ball.</dd></dl></div></details>
+    <details class="fold"><summary><span>Squat for the sled</span></summary><div class="fold-body"><dl class="sess"><dt>For you</dt><dd>Monday starts with back squats: 5 reps, 4 sets, at a weight where the last rep is hard but tidy. The numbers are ours.</dd><dt>He says</dt><dd>He says stronger legs fix the sled push better than grinding a sled every week.</dd></dl></div></details>
+    <details class="fold"><summary><span>Spend your time where the seconds are</span></summary><div class="fold-body"><dl class="sess"><dt>For you</dt><dd>Your biggest gaps are the running, the burpee broad jumps and the lunges. Put your extra effort there, and leave SkiErg form alone for now.</dd><dt>He says</dt><dd>He says 10 hours a week on the SkiErg would gain him about 3 seconds per 500 m. Work on his sled push gained him far more.</dd></dl></div></details>
+    <details class="fold"><summary><span>Plan short stops on the sled push</span></summary><div class="fold-body"><dl class="sess"><dt>For you</dt><dd>Keep the planned breathers from the Stations tab. Do not push until the sled stalls.</dd><dt>He says</dt><dd>He pushed all four lengths without a stop in 1:39. He says short breaks would have been smarter, because he carried the tired legs for the rest of the race.</dd></dl></div></details>
+    <details class="fold"><summary><span>Want more training? Add easy bike time</span></summary><div class="fold-body"><dl class="sess"><dt>For you</dt><dd>There is no fourth hard day. Add 45 to 60 easy minutes on a bike on Friday instead. Easy means you can chat.</dd><dt>He says</dt><dd>He rides about 15 hours a week in the off season. He says people who go hard every day stop improving.</dd></dl></div></details>
+    <details class="fold"><summary><span>Eat enough on hard days</span></summary><div class="fold-body"><dl class="sess"><dt>For you</dt><dd>Rice, bread or oats before a hard session, and a sports drink during anything over an hour. The amounts are under More, in Kit + food.</dd><dt>He says</dt><dd>He treats food as fuel and says most athletes eat too little. He also says he almost never eats vegetables. We left that part out. It is his own taste.</dd></dl></div></details>
+    <details class="fold"><summary><span>Picture the finish, and say your line</span></summary><div class="fold-body"><dl class="sess"><dt>For you</dt><dd>The night before a hard session, picture yourself finishing the last set strong. On the start line, say one short line to yourself, the same one every time.</dd><dt>He says</dt><dd>He pictures the person at the finish line, never the one at the start. He has repeated a line to himself on start lines since school, and every night he says thanks for healthy legs.</dd></dl></div></details>
+    <details class="fold"><summary><span>Have someone who tells you the truth</span></summary><div class="fold-body"><dl class="sess"><dt>For you</dt><dd><span class="only-d">Once a week, tell each other the one thing the other is avoiding.</span><span class="only-s">Ask one training partner to name the thing you are avoiding.</span></dd><dt>He says</dt><dd>He hires coaches because on his own he picks the comfortable work.</dd></dl></div></details>
+    <details class="fold"><summary><span>Who is he, and what did we leave out?</span></summary><div class="fold-body"><p>Hunter McIntyre is a three-time HYROX world champion. This is from the Jake Dearden Podcast, episode 59, published 4 September 2026.</p><p>Two things are not in your plan. His coach had him throw a 45 kg ball for 5 minutes, twice a day, for two months. That is for a pro with ten years of lifting behind him. He also says he sleeps about 6 and a half hours and that it suits him. Roncevic puts sleep first, and your plan follows Roncevic.</p></div></details>
+  </div>
+</section>
+
+<section data-tab="more" data-group="pros" class="panel fire">
+  <div class="panel-head"><h2>Ten tips to use now</h2><span class="chip">Tap one to open it</span></div>
+  <div class="folds">
+    <details class="fold" open><summary><span>Start slower than you want to</span></summary><div class="fold-body"><dl class="sess"><dt>For you</dt><dd>Run 1 at your planned pace, whatever the people around you do. No all-out SkiErg either.</dd><dt>Who does it</dt><dd>Jake Dearden, who says to pace it like a half marathon. Alex Roncevic held back at the start in London in December 2026 and won.</dd></dl></div></details>
+    <details class="fold"><summary><span>Jog out of every station</span></summary><div class="fold-body"><dl class="sess"><dt>For you</dt><dd>You spent 7:11 walking between the track and the stations. First place spent about 4 minutes. If you have to walk, you went too hard on that station.</dd><dt>Who does it</dt><dd>Meg Jacoby and Rox Lyfe.</dd></dl></div></details>
+    <details class="fold"><summary><span>Use the lunges to get your breath back</span></summary><div class="fold-body"><dl class="sess"><dt>For you</dt><dd>Find one rhythm, one breath per step, and think about nothing else.</dd><dt>Who does it</dt><dd>Tim Wenisch.</dd></dl></div></details>
+    <details class="fold"><summary><span>Break the wall balls into tens</span></summary><div class="fold-body"><dl class="sess"><dt>For you</dt><dd>Count to 10, ten times. Think only about the set you are on.</dd><dt>Who does it</dt><dd>Alyssa McElheny.</dd></dl></div></details>
+    <details class="fold"><summary><span>Eat a gel before you feel empty</span></summary><div class="fold-body"><dl class="sess"><dt>For you</dt><dd>One 10 minutes before the start, one after the sled pull, one after the row or the carry. The full plan is under More, in Kit + food.</dd><dt>Who does it</dt><dd>Meg Jacoby. She takes one every 20 minutes.</dd></dl></div></details>
+    <details class="fold"><summary><span>Run hard once a week, and keep the rest easy</span></summary><div class="fold-body"><dl class="sess"><dt>For you</dt><dd>Easy means you can chat and your heart stays under 145 beats. The hard run is on Tuesday.</dd><dt>Who does it</dt><dd>Dylan Scott did 81% of his training easy in the 12 weeks before he became world champion.</dd></dl></div></details>
+    <details class="fold"><summary><span>Once a week, run straight after a station</span></summary><div class="fold-body"><dl class="sess"><dt>For you</dt><dd>Do 8 deadlifts, run for 4 minutes, and repeat. Saturday is the day for it. Once is enough, so your other runs stay fast.</dd><dt>Who does it</dt><dd>Brakken Kraker and Jake Dearden.</dd></dl></div></details>
+    <details class="fold"><summary><span>Train pieces of the race, and save the full one</span></summary><div class="fold-body"><dl class="sess"><dt>For you</dt><dd>Do a full practice race every two to three weeks at most.</dd><dt>Who does it</dt><dd>Jake Dearden and Piers Plowman.</dd></dl></div></details>
+    <details class="fold"><summary><span>Never race in new shoes</span></summary><div class="fold-body"><dl class="sess"><dt>For you</dt><dd>Push a heavy sled in them first, then do a whole Saturday session in them.</dd><dt>Who does it</dt><dd>Alex Roncevic did it once. The sled push took him 6 minutes and a shoe came off.</dd></dl></div></details>
+    <details class="fold"><summary><span>When you want to stop, do one more</span></summary><div class="fold-body"><dl class="sess"><dt>For you</dt><dd>One more wall ball, then ask yourself again. You only ever owe one.</dd><dt>Who does it</dt><dd>Elli Stenfors.</dd></dl></div></details>
+  </div>
+</section>
+
+
+
+<section data-tab="more" data-group="pros" class="panel only-d">
+  <div class="panel-head"><h2>Racing as a pair</h2><span class="chip">Doubles only</span></div>
+  <div class="folds">
+    <details class="fold"><summary><span>Share by strength, not half and half</span></summary><div class="fold-body"><p>Whoever is better at a station takes more of it. <span class="who">Rox Lyfe</span></p></div></details>
+    <details class="fold"><summary><span>The stronger runner takes more station work</span></summary><div class="fold-body"><p>The run is easier for them, so they have more left for the stations, and the other partner gets more rest before the next km. <span class="who">Greg Williams, Rox Lyfe</span></p></div></details>
+    <details class="fold"><summary><span>Swap before the working partner slows</span></summary><div class="fold-body"><p>Give a warning word a few reps early so the other is ready. <span class="who">Rox Lyfe</span></p></div></details>
+    <details class="fold"><summary><span>Drill the handovers</span></summary><div class="fold-body"><p>Changeovers are one of the biggest places to win or lose time. Practise the sandbag pass and the kettlebell pass. <span class="who">Rox Lyfe</span></p></div></details>
+    <details class="fold"><summary><span>Train your team pace</span></summary><div class="fold-body"><p>Run together once a week at a pace you can both hold after a station. <span class="who">Rox Lyfe</span></p></div></details>
+    <details class="fold"><summary><span>Elaura's running decides the team pace</span></summary><div class="fold-body"><p>First place ran 4:09 per km, and she has to hold it too. That is a very high level for a woman, so her run plan matters as much as yours.</p></div></details>
+    <details class="fold"><summary><span>Train your own weak spots apart, and the handovers together</span></summary><div class="fold-body"><p>Jake Dearden and James Kelly keep separate training plans and use their joint sessions for switches and talking. <span class="who">Dearden, Kelly</span></p></div></details>
+    <details class="fold"><summary><span>Start calmer than feels right</span></summary><div class="fold-body"><p>Jake Williamson and Luke Greer, 3rd at the 2026 Hamburg Major, said their opening pace was too fast and the fix was even splits. <span class="who">Williamson, Greer</span></p></div></details>
+    <details class="fold"><summary><span>Small tricks add up</span></summary><div class="fold-body"><p>Paul Richardson and Leah Smith, 2022 mixed doubles world champions in the 40 to 49 group, have him row first because his feet are bigger, so she slides into the straps without adjusting them. <span class="who">Richardson, Smith</span></p></div></details>
+    <details class="fold"><summary><span>One big session together each week</span></summary><div class="fold-body"><p>An amateur couple, Madeline and CJ Tully, did theirs every Sunday. She was the faster runner and matched his pace, and he took more of the sled work. <span class="who">The Tullys</span></p></div></details>
+    <details class="fold"><summary><span>The doubles rules, in short</span></summary><div class="fold-body"><ul class="plain"><li>Both of you run every km together and enter each station together. You have to stay side by side on the track. <span class="who">Red Bull</span></li><li>At a station only one of you works at a time, and you can share the work any way you like. One of you may even do a whole station. <span class="who">Rox Lyfe</span></li><li>The weights are not shared. Whoever is working moves the full load. <span class="who">Red Bull</span></li></ul></div></details>
+  </div>
+</section>
+
+<section data-tab="more" data-group="pros" class="panel">
+  <div class="folds">
+    <details class="fold"><summary><span>Who are these people?</span><span class="sub">titles and wins, if you want to check</span></summary><div class="fold-body">
+  <div class="scroll">
+    <table class="ledger who-table">
+      <thead><tr><th>Name</th><th>Why listen</th></tr></thead>
+      <tbody>
+        <tr><td>Dylan Scott</td><td>2026 HYROX world champion, 3rd in 2025. He won the title at his sixth World Championship.</td></tr>
+        <tr><td>Lauren Weeks</td><td>World champion in 2020, 2021 and 2023, and 2026 doubles world champion. She and Vivian Tafuto win the women's doubles clips on the Stations tab.</td></tr>
+        <tr><td>Alexander Roncevic</td><td>Holds the world record, 51:59. World champion in 2024. He wins the men's race in the clips on the Stations tab, London, 3 December 2026, in 52:28.</td></tr>
+        <tr><td>Tim Wenisch</td><td>2025 world champion.</td></tr>
+        <tr><td>Linda Meier</td><td>2025 women's world champion.</td></tr>
+        <tr><td>Joanna Wietrzyk</td><td>Won the London Elite 15 race on 3 December 2026 in 54:53. She also won all four Majors in 2025/26 and was 2nd at the 2026 Worlds.</td></tr>
+        <tr><td>Meg Jacoby</td><td>2024 women's world champion. Before that a top college runner in the US.</td></tr>
+        <tr><td>Hunter McIntyre</td><td>Three-time HYROX world champion and 2nd in 2025. Six world titles in obstacle racing before HYROX.</td></tr>
+        <tr><td>Jake Dearden</td><td>2024 Pro doubles world champion with about 50 HYROX races behind him.</td></tr>
+        <tr><td>Pelayo Menendez</td><td>2nd at the 2024 European Championships. 12 years of triathlon before HYROX.</td></tr>
+        <tr><td>Mat Fraser</td><td>Five-time CrossFit Games champion. His station tips come from his own HYROX videos.</td></tr>
+        <tr><td>Rich Ryan</td><td>Has raced in the Elite 15, the top 15 in the world, and coaches HYROX athletes at RMR Training.</td></tr>
+        <tr><td>Matt Fitzgerald</td><td>Endurance coach and author of the book 80/20 Running.</td></tr>
+        <tr><td>Brakken Kraker, Tiago Lousa, Piers Plowman</td><td>HYROX coaches. Their advice here comes from interviews with RMR Training and Red Bull.</td></tr>
+        <tr><td>Sophia Kaiser</td><td>Former women's doubles record holder.</td></tr>
+        <tr><td>Rox Lyfe</td><td>A HYROX site run by Greg Williams that interviews the top athletes. The doubles swap tips come from there.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="hint">Titles come from athlete profiles, interviews and race reports read on 14 December 2026. The links are under More, in Info.</p></div></details>
+  </div>
+</section>
+
+<section data-tab="run" class="panel fire" data-open>
   <div class="panel-head"><h2>From 6:21 to 4:00 per km</h2><span class="chip cold">Your run pace against the best</span></div>
   <div class="times only-d"><span class="chip fire">You two 6:21 per km</span><span class="chip">Sub-60 teams 4:06<b class="d">+2:15</b></span><span class="chip cold">First place 4:09<b class="d">+2:12</b></span></div>
   <div class="times only-s"><span class="chip fire">You 6:21 per km</span><span class="chip cold">Solo winner 3:59<b class="d">+2:22</b></span><span class="chip">World record race 3:52<b class="d">+2:29</b></span></div>
@@ -766,7 +781,7 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
 </section>
 
 <section data-tab="run" class="panel hex">
-  <div class="panel-head"><h2>What the pros say about run pace</h2><span class="chip cold">In plain words, links under Info</span></div>
+  <div class="panel-head"><h2>What the pros say about run pace</h2><span class="chip cold">In plain words, links under More</span></div>
   <div class="folds" style="margin-top:8px">
     <details class="fold"><summary><span>How they get faster</span><span class="sub">6 tips</span></summary><div class="fold-body"><div class="folds in">
     <details class="fold"><summary><span>Most of their running feels easy</span></summary><div class="fold-body"><p>World champion Dylan Scott did 81% of his training at an easy, chatting effort in the 12 weeks before Worlds. Lauren Weeks says only about 5% of her week is all-out. <span class="who">Scott, Weeks</span></p></div></details>
@@ -842,39 +857,12 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
 
 
 
-<section data-tab="training" class="panel">
-  <div class="panel-head"><h2>Your 12-week block</h2><span class="chip">Starts Monday 21 December</span></div>
-  <p class="hint">Tap a week to see its four key sessions written out.</p>
-  <div class="folds">
-    <details class="fold" data-start="2026-12-21"><summary><span class="num">1</span><span>Week of 21 Dec</span><span class="sub">Test day, 22 or 23 Dec</span></summary><div class="fold-body"><dl class="sess"><dt>Tuesday</dt><dd>Test day on 22 or 23 December. It takes the place of the hard run. The four tests are on the Tests tab.</dd><dt>Thursday</dt><dd>4 rounds on the machines. One round is 500 m on the SkiErg, then 500 m on the rower, both as fast as you can hold, then 90 seconds of rest.</dd><dt>Saturday</dt><dd>4 rounds of race practice. One round is a 1 km run at your race speed from the pace ladder, then one station at race weight.</dd><dt>Sunday</dt><dd>Long run, 45 minutes, slow enough to chat.</dd></dl><p class="sub">Monday, Wednesday and Friday stay as in "Your training week" below. Wall balls go on Wednesday and Thursday.</p></div></details>
-    <details class="fold" data-start="2026-12-28"><summary><span class="num">2</span><span>Week of 28 Dec</span><span class="sub">Japan week, three easy runs</span></summary><div class="fold-body"><dl class="sess"><dt>All week</dt><dd>Three easy runs of 35 minutes, slow enough to chat. Count one of them as the long run.</dd><dt>Machines</dt><dd>Skip.</dd><dt>Race practice</dt><dd>Skip.</dd></dl><p class="sub">Monday, Wednesday and Friday stay as in "Your training week" below. Wall balls go on Wednesday and Thursday.</p></div></details>
-    <details class="fold" data-start="2027-01-04"><summary><span class="num">3</span><span>Week of 4 Jan</span><span class="sub">6 min hard, 4 times</span></summary><div class="fold-body"><dl class="sess"><dt>Tuesday</dt><dd>Jog easy for 10 minutes. Then run hard for 6 minutes, jog slowly for 60 to 75 seconds, and do that 4 times. Jog easy for 10 minutes to finish.</dd><dt>Thursday</dt><dd>5 rounds on the machines. One round is 500 m on the SkiErg, then 500 m on the rower, both as fast as you can hold, then 90 seconds of rest.</dd><dt>Saturday</dt><dd>5 rounds of race practice. One round is a 1 km run at your race speed from the pace ladder, then one station at race weight.</dd><dt>Sunday</dt><dd>Long run, 50 minutes, slow enough to chat. Run the last 10 minutes fast.</dd></dl><p class="sub">Monday, Wednesday and Friday stay as in "Your training week" below. Wall balls go on Wednesday and Thursday.</p></div></details>
-    <details class="fold" data-start="2027-01-11"><summary><span class="num">4</span><span>Week of 11 Jan</span><span class="sub">5 min hard, 5 times</span></summary><div class="fold-body"><dl class="sess"><dt>Tuesday</dt><dd>Jog easy for 10 minutes. Then run hard for 5 minutes, jog slowly for 60 to 75 seconds, and do that 5 times. Jog easy for 10 minutes to finish.</dd><dt>Thursday</dt><dd>5 rounds on the machines. One round is 500 m on the SkiErg, then 500 m on the rower, both as fast as you can hold, then 90 seconds of rest.</dd><dt>Saturday</dt><dd>6 rounds of race practice. One round is a 1 km run at your race speed from the pace ladder, then one station at race weight.</dd><dt>Sunday</dt><dd>Long run, 55 minutes, slow enough to chat. Run the last 10 minutes fast.</dd></dl><p class="sub">Monday, Wednesday and Friday stay as in "Your training week" below. Wall balls go on Wednesday and Thursday.</p></div></details>
-    <details class="fold" data-start="2027-01-18"><summary><span class="num">5</span><span>Week of 18 Jan</span><span class="sub">Test day, lighter week</span></summary><div class="fold-body"><dl class="sess"><dt>Tuesday</dt><dd>Test day. It takes the place of the hard run. The four tests are on the Tests tab. This week is lighter on purpose, so your body can soak up the work.</dd><dt>Thursday</dt><dd>4 rounds on the machines. One round is 500 m on the SkiErg, then 500 m on the rower, both as fast as you can hold, then 90 seconds of rest.</dd><dt>Saturday</dt><dd>4 rounds of race practice. One round is a 1 km run at your race speed from the pace ladder, then one station at race weight.</dd><dt>Sunday</dt><dd>Long run, 45 minutes, slow enough to chat. Run the last 10 minutes fast.</dd></dl><p class="sub">Monday, Wednesday and Friday stay as in "Your training week" below. Wall balls go on Wednesday and Thursday.</p></div></details>
-    <details class="fold" data-start="2027-01-25"><summary><span class="num">6</span><span>Week of 25 Jan</span><span class="sub">6 min hard, 5 times</span></summary><div class="fold-body"><dl class="sess"><dt>Tuesday</dt><dd>Jog easy for 10 minutes. Then run hard for 6 minutes, jog slowly for 60 to 75 seconds, and do that 5 times. Jog easy for 10 minutes to finish.</dd><dt>Thursday</dt><dd>6 rounds on the machines. One round is 500 m on the SkiErg, then 500 m on the rower, both as fast as you can hold, then 90 seconds of rest.</dd><dt>Saturday</dt><dd>6 rounds of race practice. One round is a 1 km run at your race speed from the pace ladder, then one station at race weight.</dd><dt>Sunday</dt><dd>Long run, 60 minutes, slow enough to chat. Run the last 10 minutes fast.</dd></dl><p class="sub">Monday, Wednesday and Friday stay as in "Your training week" below. Wall balls go on Wednesday and Thursday.</p></div></details>
-    <details class="fold" data-start="2027-02-01"><summary><span class="num">7</span><span>Week of 1 Feb</span><span class="sub">5 min hard, 6 times</span></summary><div class="fold-body"><dl class="sess"><dt>Tuesday</dt><dd>Jog easy for 10 minutes. Then run hard for 5 minutes, jog slowly for 60 to 75 seconds, and do that 6 times. Jog easy for 10 minutes to finish.</dd><dt>Thursday</dt><dd>6 rounds on the machines. One round is 500 m on the SkiErg, then 500 m on the rower, both as fast as you can hold, then 90 seconds of rest.</dd><dt>Saturday</dt><dd>Full practice race: all 8 runs and all 8 stations, in order. Jake Dearden does this only every two to three weeks.</dd><dt>Sunday</dt><dd>Long run, 65 minutes, slow enough to chat. Run the last 10 minutes fast.</dd></dl><p class="sub">Monday, Wednesday and Friday stay as in "Your training week" below. Wall balls go on Wednesday and Thursday.</p></div></details>
-    <details class="fold" data-start="2027-02-08"><summary><span class="num">8</span><span>Week of 8 Feb</span><span class="sub">8 min hard, 4 times</span></summary><div class="fold-body"><dl class="sess"><dt>Tuesday</dt><dd>Jog easy for 10 minutes. Then run hard for 8 minutes, jog slowly for 60 to 75 seconds, and do that 4 times. Jog easy for 10 minutes to finish.</dd><dt>Thursday</dt><dd>6 rounds on the machines. One round is 500 m on the SkiErg, then 500 m on the rower, both as fast as you can hold, then 90 seconds of rest.</dd><dt>Saturday</dt><dd>6 rounds of race practice. One round is a 1 km run at your race speed from the pace ladder, then one station at race weight.</dd><dt>Sunday</dt><dd>Long run, 70 minutes, slow enough to chat. Run the last 10 minutes fast.</dd></dl><p class="sub">Monday, Wednesday and Friday stay as in "Your training week" below. Wall balls go on Wednesday and Thursday.</p></div></details>
-    <details class="fold" data-start="2027-02-15"><summary><span class="num">9</span><span>Week of 15 Feb</span><span class="sub">Test day, lighter week</span></summary><div class="fold-body"><dl class="sess"><dt>Tuesday</dt><dd>Test day. It takes the place of the hard run. The four tests are on the Tests tab. This week is lighter on purpose, so your body can soak up the work.</dd><dt>Thursday</dt><dd>4 rounds on the machines. One round is 500 m on the SkiErg, then 500 m on the rower, both as fast as you can hold, then 90 seconds of rest.</dd><dt>Saturday</dt><dd>4 rounds of race practice. One round is a 1 km run at your race speed from the pace ladder, then one station at race weight.</dd><dt>Sunday</dt><dd>Long run, 50 minutes, slow enough to chat. Run the last 10 minutes fast.</dd></dl><p class="sub">Monday, Wednesday and Friday stay as in "Your training week" below. Wall balls go on Wednesday and Thursday.</p></div></details>
-    <details class="fold" data-start="2027-02-22"><summary><span class="num">10</span><span>Week of 22 Feb</span><span class="sub">5 min hard, 7 times</span></summary><div class="fold-body"><dl class="sess"><dt>Tuesday</dt><dd>Jog easy for 10 minutes. Then run hard for 5 minutes, jog slowly for 60 to 75 seconds, and do that 7 times. Jog easy for 10 minutes to finish.</dd><dt>Thursday</dt><dd>7 rounds on the machines. One round is 500 m on the SkiErg, then 500 m on the rower, both as fast as you can hold, then 90 seconds of rest.</dd><dt>Saturday</dt><dd>Full practice race: all 8 runs and all 8 stations, in order. Jake Dearden does this only every two to three weeks.</dd><dt>Sunday</dt><dd>Long run, 80 minutes, slow enough to chat. Run the last 10 minutes fast.</dd></dl><p class="sub">Monday, Wednesday and Friday stay as in "Your training week" below. Wall balls go on Wednesday and Thursday.</p></div></details>
-    <details class="fold" data-start="2027-03-01"><summary><span class="num">11</span><span>Week of 1 Mar</span><span class="sub">10 min hard, 3 times</span></summary><div class="fold-body"><dl class="sess"><dt>Tuesday</dt><dd>Jog easy for 10 minutes. Then run hard for 10 minutes, jog slowly for 60 to 75 seconds, and do that 3 times. Jog easy for 10 minutes to finish.</dd><dt>Thursday</dt><dd>7 rounds on the machines. One round is 500 m on the SkiErg, then 500 m on the rower, both as fast as you can hold, then 90 seconds of rest.</dd><dt>Saturday</dt><dd>6 rounds of race practice. One round is a 1 km run at your race speed from the pace ladder, then one station at race weight.</dd><dt>Sunday</dt><dd>Long run, 85 minutes, slow enough to chat. Run the last 10 minutes fast.</dd></dl><p class="sub">Monday, Wednesday and Friday stay as in "Your training week" below. Wall balls go on Wednesday and Thursday.</p></div></details>
-    <details class="fold" data-start="2027-03-08"><summary><span class="num">12</span><span>Week of 8 Mar</span><span class="sub">8 min hard, 4 times</span></summary><div class="fold-body"><dl class="sess"><dt>Tuesday</dt><dd>Jog easy for 10 minutes. Then run hard for 8 minutes, jog slowly for 60 to 75 seconds, and do that 4 times. Jog easy for 10 minutes to finish.</dd><dt>Thursday</dt><dd>7 rounds on the machines. One round is 500 m on the SkiErg, then 500 m on the rower, both as fast as you can hold, then 90 seconds of rest.</dd><dt>Saturday</dt><dd>6 rounds of race practice. One round is a 1 km run at your race speed from the pace ladder, then one station at race weight.</dd><dt>Sunday</dt><dd>Long run, 90 minutes, slow enough to chat. Run the last 10 minutes fast.</dd></dl><p class="sub">Monday, Wednesday and Friday stay as in "Your training week" below. Wall balls go on Wednesday and Thursday.</p></div></details>
-  </div>
-  <h3 style="margin:20px 0 10px">Questions</h3>
-  <div class="folds">
-    <details class="fold"><summary>How hard is "hard"?</summary><div class="fold-body"><p>The fastest speed you could keep up for about an hour. You can only say three words at a time. Coaches call that threshold.</p><p>It is counted in minutes, not km.</p></div></details>
-    <details class="fold"><summary>What if a week goes badly?</summary><div class="fold-body"><p>If a week goes badly or you get sick, repeat it. Do not skip ahead.</p></div></details>
-    <details class="fold"><summary>Why are weeks 5 and 9 lighter?</summary><div class="fold-body"><p>They are lighter on purpose so your body can soak up the work. They also hold the test days.</p></div></details>
-    <details class="fold"><summary>Where do these numbers come from?</summary><div class="fold-body"><p>The steps follow Rich Ryan's rule of adding 3 to 8 minutes per session each week. They build to Lauren Weeks's session of 5 minutes hard, 7 times.</p></div></details>
-    <details class="fold only-d"><summary>Do we both do the same block?</summary><div class="fold-body"><p>Yes. Each of you runs the same block at your own speeds.</p></div></details>
-  </div>
-</section>
-
-<section data-tab="training" class="panel">
+<section data-tab="training" class="panel" data-open>
   <div class="panel-head"><h2>Your training week</h2><span class="chip">Three hard days, the most Rich Ryan allows</span></div>
   <p class="hint">Tap a day to see the session.</p>
   <div class="folds">
     <details class="fold"><summary><span class="num">Mon</span><span>Strength</span><span class="sub">Heavy but tidy</span></summary><div class="fold-body"><p>Warm up with the side-to-side squat and the floor hip openers. Then the jump workout, 2 rounds.</p><p>Back squats next: 5 reps, 4 sets, at a weight where the last rep is hard but tidy. Then deadlifts and rows.</p><p>Then 3 of the runner's gym moves, and 10 easy minutes on the SkiErg.</p><p>The warm-up, the jumps and the gym moves are on the Running tab under "Leg strength and form".</p></div></details>
-    <details class="fold"><summary><span class="num">Tue</span><span>Hard run</span><span class="sub">Hard, you can say three words</span></summary><div class="fold-body"><p>Run hard for 6 minutes, jog for 75 seconds, and do that 3 times. Over the months this grows to 5 minutes hard, 7 times. The 12-week block above says what to do each week.</p><p>Before the first hard part, run on the spot for 30 seconds. Pull each foot straight up under your hip, then lean forward and let that carry you into the run. It is Dex Moore's drill.</p><div class="ig" data-ig="DdvopoYhOtN" data-who="Dex Moore's reel"></div></div></details>
+    <details class="fold"><summary><span class="num">Tue</span><span>Hard run</span><span class="sub">Hard, you can say three words</span></summary><div class="fold-body"><p>Run hard for 6 minutes, jog for 75 seconds, and do that 3 times. Over the months this grows to 5 minutes hard, 7 times. The 12-week block below says what to do each week.</p><p>Before the first hard part, run on the spot for 30 seconds. Pull each foot straight up under your hip, then lean forward and let that carry you into the run. It is Dex Moore's drill.</p><div class="ig" data-ig="DdvopoYhOtN" data-who="Dex Moore's reel"></div></div></details>
     <details class="fold"><summary><span class="num">Wed</span><span>Easy run, fast bursts, wall balls</span><span class="sub">You can chat the whole way</span></summary><div class="fold-body"><p>Easy run, 30 to 45 minutes. Then run fast for 20 seconds, walk back, and do that 6 times. Fast but relaxed.</p><p>Then wall balls with the 6 kg race ball: 50 throws, rest 2 minutes, and do that 4 times. Full squat every time. If 50 in a row makes your squat shallow, do sets of 25.</p></div></details>
     <details class="fold"><summary><span class="num">Thu</span><span>Hard on the machines</span><span class="sub">Very hard, you cannot talk</span></summary><div class="fold-body"><p>500 m SkiErg and 500 m row, fast, then 90 seconds of rest. 4 rounds, growing to 7.</p><p>Then, while you are tired, wall balls with a 9 kg ball: 10 throws, a short rest, and do that 10 times.</p><p>Then station skill, every rep to race rules: burpee broad jumps, lunges, and the sled if the gym has one.</p></div></details>
     <details class="fold"><summary><span class="num">Fri</span><span>Easy run</span><span class="sub">Easy</span></summary><div class="fold-body"><p>30 minutes. Rest instead if your legs feel heavy. If you want more work, add 45 to 60 easy minutes on a bike here.</p></div></details>
@@ -893,6 +881,33 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
     <details class="fold"><summary>How do I check I am getting fitter?</summary><div class="fold-body"><p>Every four weeks, run Tiago Lousa's check: 20 minutes easy, then 30 minutes at just under your hard-run speed, the same speed as last time. Note your average heart rate.</p><p>When that number drops, raise the speed.</p></div></details>
   </div>
 </section>
+<section data-tab="training" class="panel">
+  <div class="panel-head"><h2>Your 12-week block</h2><span class="chip">Starts Monday 21 December</span></div>
+  <p class="hint">Tap a week to see its four key sessions written out.</p>
+  <div class="folds">
+    <details class="fold" data-start="2026-12-21"><summary><span class="num">1</span><span>Week of 21 Dec</span><span class="sub">Test day, 22 or 23 Dec</span></summary><div class="fold-body"><dl class="sess"><dt>Tuesday</dt><dd>Test day on 22 or 23 December. It takes the place of the hard run. The four tests are on the Training tab, under Test day.</dd><dt>Thursday</dt><dd>4 rounds on the machines. One round is 500 m on the SkiErg, then 500 m on the rower, both as fast as you can hold, then 90 seconds of rest.</dd><dt>Saturday</dt><dd>4 rounds of race practice. One round is a 1 km run at your race speed from the pace ladder, then one station at race weight.</dd><dt>Sunday</dt><dd>Long run, 45 minutes, slow enough to chat.</dd></dl><p class="sub">Monday, Wednesday and Friday stay as in "Your training week" above. Wall balls go on Wednesday and Thursday.</p></div></details>
+    <details class="fold" data-start="2026-12-28"><summary><span class="num">2</span><span>Week of 28 Dec</span><span class="sub">Japan week, three easy runs</span></summary><div class="fold-body"><dl class="sess"><dt>All week</dt><dd>Three easy runs of 35 minutes, slow enough to chat. Count one of them as the long run.</dd><dt>Machines</dt><dd>Skip.</dd><dt>Race practice</dt><dd>Skip.</dd></dl><p class="sub">Monday, Wednesday and Friday stay as in "Your training week" above. Wall balls go on Wednesday and Thursday.</p></div></details>
+    <details class="fold" data-start="2027-01-04"><summary><span class="num">3</span><span>Week of 4 Jan</span><span class="sub">6 min hard, 4 times</span></summary><div class="fold-body"><dl class="sess"><dt>Tuesday</dt><dd>Jog easy for 10 minutes. Then run hard for 6 minutes, jog slowly for 60 to 75 seconds, and do that 4 times. Jog easy for 10 minutes to finish.</dd><dt>Thursday</dt><dd>5 rounds on the machines. One round is 500 m on the SkiErg, then 500 m on the rower, both as fast as you can hold, then 90 seconds of rest.</dd><dt>Saturday</dt><dd>5 rounds of race practice. One round is a 1 km run at your race speed from the pace ladder, then one station at race weight.</dd><dt>Sunday</dt><dd>Long run, 50 minutes, slow enough to chat. Run the last 10 minutes fast.</dd></dl><p class="sub">Monday, Wednesday and Friday stay as in "Your training week" above. Wall balls go on Wednesday and Thursday.</p></div></details>
+    <details class="fold" data-start="2027-01-11"><summary><span class="num">4</span><span>Week of 11 Jan</span><span class="sub">5 min hard, 5 times</span></summary><div class="fold-body"><dl class="sess"><dt>Tuesday</dt><dd>Jog easy for 10 minutes. Then run hard for 5 minutes, jog slowly for 60 to 75 seconds, and do that 5 times. Jog easy for 10 minutes to finish.</dd><dt>Thursday</dt><dd>5 rounds on the machines. One round is 500 m on the SkiErg, then 500 m on the rower, both as fast as you can hold, then 90 seconds of rest.</dd><dt>Saturday</dt><dd>6 rounds of race practice. One round is a 1 km run at your race speed from the pace ladder, then one station at race weight.</dd><dt>Sunday</dt><dd>Long run, 55 minutes, slow enough to chat. Run the last 10 minutes fast.</dd></dl><p class="sub">Monday, Wednesday and Friday stay as in "Your training week" above. Wall balls go on Wednesday and Thursday.</p></div></details>
+    <details class="fold" data-start="2027-01-18"><summary><span class="num">5</span><span>Week of 18 Jan</span><span class="sub">Test day, lighter week</span></summary><div class="fold-body"><dl class="sess"><dt>Tuesday</dt><dd>Test day. It takes the place of the hard run. The four tests are on the Training tab, under Test day. This week is lighter on purpose, so your body can soak up the work.</dd><dt>Thursday</dt><dd>4 rounds on the machines. One round is 500 m on the SkiErg, then 500 m on the rower, both as fast as you can hold, then 90 seconds of rest.</dd><dt>Saturday</dt><dd>4 rounds of race practice. One round is a 1 km run at your race speed from the pace ladder, then one station at race weight.</dd><dt>Sunday</dt><dd>Long run, 45 minutes, slow enough to chat. Run the last 10 minutes fast.</dd></dl><p class="sub">Monday, Wednesday and Friday stay as in "Your training week" above. Wall balls go on Wednesday and Thursday.</p></div></details>
+    <details class="fold" data-start="2027-01-25"><summary><span class="num">6</span><span>Week of 25 Jan</span><span class="sub">6 min hard, 5 times</span></summary><div class="fold-body"><dl class="sess"><dt>Tuesday</dt><dd>Jog easy for 10 minutes. Then run hard for 6 minutes, jog slowly for 60 to 75 seconds, and do that 5 times. Jog easy for 10 minutes to finish.</dd><dt>Thursday</dt><dd>6 rounds on the machines. One round is 500 m on the SkiErg, then 500 m on the rower, both as fast as you can hold, then 90 seconds of rest.</dd><dt>Saturday</dt><dd>6 rounds of race practice. One round is a 1 km run at your race speed from the pace ladder, then one station at race weight.</dd><dt>Sunday</dt><dd>Long run, 60 minutes, slow enough to chat. Run the last 10 minutes fast.</dd></dl><p class="sub">Monday, Wednesday and Friday stay as in "Your training week" above. Wall balls go on Wednesday and Thursday.</p></div></details>
+    <details class="fold" data-start="2027-02-01"><summary><span class="num">7</span><span>Week of 1 Feb</span><span class="sub">5 min hard, 6 times</span></summary><div class="fold-body"><dl class="sess"><dt>Tuesday</dt><dd>Jog easy for 10 minutes. Then run hard for 5 minutes, jog slowly for 60 to 75 seconds, and do that 6 times. Jog easy for 10 minutes to finish.</dd><dt>Thursday</dt><dd>6 rounds on the machines. One round is 500 m on the SkiErg, then 500 m on the rower, both as fast as you can hold, then 90 seconds of rest.</dd><dt>Saturday</dt><dd>Full practice race: all 8 runs and all 8 stations, in order. Jake Dearden does this only every two to three weeks.</dd><dt>Sunday</dt><dd>Long run, 65 minutes, slow enough to chat. Run the last 10 minutes fast.</dd></dl><p class="sub">Monday, Wednesday and Friday stay as in "Your training week" above. Wall balls go on Wednesday and Thursday.</p></div></details>
+    <details class="fold" data-start="2027-02-08"><summary><span class="num">8</span><span>Week of 8 Feb</span><span class="sub">8 min hard, 4 times</span></summary><div class="fold-body"><dl class="sess"><dt>Tuesday</dt><dd>Jog easy for 10 minutes. Then run hard for 8 minutes, jog slowly for 60 to 75 seconds, and do that 4 times. Jog easy for 10 minutes to finish.</dd><dt>Thursday</dt><dd>6 rounds on the machines. One round is 500 m on the SkiErg, then 500 m on the rower, both as fast as you can hold, then 90 seconds of rest.</dd><dt>Saturday</dt><dd>6 rounds of race practice. One round is a 1 km run at your race speed from the pace ladder, then one station at race weight.</dd><dt>Sunday</dt><dd>Long run, 70 minutes, slow enough to chat. Run the last 10 minutes fast.</dd></dl><p class="sub">Monday, Wednesday and Friday stay as in "Your training week" above. Wall balls go on Wednesday and Thursday.</p></div></details>
+    <details class="fold" data-start="2027-02-15"><summary><span class="num">9</span><span>Week of 15 Feb</span><span class="sub">Test day, lighter week</span></summary><div class="fold-body"><dl class="sess"><dt>Tuesday</dt><dd>Test day. It takes the place of the hard run. The four tests are on the Training tab, under Test day. This week is lighter on purpose, so your body can soak up the work.</dd><dt>Thursday</dt><dd>4 rounds on the machines. One round is 500 m on the SkiErg, then 500 m on the rower, both as fast as you can hold, then 90 seconds of rest.</dd><dt>Saturday</dt><dd>4 rounds of race practice. One round is a 1 km run at your race speed from the pace ladder, then one station at race weight.</dd><dt>Sunday</dt><dd>Long run, 50 minutes, slow enough to chat. Run the last 10 minutes fast.</dd></dl><p class="sub">Monday, Wednesday and Friday stay as in "Your training week" above. Wall balls go on Wednesday and Thursday.</p></div></details>
+    <details class="fold" data-start="2027-02-22"><summary><span class="num">10</span><span>Week of 22 Feb</span><span class="sub">5 min hard, 7 times</span></summary><div class="fold-body"><dl class="sess"><dt>Tuesday</dt><dd>Jog easy for 10 minutes. Then run hard for 5 minutes, jog slowly for 60 to 75 seconds, and do that 7 times. Jog easy for 10 minutes to finish.</dd><dt>Thursday</dt><dd>7 rounds on the machines. One round is 500 m on the SkiErg, then 500 m on the rower, both as fast as you can hold, then 90 seconds of rest.</dd><dt>Saturday</dt><dd>Full practice race: all 8 runs and all 8 stations, in order. Jake Dearden does this only every two to three weeks.</dd><dt>Sunday</dt><dd>Long run, 80 minutes, slow enough to chat. Run the last 10 minutes fast.</dd></dl><p class="sub">Monday, Wednesday and Friday stay as in "Your training week" above. Wall balls go on Wednesday and Thursday.</p></div></details>
+    <details class="fold" data-start="2027-03-01"><summary><span class="num">11</span><span>Week of 1 Mar</span><span class="sub">10 min hard, 3 times</span></summary><div class="fold-body"><dl class="sess"><dt>Tuesday</dt><dd>Jog easy for 10 minutes. Then run hard for 10 minutes, jog slowly for 60 to 75 seconds, and do that 3 times. Jog easy for 10 minutes to finish.</dd><dt>Thursday</dt><dd>7 rounds on the machines. One round is 500 m on the SkiErg, then 500 m on the rower, both as fast as you can hold, then 90 seconds of rest.</dd><dt>Saturday</dt><dd>6 rounds of race practice. One round is a 1 km run at your race speed from the pace ladder, then one station at race weight.</dd><dt>Sunday</dt><dd>Long run, 85 minutes, slow enough to chat. Run the last 10 minutes fast.</dd></dl><p class="sub">Monday, Wednesday and Friday stay as in "Your training week" above. Wall balls go on Wednesday and Thursday.</p></div></details>
+    <details class="fold" data-start="2027-03-08"><summary><span class="num">12</span><span>Week of 8 Mar</span><span class="sub">8 min hard, 4 times</span></summary><div class="fold-body"><dl class="sess"><dt>Tuesday</dt><dd>Jog easy for 10 minutes. Then run hard for 8 minutes, jog slowly for 60 to 75 seconds, and do that 4 times. Jog easy for 10 minutes to finish.</dd><dt>Thursday</dt><dd>7 rounds on the machines. One round is 500 m on the SkiErg, then 500 m on the rower, both as fast as you can hold, then 90 seconds of rest.</dd><dt>Saturday</dt><dd>6 rounds of race practice. One round is a 1 km run at your race speed from the pace ladder, then one station at race weight.</dd><dt>Sunday</dt><dd>Long run, 90 minutes, slow enough to chat. Run the last 10 minutes fast.</dd></dl><p class="sub">Monday, Wednesday and Friday stay as in "Your training week" above. Wall balls go on Wednesday and Thursday.</p></div></details>
+  </div>
+  <h3 style="margin:20px 0 10px">Questions</h3>
+  <div class="folds">
+    <details class="fold"><summary>How hard is "hard"?</summary><div class="fold-body"><p>The fastest speed you could keep up for about an hour. You can only say three words at a time. Coaches call that threshold.</p><p>It is counted in minutes, not km.</p></div></details>
+    <details class="fold"><summary>What if a week goes badly?</summary><div class="fold-body"><p>If a week goes badly or you get sick, repeat it. Do not skip ahead.</p></div></details>
+    <details class="fold"><summary>Why are weeks 5 and 9 lighter?</summary><div class="fold-body"><p>They are lighter on purpose so your body can soak up the work. They also hold the test days.</p></div></details>
+    <details class="fold"><summary>Where do these numbers come from?</summary><div class="fold-body"><p>The steps follow Rich Ryan's rule of adding 3 to 8 minutes per session each week. They build to Lauren Weeks's session of 5 minutes hard, 7 times.</p></div></details>
+    <details class="fold only-d"><summary>Do we both do the same block?</summary><div class="fold-body"><p>Yes. Each of you runs the same block at your own speeds.</p></div></details>
+  </div>
+</section>
+
 <section data-tab="training" class="panel">
   <div class="panel-head"><h2>Five run sessions built for HYROX</h2><span class="chip">Added 18 December</span></div>
   <p class="hint">From the HYBRID Globe post you sent. One a week at most, in place of a hard day. Tap a session.</p>
@@ -913,7 +928,7 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
   </div>
 </section>
 
-<section data-tab="tests" class="panel">
+<section data-tab="training" id="g-tests" class="panel">
   <div class="panel-head"><h2>Test day, every 4 weeks</h2><span class="chip">Same tests, same order, same rests</span></div>
   <p>Warm up for 10 minutes. Then do the four tests in this order, with 5 minutes of rest between each. Tell Claude your times and they go into this table, so you can see the numbers move.</p>
   <div class="scroll" style="margin-top:16px">
@@ -935,7 +950,8 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
 </section>
 
 
-<section data-tab="mindset" class="panel fire">
+<h3 class="group" data-tab="more" id="g-mindset">Mindset</h3>
+<section data-tab="more" data-group="mindset" class="panel fire">
   <div class="panel-head"><h2>Keep going when it hurts</h2><span class="chip cold">Tools you practise in training</span></div>
   <div class="folds">
     <details class="fold"><summary><span>A written script</span></summary><div class="fold-body"><dl class="sess"><dt>For you</dt><dd>After each hard session, write the exact thought that made you want to stop and a reply to it. Say the replies out loud on Tuesday and Saturday.</dd><dt>Where it comes from</dt><dd>Blanchfield and Marcora, 2014: 24 people practised chosen lines for two weeks. They lasted 750 seconds on a hard ride, up from 637. The group without it went from 486 to 474. One later repeat reportedly found less, so the size of the gain is uncertain.</dd></dl></div></details>
@@ -956,7 +972,7 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
   <ul class="plain"><li><b>Stop at once and get help</b> for chest pain or pressure, pain spreading to the neck, shoulders, back or arms, dizziness, feeling faint, severe weakness, shortness of breath that feels wrong, or a heartbeat that stays uneven.</li><li><b>Stop the session</b> for sharp, pinpoint pain in a joint, tendon or bone. See a doctor if it is new or growing. <span class="who">UMass Memorial Health, Steve Magness</span></li></ul>
 </section>
 
-<section data-tab="mindset" class="panel">
+<section data-tab="more" data-group="mindset" class="panel">
   <div class="panel-head"><h2>How they think</h2><span class="chip">14 habits you can copy</span></div>
   <div class="folds">
     <details class="fold"><summary><span>The race is 1%, the training is 99%</span></summary><div class="fold-body"><dl class="sess"><dt>For you</dt><dd>Judge a week by the boxes you ticked. On race day you only repeat what you practised.</dd><dt>Who does it</dt><dd>Alex Roncevic: he says a race is a small extra at the end of months of good training, so one bad race does not undo them.</dd></dl></div></details>
@@ -976,7 +992,7 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
   </div>
 </section>
 
-<section data-tab="mindset" class="panel">
+<section data-tab="more" data-group="mindset" class="panel">
   <div class="panel-head"><h2>Can you get there from here?</h2><span class="chip">What 15 podium athletes show</span></div>
   <ul class="plain">
         <li><b>Build the engine first.</b> They all had years of running or swimming in the bank. You are building yours now, which is why four runs a week sits at the centre of your plan.</li>
@@ -1011,7 +1027,8 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
   </div>
 </section>
 
-<section data-tab="kit" class="panel hex">
+<h3 class="group" data-tab="more" id="g-kit">Kit + food</h3>
+<section data-tab="more" data-group="kit" class="panel hex">
   <div class="panel-head"><h2>What to wear</h2><span class="chip cold">Nobody paid for this list</span></div>
   <div class="look" style="margin-bottom:16px">
     <h4>The short version</h4>
@@ -1049,7 +1066,7 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
   </div>
 </section>
 
-<section data-tab="kit" class="panel fire">
+<section data-tab="more" data-group="kit" class="panel fire">
   <div class="panel-head"><h2>What to eat, and when</h2><span class="chip">For a race of about 90 minutes</span></div>
   <p class="hint">A gel is a small sachet of sugar syrup. Carbs are sugar and starch, the fuel your body burns when you go hard.</p>
   <div class="scroll">
@@ -1078,7 +1095,8 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
   </div>
 </section>
 
-<section data-tab="info" class="panel">
+<h3 class="group" data-tab="more" id="g-info">Info</h3>
+<section data-tab="more" data-group="info" class="panel">
   <div class="panel-head"><h2>Where the numbers come from</h2></div>
   <div class="folds">
     <details class="fold"><summary><span>All the links</span><span class="sub">132 sources</span></summary><div class="fold-body">
@@ -1303,8 +1321,30 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
   // tabs: one group of sections on screen at a time
   var stopVideos = function () {};
   var pauseYT = function () {};
-  var TABS = ['week', 'gaps', 'run', 'stations', 'training', 'tests', 'kit', 'pros', 'mindset', 'info'];
+  var TABS = ['week', 'training', 'run', 'stations', 'more'];
+  // old tab names still work: they open the new tab and jump to that part
+  var OLD = { gaps: 'more', pros: 'more', mindset: 'more', kit: 'more', info: 'more', tests: 'training' };
+  // every block is closed until you tap its heading
+  function setShut(sec, shut) {
+    sec.classList.toggle('shut', shut);
+    var h = sec.querySelector('.panel-head');
+    if (h) h.setAttribute('aria-expanded', String(!shut));
+  }
+  document.querySelectorAll('section[data-tab]').forEach(function (sec) {
+    var head = sec.firstElementChild;
+    if (!head || !head.classList.contains('panel-head')) return;
+    if (sec.dataset.tab === 'week' || sec.dataset.tab === 'stations') return;
+    sec.classList.add('can-shut');
+    head.setAttribute('role', 'button'); head.tabIndex = 0;
+    setShut(sec, !sec.hasAttribute('data-open'));
+    head.addEventListener('click', function () { setShut(sec, !sec.classList.contains('shut')); });
+    head.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setShut(sec, !sec.classList.contains('shut')); }
+    });
+  });
   function showTab(t, keepScroll) {
+    var group = OLD[t] ? t : '';
+    if (group) t = OLD[group];
     if (TABS.indexOf(t) < 0) t = 'week';
     document.querySelectorAll('[data-tab]').forEach(function (el) { el.hidden = el.dataset.tab !== t; });
     document.querySelectorAll('.tablist button').forEach(function (b) {
@@ -1315,6 +1355,10 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
     stopVideos(); pauseMine();
     try { history.replaceState(null, '', '#' + t); } catch (e) {}
     if (!keepScroll) window.scrollTo(0, 0);
+    if (group) {
+      var g = document.getElementById('g-' + group);
+      if (g) { if (g.classList.contains('can-shut')) setShut(g, false); g.scrollIntoView(); }
+    }
   }
   document.querySelector('.tablist').addEventListener('click', function (e) { var b = e.target.closest('button[data-go]'); if (b) showTab(b.dataset.go); });
   document.addEventListener('click', function (e) {
@@ -1668,6 +1712,26 @@ ol.steps code { font-family: Consolas, 'Courier New', monospace; font-size: 14px
     var frames = document.querySelectorAll('.ig iframe');
     for (var i = 0; i < frames.length; i++) if (frames[i].contentWindow === e.source) frames[i].style.height = Math.ceil(h) + 'px';
   });
+})();
+</script>
+<script>
+/* marks today's session on the This week card and lifts it to the top of the list */
+(function () {
+  var list = document.querySelector('.week .checks');
+  if (!list) return;
+  var D = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], now = D[new Date().getDay()];
+  for (var i = 0; i < list.children.length; i++) {
+    var li = list.children[i], b = li.querySelector('b');
+    if (!b || b.textContent.indexOf(':') < 0) continue;
+    var days = b.textContent.split(':')[0].match(/(Mon|Tue|Wed|Thu|Fri|Sat|Sun)/g) || [];
+    if (days.indexOf(now) < 0) continue;
+    li.classList.add('today');
+    var tag = document.createElement('span');
+    tag.className = 'chip cold today-tag'; tag.textContent = 'Today';
+    li.insertBefore(tag, li.firstChild);
+    list.insertBefore(li, list.firstChild);
+    break;
+  }
 })();
 </script>
 </body>
